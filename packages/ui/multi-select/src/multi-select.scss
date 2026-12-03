@@ -1,0 +1,192 @@
+// MultiSelect: a button drawn like Select (edge, focus edge and halo, invalid edge, sizes) and, in a CDK overlay, a
+// panel with a search field and a checkbox row per option. A ticked row shows the ink box with a check (shape, not
+// colour alone), never a bar on its start side. The panel renders in the overlay but keeps this component's
+// encapsulation attribute, so these rules reach it. Semantic tokens only.
+@use '../../internal/scss/a11y';
+@use '../../internal/scss/checkbox';
+@use '../../internal/scss/field';
+@use '../../internal/scss/overlay';
+@use '../../internal/scss/reset';
+
+:host(.opor-multi-select) {
+  @include field.size;
+
+  display: inline-flex;
+  max-width: 100%;
+  min-width: 0;
+  vertical-align: middle;
+}
+
+@include field.sizes('.opor-multi-select');
+
+.trigger {
+  @include reset.native-control;
+  @include field.edge;
+
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--opor-space-2);
+  min-width: 0;
+  height: var(--_height);
+  padding: 0 var(--_pad);
+  font-size: var(--_font);
+  font-weight: var(--opor-font-weight-regular);
+  line-height: var(--opor-font-line-height-tight);
+  text-align: start;
+  cursor: pointer;
+}
+
+// Monospace ticked values (not "All")
+:host(.opor-multi-select[data-mono]) .trigger .value {
+  font-family: var(--opor-font-family-mono);
+  font-size: var(--_font-mono);
+}
+
+// Keyboard focus: the edge and halo of every field
+.trigger:focus-visible {
+  @include field.focus;
+}
+
+.trigger[aria-invalid='true']:not(:focus-visible) {
+  @include field.invalid;
+}
+
+.trigger:disabled {
+  cursor: default;
+  opacity: var(--opor-opacity-disabled-control);
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chevron {
+  flex: none;
+  width: var(--_icon);
+  height: var(--_icon);
+  color: var(--opor-color-text-faint);
+  stroke-width: var(--opor-icon-stroke-strong);
+}
+
+:host([data-open]) .chevron {
+  color: var(--opor-color-text);
+}
+
+// The panel, in the overlay: the surface and motion of every anchored layer
+@include overlay.layer('.panel');
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--opor-space-1);
+  max-width: 100%;
+}
+
+.search {
+  display: flex;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  max-height: var(--opor-size-multi-select-list);
+  overflow-y: auto;
+}
+
+// A row: filled under the pointer or keyboard focus (with the inset ring of a row in a list), faded when disabled
+@include overlay.row('.option', ':focus-visible');
+
+.option {
+  @include reset.native-control;
+
+  width: 100%;
+  background: transparent;
+  color: var(--opor-color-text-secondary);
+  font-size: var(--opor-font-size-md);
+  line-height: var(--opor-font-line-height-tight);
+  text-align: start;
+}
+
+@media (hover: hover) {
+  .option:hover:not([aria-disabled='true']) {
+    background: var(--opor-color-overlay-row-hover);
+    color: var(--opor-color-text);
+  }
+}
+
+.option[aria-checked='true'] {
+  color: var(--opor-color-text);
+}
+
+// The box of Checkbox: empty with an edge, or the ink box with a check
+.box {
+  @include checkbox.box;
+}
+
+.check {
+  width: var(--opor-size-checkbox-check);
+  height: var(--opor-size-checkbox-check);
+  stroke-width: var(--opor-icon-stroke-strong);
+  visibility: hidden;
+}
+
+.option[aria-checked='true'] .box {
+  @include checkbox.box-on;
+}
+
+.option[aria-checked='true'] .check {
+  visibility: visible;
+}
+
+.label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.panel[data-mono] .value {
+  font-family: var(--opor-font-family-mono);
+  font-size: var(--opor-font-size-sm);
+}
+
+.empty {
+  margin: 0;
+  padding: var(--opor-space-2);
+  color: var(--opor-color-text-muted);
+  font-size: var(--opor-font-size-sm);
+}
+
+.hint {
+  flex: none;
+  margin-inline-start: auto;
+  padding-inline-start: var(--opor-space-3);
+  color: var(--opor-color-text-muted);
+  font-size: var(--opor-font-size-xs);
+}
+
+// On a filled row (keyboard focus, pointer) the hint steps up to keep its contrast on the fill (dark mode)
+.option:focus-visible .hint {
+  color: var(--opor-color-text-secondary);
+}
+
+@media (hover: hover) {
+  .option:hover:not([aria-disabled='true']) .hint {
+    color: var(--opor-color-text-secondary);
+  }
+}
+
+@media (forced-colors: active) {
+  .option[aria-checked='true'] .box {
+    background: CanvasText;
+  }
+
+  .option[aria-checked='true'] .check {
+    color: Canvas;
+  }
+}

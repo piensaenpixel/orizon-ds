@@ -1,0 +1,103 @@
+// EmptyState: what a list shows when it has nothing to show. Centred with an icon (md), or aligned to the start and
+// compact (sm). isFramed: a dashed frame. Semantic tokens only.
+:host(.opor-empty-state) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--opor-space-1-5);
+  box-sizing: border-box;
+  padding: var(--opor-space-8) var(--opor-space-4);
+  color: var(--opor-color-text);
+  font-family: var(--opor-font-family-sans);
+  font-size: var(--opor-font-size-md);
+  line-height: var(--opor-font-line-height-snug);
+  text-align: center;
+}
+
+:host(.opor-empty-state[hidden]) {
+  display: none;
+}
+
+:host(.opor-empty-state[data-framed]) {
+  padding: var(--opor-space-8) var(--opor-space-6);
+  border: var(--opor-border-width) dashed var(--opor-color-empty-state-frame);
+  border-radius: var(--opor-radius);
+  background: var(--opor-color-surface);
+}
+
+:host(.opor-empty-state[data-size='sm']) {
+  align-items: flex-start;
+  gap: var(--opor-space-1);
+  padding: var(--opor-space-3) var(--opor-space-3-5);
+  text-align: start;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: var(--opor-size-empty-state-icon);
+  height: var(--opor-size-empty-state-icon);
+  margin-bottom: var(--opor-space-1);
+  border-radius: var(--opor-radius-md);
+  background: var(--opor-color-surface-hover);
+  color: var(--opor-color-text-muted);
+}
+
+.icon:empty,
+:host(.opor-empty-state[data-size='sm']) .icon {
+  display: none;
+}
+
+.icon ::ng-deep > svg {
+  width: var(--opor-size-empty-state-glyph);
+  height: var(--opor-size-empty-state-glyph);
+  stroke-width: var(--opor-icon-stroke);
+}
+
+.title {
+  margin: 0;
+  color: var(--opor-color-text);
+  font-family: inherit;
+  font-size: var(--opor-font-size-md);
+  font-weight: var(--opor-font-weight-medium);
+  line-height: var(--opor-font-line-height-snug);
+}
+
+.text {
+  max-width: var(--opor-size-empty-state-text);
+  margin: 0;
+  color: var(--opor-color-text-muted);
+  font-size: var(--opor-font-size-sm);
+  line-height: var(--opor-font-line-height);
+}
+
+:host(.opor-empty-state[data-size='sm']) .text {
+  max-width: none;
+}
+
+.text:empty {
+  display: none;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--opor-space-2);
+  margin-top: var(--opor-space-2);
+}
+
+:host(.opor-empty-state[data-size='sm']) .actions {
+  justify-content: flex-start;
+  margin-top: var(--opor-space-1-5);
+}
+
+.actions:empty {
+  display: none;
+}
+
+@media (forced-colors: active) {
+  :host(.opor-empty-state[data-framed]) {
+    border-color: CanvasText;
+  }
+}

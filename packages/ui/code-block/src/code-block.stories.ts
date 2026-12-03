@@ -4,7 +4,7 @@ import { OporCodeBlock } from './code-block';
 const install = `#!/bin/sh
 # Install the Orizon agent on the database host
 export ORIZON_TOKEN="<your token>"
-curl -fsSL https://get.orizon.example/agent.sh | sudo sh -s -- --token "$ORIZON_TOKEN" --db PROD_RSI_01`;
+curl -fsSL https://get.orizon.example/agent.sh | sudo sh -s -- --token "$ORIZON_TOKEN" --db PROD_ACME_01`;
 
 const grants = `-- A read-only user for Orizon
 CREATE USER orizon IDENTIFIED BY "<password>";

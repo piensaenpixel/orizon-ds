@@ -10,7 +10,7 @@ import { OPOR_NAV_GROUP, OporNavItemPrimitive } from '@opor/primitives/nav-item'
  *   side menu around it (a collapsed Sidebar collapses every group).
  * - `label` names the group (bind `labelId` on the heading). Without it, it only groups.
  * - `count` (and `countLabel`, how it is read) goes with the heading ("Management 3").
- * - `isCollapsible`: the heading is a button that folds the group: bind `isOpen()` as its aria-expanded and
+ * - `isCollapsible`: the heading is a button that folds the group: bind `current()` as its aria-expanded and
  *   `contentId` as its aria-controls, and call `toggle()`. `[(isOpen)]` says whether it is open. Collapsed (icons only)
  *   there is nothing to fold: `isFoldable()` turns false and the rows show. A group that holds the current item
  *   (`isCurrent`) opens when that item becomes current, so the page you are on is never hidden; the person can still
@@ -53,13 +53,13 @@ export class OporNavGroupPrimitive {
   readonly labelId = oporId('opor-nav-group-label');
   readonly contentId = oporId('opor-nav-group-content');
   /** Open or folded (follows `isOpen`, and `toggle()`). */
-  readonly open = linkedSignal(() => this.isOpen());
+  readonly current = linkedSignal(() => this.isOpen());
   /** Only icons: its own setting, else the parent's. */
   readonly collapsed = computed(() => this.isCollapsed() ?? this.parent?.isCollapsed() ?? false);
   /** The heading is a button that folds the rows (collapsible, and not collapsed). */
   readonly isFoldable = computed(() => this.isCollapsible() && !this.collapsed() && !!this.label());
   /** The rows show. */
-  readonly isExpanded = computed(() => !this.isFoldable() || this.open());
+  readonly isExpanded = computed(() => !this.isFoldable() || this.current());
   readonly hasCount = computed(() => oporHasCount(this.count()));
   /** How the count is read after the heading. */
   readonly countText = computed(() => (this.hasCount() ? this.countLabel() || String(this.count()) : ''));
@@ -67,7 +67,7 @@ export class OporNavGroupPrimitive {
   constructor() {
     // The current item moves into this group (or starts in it): open, so the page you are on shows
     effect(() => {
-      if (this.hasCurrent()) untracked(() => this.open.set(true));
+      if (this.hasCurrent()) untracked(() => this.current.set(true));
     });
     // Folded with focus inside (from code: the person folds with the heading, which keeps focus): focus the heading
     effect(() => {
@@ -86,7 +86,7 @@ export class OporNavGroupPrimitive {
   /** Folds or unfolds the rows. */
   toggle(): void {
     if (!this.isFoldable()) return;
-    this.open.set(!this.open());
-    this.isOpenChange.emit(this.open());
+    this.current.set(!this.current());
+    this.isOpenChange.emit(this.current());
   }
 }

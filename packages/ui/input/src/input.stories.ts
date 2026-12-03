@@ -12,7 +12,7 @@ const meta: Meta<Args> = {
     docs: {
       description: {
         component:
-          'A text field on the native element (`input[opor-input]`, or `textarea[opor-input]` for several lines), so reactive and template forms work through Angular\'s own value accessor. Wrap it in `opor-field` for a label, a hint and an error (see Inputs/Field). `size`: **md** (32px, the default, beside a md Button) or **sm** (28px) for toolbars and headers; xs and lg also exist. `isMono` for SQL, identifiers and numbers. Outside a Field, give it an `aria-label`, and `isInvalid` sets aria-invalid.',
+          'A text field on the native element (`input[opor-input]`, or `textarea[opor-input]` for several lines), so reactive and template forms work through Angular\'s own value accessor. Wrap it in `opor-field` for a label, a hint and an error (see Inputs/Field). `size`: **md** (32px, the default, beside a md Button) or **sm** (28px) for toolbars and headers; xs and lg also exist. `isMono` for SQL, identifiers and numbers. `variant="inline"` for a short value typed inside a sentence (PresetSelect\'s free field). Outside a Field, give it an `aria-label`, and `isInvalid` sets aria-invalid.',
       },
     },
   },
@@ -52,7 +52,14 @@ export const Invalid: Story = {
   name: 'Invalid, outside a Field',
   render: () => ({ template: `<input opor-input isInvalid value="PROD ACME" aria-label="Database name" />` }),
 };
-export const Disabled: Story = { render: () => ({ template: `<input opor-input disabled value="PROD_RSI_01" aria-label="Database" />` }) };
+export const Disabled: Story = { render: () => ({ template: `<input opor-input disabled value="PROD_ACME_01" aria-label="Database" />` }) };
+export const Inline: Story = {
+  name: 'Inline (inside a sentence)',
+  render: () => ({
+    props: { days: '45' },
+    template: `<p>Keep for <input opor-input variant="inline" isMono aria-label="Days" [style.width.ch]="days.length + 2" [value]="days" (input)="days = $any($event.target).value" /> days</p>`,
+  }),
+};
 export const Readonly: Story = { render: () => ({ template: `<input opor-input readonly value="ora_sql_stats" aria-label="Table" />` }) };
 export const Textarea: Story = {
   render: () => ({ template: `<opor-field label="Notes"><textarea opor-input rows="4" placeholder="Why it is not a problem…"></textarea></opor-field>` }),

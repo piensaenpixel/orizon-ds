@@ -109,6 +109,66 @@
       "70": {
         "$value": "280px",
         "$type": "dimension"
+      },
+      "11": {
+        "$value": "44px",
+        "$type": "dimension"
+      },
+      "62": {
+        "$value": "248px",
+        "$type": "dimension"
+      },
+      "80": {
+        "$value": "320px",
+        "$type": "dimension"
+      },
+      "130": {
+        "$value": "520px",
+        "$type": "dimension"
+      },
+      "140": {
+        "$value": "560px",
+        "$type": "dimension"
+      },
+      "160": {
+        "$value": "640px",
+        "$type": "dimension"
+      },
+      "170": {
+        "$value": "680px",
+        "$type": "dimension"
+      },
+      "190": {
+        "$value": "760px",
+        "$type": "dimension"
+      },
+      "200": {
+        "$value": "800px",
+        "$type": "dimension"
+      },
+      "260": {
+        "$value": "1040px",
+        "$type": "dimension"
+      },
+      "screen-width": {
+        "$value": "100dvw",
+        "$type": "dimension",
+        "$description": "the width of the screen, for the overlays' maximum sizes"
+      },
+      "screen-height": {
+        "$value": "100dvh",
+        "$type": "dimension",
+        "$description": "the height of the screen, for the overlays' maximum sizes"
+      },
+      "screen-height-70": {
+        "$value": "70dvh",
+        "$type": "dimension",
+        "$description": "70% of the screen's height"
+      },
+      "screen-height-92": {
+        "$value": "92dvh",
+        "$type": "dimension",
+        "$description": "92% of the screen's height"
       }
     },
     "font-size": {
@@ -172,6 +232,14 @@
     "letter-spacing": {
       "tight": {
         "$value": "-0.02em",
+        "$type": "dimension"
+      },
+      "caps": {
+        "$value": "0.04em",
+        "$type": "dimension"
+      },
+      "initials": {
+        "$value": "0.02em",
         "$type": "dimension"
       }
     }

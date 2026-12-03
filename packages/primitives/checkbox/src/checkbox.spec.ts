@@ -19,7 +19,7 @@ import { OporCheckboxPrimitive } from './checkbox';
     >
       <span id="dwh-text">Include DWH</span>
     </button>
-    <button class="bare" oporCheckboxPrimitive label="Select PROD_RSI_01"></button>
+    <button class="bare" oporCheckboxPrimitive label="Select PROD_ACME_01"></button>
     <div oporFieldPrimitive #field="oporFieldPrimitive" label="Terms" [error]="error()">
       <label [for]="field.labelFor()">Terms</label>
       <!-- eslint-disable-next-line @angular-eslint/template/elements-content -- named by the Field's <label for> -->
@@ -69,7 +69,7 @@ describe('OporCheckboxPrimitive', () => {
     expect(text.getAttribute('role')).toBe('checkbox');
     expect(text.getAttribute('type')).toBe('button');
     expect(text.getAttribute('aria-checked')).toBe('false');
-    expect(bare.getAttribute('aria-label')).toBe('Select PROD_RSI_01');
+    expect(bare.getAttribute('aria-label')).toBe('Select PROD_ACME_01');
   });
 
   it('with text of its own it is named by that text, never by label', async () => {

@@ -2,6 +2,7 @@
 // only. Ticked is the ink box with a check (shape, not colour alone). Host rules are :host(.opor-checkbox…) so they
 // outrank a global reset on <button>.
 @use '../../internal/scss/a11y';
+@use '../../internal/scss/checkbox';
 @use '../../internal/scss/reset';
 
 :host(.opor-checkbox) {
@@ -36,18 +37,7 @@
 }
 
 .box {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: var(--opor-size-checkbox-box);
-  height: var(--opor-size-checkbox-box);
-  border-radius: var(--opor-radius-sm);
-  background: var(--opor-color-checkbox-box);
-  box-shadow: inset 0 0 0 var(--opor-border-width) var(--opor-color-checkbox-edge);
-  color: var(--opor-color-checkbox-check);
-  transition:
-    background-color var(--opor-motion-duration-fast) ease,
-    box-shadow var(--opor-motion-duration-fast) ease;
+  @include checkbox.box;
 }
 
 .check,
@@ -65,8 +55,7 @@
 
 :host(.opor-checkbox[data-checked]) .box,
 :host(.opor-checkbox[data-mixed]) .box {
-  background: var(--opor-color-checkbox-box-on);
-  box-shadow: none;
+  @include checkbox.box-on;
 }
 
 :host(.opor-checkbox[data-checked]) .check,
@@ -116,7 +105,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .box,
   .check,
   .dash {
     transition: none;

@@ -1,0 +1,70 @@
+// Popover: the host takes no room (the dialog renders in a CDK overlay pane, with this component's encapsulation
+// attribute, so these rules reach it). The dialog is an anchored layer (overlay.layer) with even padding on every
+// side and a width from its size; nothing inside gets wider than it. The head holds the title and the close button
+// in the corner padding.
+@use '../../internal/scss/overlay';
+
+:host(.opor-popover) {
+  display: none;
+}
+
+@include overlay.layer('.panel');
+
+.panel {
+  --_width: var(--opor-size-popover-md);
+
+  width: var(--_width);
+  max-width: 100%;
+  padding: var(--opor-space-4);
+  color: var(--opor-color-text);
+  line-height: var(--opor-font-line-height);
+  text-align: start;
+}
+
+.panel[data-toggletip] {
+  --_width: var(--opor-size-popover-toggletip);
+}
+
+.panel[data-size='sm'] {
+  --_width: var(--opor-size-popover-sm);
+}
+
+// The dialog takes focus only when nothing inside can: the open layer already shows where focus is
+.panel:focus-visible {
+  outline: 0;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: var(--opor-space-2);
+  min-height: var(--opor-size-control-sm);
+  margin-block: calc(-1 * var(--opor-space-1-5)) var(--opor-space-3);
+  margin-inline: 0 calc(-1 * var(--opor-space-2));
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  color: var(--opor-color-text);
+  font-size: var(--opor-font-size-md);
+  font-weight: var(--opor-font-weight-medium);
+  line-height: var(--opor-font-line-height-snug);
+}
+
+.close {
+  margin-inline-start: auto;
+}
+
+.body ::ng-deep > * {
+  max-width: 100%;
+  min-width: 0;
+}
+
+@media (forced-colors: active) {
+  .panel:focus-visible {
+    outline: var(--opor-focus-ring-width) solid Highlight;
+    outline-offset: calc(-1 * var(--opor-focus-ring-width));
+  }
+}

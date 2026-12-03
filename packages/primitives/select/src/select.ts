@@ -20,11 +20,14 @@ import {
   type OporOptionItem,
   type OporOptions,
   OporSingleChoice,
+  OporTypeahead,
   oporFocus,
   oporId,
   oporLayer,
+  oporIsTypeaheadKey,
   oporOptionItems,
   oporOwnInModal,
+  oporTwoWay,
 } from '@opor/primitives/core';
 import { oporFieldControl } from '@opor/primitives/field';
 
@@ -36,10 +39,6 @@ const GAP = 4;
 const EDGE = 8;
 /** The tallest the list gets, in px. Option rows are measured once the list has rendered. */
 const MAX_HEIGHT = 320;
-/** Letters typed within this many ms build one type-ahead prefix. */
-const TYPE_RESET = 500;
-
-const isChar = (e: KeyboardEvent) => e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey;
 
 /**
  * Headless Select: a select-only combobox (W3C APG), with its listbox in a CDK overlay. The host is the combobox: an
@@ -53,6 +52,8 @@ const isChar = (e: KeyboardEvent) => e.key.length === 1 && !e.ctrlKey && !e.meta
  *   print the same (5 and "5").
  * - Name it like every single-choice control: inside a Field the label names it (a click on the label focuses it);
  *   elsewhere `label` (aria-label) or `labelledBy` (ids, and it may change).
+ * - `[(isOpen)]`: bound true it opens once it can, even before the list template exists; the person opening or closing
+ *   it emits `isOpenChange`. `isShown()` is whether the list is on screen. `closed` is deprecated.
  * - The options may change while the list is open: the highlight stays on a real option (or the list closes when none
  *   is left), so `aria-activedescendant` never points at a missing one.
  * - Inside an open `aria-modal` dialog the listbox, rendered at the end of the page, is added to the dialog's
@@ -80,9 +81,9 @@ const isChar = (e: KeyboardEvent) => e.key.length === 1 && !e.ctrlKey && !e.meta
     '[attr.type]': 'isNativeButton ? "button" : null',
     '[attr.tabindex]': 'isNativeButton ? null : isInactive() ? -1 : 0',
     '[attr.id]': 'controlId()',
-    '[attr.aria-expanded]': 'isOpen()',
-    '[attr.aria-controls]': 'isOpen() ? listId : null',
-    '[attr.aria-activedescendant]': 'isOpen() && active() >= 0 ? optionId(active()) : null',
+    '[attr.aria-expanded]': 'isShown()',
+    '[attr.aria-controls]': 'isShown() ? listId : null',
+    '[attr.aria-activedescendant]': 'isShown() && active() >= 0 ? optionId(active()) : null',
     '[attr.aria-label]': 'fc.ariaLabel()',
     '[attr.aria-labelledby]': 'fc.ariaLabelledBy()',
     '[attr.aria-describedby]': 'fc.ariaDescribedBy()',
@@ -91,7 +92,7 @@ const isChar = (e: KeyboardEvent) => e.key.length === 1 && !e.ctrlKey && !e.meta
     '[attr.disabled]': 'isNativeButton && isInactive() ? "" : null',
     '[attr.aria-disabled]': '!isNativeButton && isInactive() ? "true" : null',
     '[attr.data-disabled]': 'isInactive() ? "" : null',
-    '[attr.data-open]': 'isOpen() ? "" : null',
+    '[attr.data-open]': 'isShown() ? "" : null',
     '[attr.data-placeholder]': 'currentOption() ? null : ""',
     '(keydown)': 'onKeydown($event)',
     '(keyup)': 'onKeyup($event)',
@@ -115,7 +116,14 @@ export class OporSelectPrimitive<T = string> extends OporSingleChoice<T> impleme
   readonly describedBy = input<string | undefined>(undefined);
   /** The template of the list, rendered into a CDK overlay while it is open. */
   readonly listbox = input<TemplateRef<unknown> | undefined>(undefined);
-  /** The list closed (a pick, Escape, Tab, a click outside). */
+  /** Whether the list is open: `[(isOpen)]`. Bound true, it opens once it can (enabled, with options). */
+  readonly isOpen = input(false, { transform: booleanAttribute });
+  /** The person opened or closed the list (a pick, Escape, Tab, a click outside close it). */
+  readonly isOpenChange = output<boolean>();
+  /**
+   * The list closed (a pick, Escape, Tab, a click outside).
+   * @deprecated Use `isOpenChange` (false when it closes).
+   */
   readonly closed = output<void>();
 
   private readonly doc = inject(DOCUMENT);
@@ -150,9 +158,10 @@ export class OporSelectPrimitive<T = string> extends OporSingleChoice<T> impleme
   /** The option that matches the value, or null (show the placeholder). */
   readonly currentOption = computed<OporSelectOption<T> | null>(() => this.items()[this.selected()] ?? null);
 
-  private readonly open = signal(false);
-  /** Whether the list is open. Open it with `show()`, close it with `close()`. */
-  readonly isOpen = this.open.asReadonly();
+  private readonly open = oporTwoWay(this.isOpen, this.isOpenChange);
+  private readonly rendered = signal(false);
+  /** Whether the list is on screen. Open it with `show()` or `[isOpen]`, close it with `close()`. */
+  readonly isShown = this.rendered.asReadonly();
   /** The highlighted option (aria-activedescendant), or -1. */
   readonly active = signal(-1);
   /** The last move came from the keyboard (draw the highlight as a ring). */
@@ -166,7 +175,7 @@ export class OporSelectPrimitive<T = string> extends OporSingleChoice<T> impleme
   private releaseOwn: () => void = () => undefined;
   private readonly ownTemplate = signal<(() => TemplateRef<unknown> | undefined) | null>(null);
   private readonly template = computed(() => this.listbox() ?? this.ownTemplate()?.());
-  private typed = { text: '', at: 0 };
+  private readonly typeahead = new OporTypeahead();
 
   /** The list's layer: below the button, or above it; never flipped by the CDK (`openAt` picks the side). */
   readonly layer = oporLayer({
@@ -182,16 +191,25 @@ export class OporSelectPrimitive<T = string> extends OporSingleChoice<T> impleme
     // Keep the highlighted option in view, and measure a row for the next opening and for Page Up / Down
     afterRenderEffect(() => {
       const i = this.active();
-      if (!this.isOpen() || i < 0) return;
+      if (!this.isShown() || i < 0) return;
       const option = this.doc.getElementById(this.optionId(i));
       if (option?.offsetHeight) this.rowHeight = option.offsetHeight;
       option?.scrollIntoView?.({ block: 'nearest' });
+    });
+    // A bound isOpen opens the list once it can (enabled, with options and a template), or closes it
+    effect(() => {
+      const want = this.open.value();
+      const ready = want && !this.isInactive() && this.items().length > 0 && !!this.template();
+      untracked(() => {
+        if (!want) this.close();
+        else if (ready && !this.isShown()) this.openAt(undefined, false);
+      });
     });
     // The options changed: keep the highlight on a real, enabled option, or close when there is none
     effect(() => {
       const items = this.items();
       untracked(() => {
-        if (!this.isOpen()) return;
+        if (!this.isShown()) return;
         if (!items.length) return this.close();
         if (!this.enabled(this.active())) this.active.set(this.enabled(this.selected()) ? this.selected() : this.firstEnabled());
       });
@@ -255,7 +273,7 @@ export class OporSelectPrimitive<T = string> extends OporSingleChoice<T> impleme
     if (this.isInactive() || !this.items().length || !template) return;
     this.active.set(at);
     this.isKeyboard.set(viaKeyboard);
-    if (this.isOpen()) return;
+    if (this.isShown()) return;
     // Below, or above when it does not fit below and there is more room above
     const r = this.host.getBoundingClientRect();
     const row = this.row();
@@ -266,16 +284,18 @@ export class OporSelectPrimitive<T = string> extends OporSingleChoice<T> impleme
     this.up.set(up);
     this.maxHeight.set(Math.max(row * 3, Math.min(MAX_HEIGHT, up ? above : below)));
     this.minWidth.set(r.width);
+    this.rendered.set(true);
     this.open.set(true);
     this.layer.attach(this.host, template);
     this.releaseOwn = oporOwnInModal(this.host, this.listId);
   }
 
-  /** Closes the list without changing the value (emits `closed`). */
+  /** Closes the list without changing the value (emits `isOpenChange(false)` and `closed`). */
   close(): void {
-    if (!this.isOpen()) return;
+    if (!this.isShown()) return;
+    this.rendered.set(false);
     this.open.set(false);
-    this.typed.text = '';
+    this.typeahead.reset();
     this.releaseOwn();
     this.releaseOwn = () => undefined;
     this.layer.detach();
@@ -305,31 +325,23 @@ export class OporSelectPrimitive<T = string> extends OporSingleChoice<T> impleme
 
   // Type-ahead: letters typed within half a second build a prefix; the same letter again cycles through its matches
   private match(key: string, from: number): number {
-    const t = this.typed;
-    const now = Date.now();
-    t.text = now - t.at > TYPE_RESET ? key : t.text + key;
-    t.at = now;
-    const q = t.text.toLowerCase();
-    const cycling = q.length > 1 && q.split('').every((c) => c === q[0]);
-    const prefix = cycling ? q[0] : q;
-    const start = cycling || q.length === 1 ? from + 1 : from;
-    const items = this.items();
-    for (let n = 0; n < items.length; n++) {
-      const i = (start + n + items.length) % items.length;
-      if (this.enabled(i) && items[i].label.trim().toLowerCase().startsWith(prefix)) return i;
-    }
-    return -1;
+    return this.typeahead.next(
+      key,
+      this.items().map((item) => item.label),
+      from,
+      (i) => this.enabled(i),
+    );
   }
 
   protected onClick(): void {
-    if (this.isOpen()) this.close();
+    if (this.isShown()) this.close();
     else this.openAt(undefined, false);
   }
 
   protected onKeydown(e: KeyboardEvent): void {
     if (this.isInactive()) return;
     const k = e.key;
-    if (!this.isOpen()) {
+    if (!this.isShown()) {
       if (k === 'Enter' || k === ' ' || k === 'ArrowDown' || k === 'ArrowUp') {
         e.preventDefault();
         this.openAt();
@@ -339,7 +351,7 @@ export class OporSelectPrimitive<T = string> extends OporSingleChoice<T> impleme
       } else if (k === 'End') {
         e.preventDefault();
         this.openAt(this.lastEnabled());
-      } else if (isChar(e)) {
+      } else if (oporIsTypeaheadKey(e)) {
         const i = this.match(k, this.enabled(this.selected()) ? this.selected() : -1);
         if (i >= 0) {
           e.preventDefault();
@@ -361,7 +373,7 @@ export class OporSelectPrimitive<T = string> extends OporSingleChoice<T> impleme
     }
     const active = this.active();
     // Space while typing a prefix is part of it ("last w…")
-    if (k === ' ' && this.typed.text && Date.now() - this.typed.at <= TYPE_RESET) {
+    if (k === ' ' && this.typeahead.isTyping()) {
       e.preventDefault();
       const i = this.match(k, active);
       if (i >= 0) this.active.set(i);
@@ -386,7 +398,7 @@ export class OporSelectPrimitive<T = string> extends OporSingleChoice<T> impleme
       this.active.set(moves[k]());
       return;
     }
-    if (isChar(e)) {
+    if (oporIsTypeaheadKey(e)) {
       e.preventDefault();
       const i = this.match(k, active);
       if (i >= 0) this.active.set(i);

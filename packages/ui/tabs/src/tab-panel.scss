@@ -1,0 +1,16 @@
+// TabPanel: a plain block. While it is a Tab stop of its own (nothing inside can take focus), keyboard focus draws the
+// ring around it.
+@use '../../internal/scss/a11y';
+
+:host(.opor-tab-panel) {
+  display: block;
+  border-radius: var(--opor-radius-sm);
+}
+
+:host(.opor-tab-panel[hidden]) {
+  display: none;
+}
+
+:host(.opor-tab-panel:focus-visible) {
+  @include a11y.focus-ring;
+}

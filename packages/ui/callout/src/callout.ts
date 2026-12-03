@@ -30,7 +30,7 @@ export type OporCalloutSize = 'sm' | 'md';
  *   render the region says its title and text once.
  *
  * ```html
- * <opor-callout tone="danger" title="Last load failed">ORA-01017 on PROD_RSI_01.<button opor-button size="sm" slot="actions">Retry</button></opor-callout>
+ * <opor-callout tone="danger" title="Last load failed">ORA-01017 on PROD_ACME_01.<button opor-button size="sm" slot="actions">Retry</button></opor-callout>
  * ```
  */
 @Component({
@@ -70,7 +70,7 @@ export type OporCalloutSize = 'sm' | 'md';
       </div>
       @if (primitive.isDismissible()) {
         <div class="close" data-opor-own>
-          <button opor-icon-button size="sm" class="dismiss" [label]="primitive.dismissName()" [attr.lang]="primitive.dismissLang()" (click)="primitive.requestDismiss()">
+          <button opor-icon-button size="sm" class="dismiss" data-opor-own [label]="primitive.dismissName()" [attr.lang]="primitive.dismissLang()" (click)="primitive.requestDismiss()">
             <svg slot="icon" stroke-width="2" opor-icon name="x"></svg>
           </button>
         </div>

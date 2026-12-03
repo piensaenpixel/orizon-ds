@@ -53,7 +53,7 @@ export const Dots: Story = {
         <opor-status-dot tone="violet" label="Agent" /><opor-status-dot tone="blue" label="Informative" /><opor-status-dot tone="neutral" label="Idle" />
       </div>
       <div class="sb-row"><opor-status-dot tone="green" isPulsing /><span>Nightly batch is running</span></div>
-      <div class="sb-row"><opor-status-dot tone="amber" size="sm" /><span>PROD_RSI_01 · source not loaded (sm)</span></div>
+      <div class="sb-row"><opor-status-dot tone="amber" size="sm" /><span>PROD_ACME_01 · source not loaded (sm)</span></div>
     </div>`,
   }),
 };

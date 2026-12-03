@@ -1,0 +1,25 @@
+{
+  "color": {
+    "text-link": {
+      "accent": {
+        "$value": "{color.accent.text}",
+        "$type": "color",
+        "$description": "TextLink accent: the accent colour for a secondary action in running text"
+      },
+      "underline": {
+        "$value": "color-mix(in srgb, {color.text-link.accent} 40%, transparent)",
+        "$type": "color",
+        "$description": "TextLink accent: its underline at rest (full colour on hover)"
+      }
+    }
+  },
+  "size": {
+    "text-link": {
+      "underline-offset": {
+        "$value": "{primitive.dimension.0-5}",
+        "$type": "dimension",
+        "$description": "TextLink: the gap between the text and its underline, 2px"
+      }
+    }
+  }
+}

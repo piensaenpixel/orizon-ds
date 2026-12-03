@@ -98,7 +98,7 @@ export const WithUndo: Story = {
 export const Amber: Story = { args: { message: 'The database answered slowly: the numbers may be late', tone: 'amber', hasAction: true } };
 export const Red: Story = {
   name: 'Red (stays until dismissed)',
-  args: { message: "Couldn't connect to PROD_RSI_01", tone: 'red' },
+  args: { message: "Couldn't connect to PROD_ACME_01", tone: 'red' },
 };
 export const Neutral: Story = { args: { message: 'A new version of the agent is available', tone: 'neutral', hasAction: true } };
 export const InAModal: Story = {

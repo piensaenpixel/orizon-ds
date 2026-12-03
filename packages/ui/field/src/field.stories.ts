@@ -66,7 +66,7 @@ export const Group: Story = {
   name: 'Around a group',
   parameters: { docs: { description: { story: 'Checkboxes with their own text name themselves: the Field becomes role="group" named by its label.' } } },
   render: () => ({
-    template: `<opor-field label="Databases" hint="Pick the ones to analyze"><div class="sb-stack"><label><input type="checkbox" checked /> PROD_RSI_01</label><label><input type="checkbox" /> DWH_RSI</label></div></opor-field>`,
+    template: `<opor-field label="Databases" hint="Pick the ones to analyze"><div class="sb-stack"><label><input type="checkbox" checked /> PROD_ACME_01</label><label><input type="checkbox" /> DWH_ACME</label></div></opor-field>`,
   }),
 };
 export const ReactiveForm: Story = {

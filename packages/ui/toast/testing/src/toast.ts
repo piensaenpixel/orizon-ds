@@ -2,15 +2,21 @@ import { ComponentHarness } from '@angular/cdk/testing';
 import type { OporToastTone } from '@opor/primitives/toast';
 
 /**
- * Test harness for `opor-toaster`. It reads the toast shown (not the ones playing their exit).
+ * Test harness for `opor-toaster`. It reads the toast shown (not the ones playing their exit), in the region the
+ * Toaster keeps at the end of `<body>`.
  */
 export class OporToasterHarness extends ComponentHarness {
   static hostSelector = 'opor-toaster';
 
-  private readonly toast = this.locatorForOptional('.notice[data-opor-toast]:not([data-opor-leaving])');
-  private readonly message = this.locatorForOptional('.notice[data-opor-toast]:not([data-opor-leaving]) .message');
-  private readonly actionButton = this.locatorForOptional('.notice[data-opor-toast]:not([data-opor-leaving]) .action');
-  private readonly dismissButton = this.locatorForOptional('.notice[data-opor-toast]:not([data-opor-leaving]) .dismiss');
+  // The region lives at the end of <body>: the host names it in data-opor-region
+  private async find(selector: string) {
+    const id = await (await this.host()).getAttribute('data-opor-region');
+    return this.documentRootLocatorFactory().locatorForOptional(`#${id} ${selector}`)();
+  }
+  private readonly toast = () => this.find('.notice[data-opor-toast]:not([data-opor-leaving])');
+  private readonly message = () => this.find('.notice[data-opor-toast]:not([data-opor-leaving]) .message');
+  private readonly actionButton = () => this.find('.notice[data-opor-toast]:not([data-opor-leaving]) .action');
+  private readonly dismissButton = () => this.find('.notice[data-opor-toast]:not([data-opor-leaving]) .dismiss');
 
   /** A toast is shown. */
   async isShown(): Promise<boolean> {
@@ -54,7 +60,7 @@ export class OporToasterHarness extends ComponentHarness {
 
   /** An open modal dialog owns the region (`aria-owns`). */
   async isInModal(): Promise<boolean> {
-    const region = await this.locatorForOptional('.region[data-in-modal]')();
-    return region !== null;
+    const id = await (await this.host()).getAttribute('data-opor-region');
+    return (await this.documentRootLocatorFactory().locatorForOptional(`#${id}[data-in-modal]`)()) !== null;
   }
 }

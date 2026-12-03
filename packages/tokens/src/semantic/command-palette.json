@@ -1,0 +1,40 @@
+{
+  "color": {
+    "command-palette": {
+      "foot": {
+        "$value": "{color.surface.subtle}",
+        "$type": "color",
+        "$description": "CommandPalette: the foot with the key hints"
+      },
+      "anchored-edge": {
+        "$value": "{color.accent.default}",
+        "$type": "color",
+        "$description": "CommandPalette: the ring of a palette opened over its search field (anchor), so it reads as that field"
+      }
+    }
+  },
+  "size": {
+    "command-palette": {
+      "width": {
+        "$value": "{primitive.dimension.170}",
+        "$type": "dimension",
+        "$description": "CommandPalette: its width (680px), less on a narrow screen"
+      },
+      "field": {
+        "$value": "{primitive.dimension.12}",
+        "$type": "dimension",
+        "$description": "CommandPalette: the height of its search field (48px)"
+      },
+      "list": {
+        "$value": "{primitive.dimension.130}",
+        "$type": "dimension",
+        "$description": "CommandPalette: the tallest its list of results gets (520px)"
+      },
+      "max-height": {
+        "$value": "{primitive.dimension.screen-height-70}",
+        "$type": "dimension",
+        "$description": "CommandPalette: the tallest it gets, 70% of the screen's height"
+      }
+    }
+  }
+}

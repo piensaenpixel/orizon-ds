@@ -1,0 +1,236 @@
+// Modal and the settings Modal. The host draws nothing in place: the surface renders in the CDK overlay (it is this
+// component's template, so these rules reach it). Plain: head (title, description, close), a body that scrolls and a
+// foot under a line. Settings: the sections column on the page tone and the content pane; on a phone a full-screen
+// sheet. The section shown is marked by its NavItem (filled), never a bar on the side. Semantic tokens only.
+@use '../../internal/scss/a11y';
+@use '../../internal/scss/overlay';
+
+// The backdrop, the CDK pane, the surface's entrance and exit, and the sheet's drag
+@include overlay.scrim('strong');
+@include overlay.dialog-pane;
+@include overlay.dialog-surface('.surface');
+@include overlay.sheet('.surface');
+
+:host(.opor-modal) {
+  display: none;
+}
+
+.surface {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: var(--opor-size-modal-md);
+  max-width: calc(var(--opor-size-overlay-screen-width) - 2 * var(--opor-size-modal-edge));
+  max-height: calc(var(--opor-size-overlay-screen-height) - 2 * var(--opor-size-modal-edge));
+  min-height: 0;
+  margin: var(--opor-size-modal-edge);
+  overflow: hidden;
+  color: var(--opor-color-text);
+  font-family: var(--opor-font-family-sans);
+  font-size: var(--opor-font-size-md);
+  line-height: var(--opor-font-line-height);
+}
+
+.surface[data-size='lg'] {
+  width: var(--opor-size-modal-lg);
+}
+
+.main {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.head {
+  display: flex;
+  flex: none;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--opor-space-3);
+  padding: var(--opor-space-5) var(--opor-space-6) var(--opor-space-1);
+}
+
+.titles {
+  min-width: 0;
+  padding-top: var(--opor-space-0-5);
+}
+
+// h2 and p: Bootstrap sets their margins, size and weight; every one is set here
+.title {
+  margin: 0;
+  color: var(--opor-color-text);
+  font-family: inherit;
+  font-size: var(--opor-font-size-lg);
+  font-weight: var(--opor-font-weight-medium);
+  line-height: var(--opor-font-line-height-snug);
+  overflow-wrap: anywhere;
+}
+
+.description {
+  margin: var(--opor-space-1) 0 0;
+  color: var(--opor-color-text-muted);
+  font-size: var(--opor-font-size-sm);
+  line-height: var(--opor-font-line-height-snug);
+}
+
+.close {
+  flex: none;
+  margin-inline-end: calc(-1 * var(--opor-space-1));
+}
+
+.body {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: var(--opor-space-4) var(--opor-space-6) var(--opor-space-6);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+// A body that scrolls with nothing focusable takes a Tab stop: its ring is drawn inside
+.body[tabindex='0']:focus-visible {
+  @include a11y.focus-ring-inset;
+}
+
+// The actions: spread to both ends; one alone sits at the end
+.foot {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--opor-space-3);
+  padding: var(--opor-space-3-5) var(--opor-space-6);
+  border-top: var(--opor-border-width) solid var(--opor-color-overlay-divider);
+}
+
+.foot:empty {
+  display: none;
+}
+
+.foot ::ng-deep > :only-child {
+  margin-inline-start: auto;
+}
+
+// Settings: the sections column and the content pane
+.surface[data-settings] {
+  flex-direction: row;
+  width: var(--opor-size-modal-lg);
+  height: var(--opor-size-modal-settings-height);
+}
+
+.side {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: var(--opor-size-modal-settings-side);
+  min-height: 0;
+  padding: var(--opor-space-5) var(--opor-space-3) var(--opor-space-3);
+  border-inline-end: var(--opor-border-width) solid var(--opor-color-modal-settings-edge);
+  background: var(--opor-color-modal-settings-side);
+}
+
+.side .title {
+  padding: 0 var(--opor-space-2) var(--opor-space-2);
+  font-weight: var(--opor-font-weight-semibold);
+}
+
+.side .description {
+  margin: 0;
+  padding: 0 var(--opor-space-2) var(--opor-space-2);
+}
+
+.corner {
+  position: absolute;
+  top: var(--opor-space-3);
+  inset-inline-end: var(--opor-space-3);
+  z-index: var(--opor-z-index-raised);
+}
+
+.surface[data-settings] .body {
+  padding: 0;
+}
+
+.surface[data-settings] .content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--opor-space-8);
+  box-sizing: border-box;
+  max-width: var(--opor-size-modal-settings-content);
+  margin: 0 auto;
+  padding: var(--opor-space-12) var(--opor-space-8) var(--opor-space-16);
+}
+
+.heading {
+  margin: 0 0 calc(-1 * var(--opor-space-2));
+  color: var(--opor-color-text);
+  font-family: inherit;
+  font-size: var(--opor-font-size-xl);
+  font-weight: var(--opor-font-weight-semibold);
+  line-height: var(--opor-font-line-height-tight);
+}
+
+// The settings Modal on a phone: a full-screen sheet; the sections sit on top and scroll in their own box
+.surface[data-sheet] {
+  flex-direction: column;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  border-radius: 0;
+  overflow: clip;
+  transition:
+    opacity var(--opor-motion-duration-slow) var(--opor-motion-easing-enter),
+    transform var(--opor-motion-duration-slow) var(--opor-motion-easing-enter),
+    translate var(--opor-motion-duration-slow) var(--opor-motion-easing-enter);
+}
+
+// It leaves downward, from where a swipe let go
+.surface[data-sheet][data-opor-leaving] {
+  opacity: 1;
+  transform: none;
+  translate: 0 100%;
+  transition: translate var(--opor-motion-duration-base) var(--opor-motion-easing-exit);
+}
+
+.surface[data-sheet] .side {
+  width: auto;
+  max-height: 40%;
+  padding: var(--opor-space-6) 0 0;
+  border-inline-end: 0;
+  border-bottom: var(--opor-border-width) solid var(--opor-color-modal-settings-edge);
+}
+
+.surface[data-sheet] .side .title,
+.surface[data-sheet] .side .description {
+  padding-inline: var(--opor-space-4) var(--opor-space-12);
+}
+
+.surface[data-sheet] .main {
+  position: static;
+}
+
+.surface[data-sheet] .corner {
+  top: var(--opor-space-2-5);
+  inset-inline-end: var(--opor-space-2-5);
+}
+
+.surface[data-sheet] .content {
+  gap: var(--opor-space-6);
+  padding: var(--opor-space-6) var(--opor-space-4) var(--opor-space-12);
+}
+
+.surface[data-sheet] .heading {
+  font-size: var(--opor-font-size-lg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .surface[data-sheet],
+  .surface[data-sheet][data-opor-leaving] {
+    transition: none;
+  }
+}

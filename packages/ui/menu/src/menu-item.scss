@@ -1,0 +1,177 @@
+// MenuItem: a row of a Menu on a native button. The row (height, padding, the fill under the pointer or the keyboard,
+// disabled) comes from overlay.row; keyboard focus adds the inset ring of a row in a list. Checked items show a
+// check, the current one a fill and an edge: never a bar on the start side.
+@use '../../internal/scss/a11y';
+@use '../../internal/scss/overlay';
+@use '../../internal/scss/reset';
+
+// The row of a list, filled under the pointer or keyboard focus
+@include overlay.row(':host(.opor-menu-item)', ':focus-visible');
+
+:host(.opor-menu-item) {
+  @include reset.native-control;
+
+  width: 100%;
+  background: transparent;
+  color: var(--opor-color-text-secondary);
+  font-size: var(--opor-font-size-md);
+  font-weight: var(--opor-font-weight-regular);
+  line-height: var(--opor-font-line-height-tight);
+  text-align: start;
+}
+
+@media (hover: hover) {
+  :host(.opor-menu-item:hover:not([data-disabled])) {
+    background: var(--opor-color-overlay-row-hover);
+    color: var(--opor-color-text);
+  }
+}
+
+:host(.opor-menu-item[aria-current='true']) {
+  background: var(--opor-color-surface-selected);
+  box-shadow: inset 0 0 0 var(--opor-border-width) var(--opor-color-border);
+  color: var(--opor-color-text);
+  font-weight: var(--opor-font-weight-medium);
+}
+
+// The check at the end of the current item: a shape, so the state does not rest on the fill alone
+.current {
+  flex: none;
+  width: var(--opor-size-icon-md);
+  height: var(--opor-size-icon-md);
+  margin-inline-start: auto;
+  stroke-width: var(--opor-icon-stroke-strong);
+}
+
+.hint + .current {
+  margin-inline-start: var(--opor-space-2);
+}
+
+// Destructive: the whole row in the destructive colour, on its wash under the pointer or the keyboard
+:host(.opor-menu-item[data-danger]) {
+  color: var(--opor-color-destructive);
+}
+
+:host(.opor-menu-item[data-danger]:focus-visible) {
+  background: var(--opor-color-destructive-bg);
+  color: var(--opor-color-destructive);
+}
+
+@media (hover: hover) {
+  :host(.opor-menu-item[data-danger]:hover:not([data-disabled])) {
+    background: var(--opor-color-destructive-bg);
+    color: var(--opor-color-destructive);
+  }
+}
+
+.start {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.start:empty,
+.slot:not(:has(*)) {
+  display: none;
+}
+
+// A choice keeps the room of its check when it is off, so the labels line up
+:host(.opor-menu-item[aria-checked]) .start,
+:host(.opor-menu-item[aria-pressed]) .start {
+  display: inline-flex;
+  width: var(--opor-size-icon-md);
+  height: var(--opor-size-icon-md);
+}
+
+.check {
+  width: 100%;
+  height: 100%;
+  stroke-width: var(--opor-icon-stroke-strong);
+}
+
+.slot ::ng-deep > * {
+  width: var(--opor-size-icon-md);
+  height: var(--opor-size-icon-md);
+  stroke-width: var(--opor-icon-stroke);
+}
+
+:host([data-tone='green']) .slot {
+  color: var(--opor-color-success-text);
+}
+
+:host([data-tone='amber']) .slot {
+  color: var(--opor-color-warning-text);
+}
+
+:host([data-tone='red']) .slot {
+  color: var(--opor-color-error-text);
+}
+
+:host([data-tone='violet']) .slot {
+  color: var(--opor-color-ai-text);
+}
+
+:host([data-tone='blue']) .slot {
+  color: var(--opor-color-info-text);
+}
+
+.label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hint {
+  flex: none;
+  margin-inline-start: auto;
+  padding-inline-start: var(--opor-space-3);
+  color: var(--opor-color-text-muted);
+  font-size: var(--opor-font-size-xs);
+}
+
+// On a filled row (current, keyboard focus, pointer) the hint steps up to keep its contrast on the fill (dark mode)
+:host(.opor-menu-item[aria-current='true']) .hint,
+:host(.opor-menu-item:focus-visible) .hint {
+  color: var(--opor-color-text-secondary);
+}
+
+@media (hover: hover) {
+  :host(.opor-menu-item:hover:not([data-disabled])) .hint {
+    color: var(--opor-color-text-secondary);
+  }
+}
+
+// A tile of a grid (the apps launcher): the icon over the label, centred, the label free to wrap
+:host(.opor-menu-item[data-tile]) {
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--opor-space-1-5);
+  height: auto;
+  padding: var(--opor-space-3-5) var(--opor-space-2) var(--opor-space-3);
+  color: var(--opor-color-text);
+  text-align: center;
+  white-space: normal;
+}
+
+:host(.opor-menu-item[data-tile]) .slot ::ng-deep > * {
+  width: var(--opor-size-icon-lg);
+  height: var(--opor-size-icon-lg);
+}
+
+:host(.opor-menu-item[data-tile]) .label {
+  overflow: visible;
+}
+
+:host(.opor-menu-item[data-tile]) .hint {
+  margin-inline-start: 0;
+  padding-inline-start: 0;
+}
+
+@media (forced-colors: active) {
+  :host(.opor-menu-item[aria-current='true']) {
+    outline: var(--opor-border-width) solid ButtonText;
+    outline-offset: calc(-1 * var(--opor-border-width));
+  }
+}

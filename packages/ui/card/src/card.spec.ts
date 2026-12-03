@@ -61,7 +61,7 @@ describe('OporCard', () => {
     const { loader } = await setup();
     const [, plain, actions] = await loader.getAllHarnesses(OporCardHarness);
     expect(await plain.hasHeader()).toBe(false);
-    expect(await plain.getTitle()).toBe('');
+    expect(await plain.getTitle()).toBeNull();
     expect(await plain.getLevel()).toBeNull();
     expect(await plain.getFooterText()).toBe('');
     expect(await actions.hasHeader()).toBe(true);

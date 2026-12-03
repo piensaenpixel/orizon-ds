@@ -1,0 +1,82 @@
+// TextLink: a button or a link that reads as text. `inherit` takes the colour around it; `accent` is the accent
+// colour. Both are always underlined: the underline is what says "link", not the colour alone (WCAG 1.4.1).
+// Host rules are :host(.opor-text-link…), so they outrank a global reset's `a` and `a:hover`.
+@use '../../internal/scss/a11y';
+@use '../../internal/scss/reset';
+
+:host(.opor-text-link) {
+  @include reset.native-control;
+
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--opor-space-1);
+  max-width: 100%;
+  padding: 0;
+  border-radius: var(--opor-radius-sm);
+  background: transparent;
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  text-align: start;
+  text-decoration: underline;
+  text-decoration-color: var(--opor-color-text-link-underline);
+  text-underline-offset: var(--opor-size-text-link-underline-offset);
+  vertical-align: baseline;
+  cursor: pointer;
+}
+
+:host(.opor-text-link[data-size='sm']) {
+  font-size: var(--opor-font-size-sm);
+}
+
+:host(.opor-text-link[data-variant='accent']) {
+  color: var(--opor-color-text-link-accent);
+}
+
+@media (hover: hover) {
+  :host(.opor-text-link:hover) {
+    text-decoration-color: currentcolor;
+  }
+}
+
+:host(.opor-text-link:focus-visible) {
+  @include a11y.focus-ring;
+}
+
+.text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.slot {
+  display: inline-flex;
+  flex: none;
+  align-self: center;
+}
+
+.slot:empty {
+  display: none;
+}
+
+.slot ::ng-deep > svg,
+.external {
+  width: var(--opor-size-icon-sm);
+  height: var(--opor-size-icon-sm);
+  stroke-width: var(--opor-icon-stroke);
+}
+
+.opor-visually-hidden {
+  @include a11y.visually-hidden;
+}
+
+// Forced colours: links take the system link colour and keep their underline
+@media (forced-colors: active) {
+  :host(.opor-text-link) {
+    border: 0;
+  }
+
+  :host(.opor-text-link[data-variant='accent']) {
+    color: LinkText;
+  }
+}

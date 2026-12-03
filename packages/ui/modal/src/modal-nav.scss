@@ -1,0 +1,46 @@
+// The sections of a settings Modal: the NavItems scroll in their column, the footer (the person signed in) sits under
+// a line. On a phone (the Modal is a sheet) the footer is hidden. Semantic tokens only.
+@use '../../internal/scss/a11y';
+
+:host(.opor-modal-nav) {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.sections {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--opor-space-1);
+  min-height: 0;
+  margin: 0 calc(-1 * var(--opor-space-1));
+  padding: 0 var(--opor-space-1);
+  overflow-y: auto;
+}
+
+.foot {
+  flex: none;
+  min-width: 0;
+  margin-top: var(--opor-space-3);
+  padding-top: var(--opor-space-3);
+  border-top: var(--opor-border-width) solid var(--opor-color-overlay-divider);
+}
+
+.foot:empty {
+  display: none;
+}
+
+:host-context([data-sheet]) .sections {
+  margin: 0;
+  padding: 0 var(--opor-space-3) var(--opor-space-3);
+}
+
+:host-context([data-sheet]) .foot {
+  display: none;
+}
+
+.opor-visually-hidden {
+  @include a11y.visually-hidden;
+}

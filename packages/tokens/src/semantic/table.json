@@ -1,10 +1,50 @@
 {
-  "table": {
-    "$description": "Semantic table tokens (light, the default theme). Components use only this layer.",
-    "wrap-min-width": {
-      "$value": "{primitive.dimension.40}",
-      "$type": "dimension",
-      "$description": "a Table column with wrap never gets narrower than this"
+  "color": {
+    "table": {
+      "head": {
+        "$value": "{color.text.muted}",
+        "$type": "color",
+        "$description": "Table: the header cells' text"
+      },
+      "head-divider": {
+        "$value": "{color.border.subtle}",
+        "$type": "color",
+        "$description": "Table: the line under the header"
+      },
+      "divider": {
+        "$value": "{color.border.subtle}",
+        "$type": "color",
+        "$description": "Table: the line between rows (the header's line is the same colour, drawn heavier where needed)"
+      },
+      "row-hover": {
+        "$value": "{color.surface.subtle}",
+        "$type": "color",
+        "$description": "Table: a clickable row under the pointer or with focus inside"
+      },
+      "row-selected": {
+        "$value": "{color.surface.selected}",
+        "$type": "color",
+        "$description": "Table: a selected row (isRowSelected), a background, never a coloured edge"
+      },
+      "fade-mask": {
+        "$value": "{primitive.color.black}",
+        "$type": "color",
+        "$description": "Table: the opaque end of the edge fade's mask (only its alpha counts, so the fade works on any surface)"
+      }
+    }
+  },
+  "size": {
+    "table": {
+      "fade": {
+        "$value": "{primitive.dimension.7}",
+        "$type": "dimension",
+        "$description": "Table: how wide the edge fade is on a side with more columns, 28px"
+      },
+      "wrap-min-width": {
+        "$value": "{primitive.dimension.40}",
+        "$type": "dimension",
+        "$description": "a Table column with wrap never gets narrower than this"
+      }
     }
   }
 }

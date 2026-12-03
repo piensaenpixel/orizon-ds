@@ -1,0 +1,11 @@
+{
+  "color": {
+    "section-title": {
+      "text": {
+        "$value": "{color.text.muted}",
+        "$type": "color",
+        "$description": "SectionTitle: the small uppercase heading of a section (4.5:1 at 11px in both themes)"
+      }
+    }
+  }
+}

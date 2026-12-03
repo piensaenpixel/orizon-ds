@@ -1,0 +1,66 @@
+// Check chip: a rounded box with a small check box inside. Ticked: the box fills and shows a check, and the chip gets
+// a stronger ring (shape and weight, not colour alone).
+@use '../../internal/scss/a11y';
+@use '../../internal/scss/checkbox';
+@use 'chip-base';
+@include chip-base.pill('.opor-chip-check');
+@include chip-base.pressable('.opor-chip-check');
+
+:host(.opor-chip-check) {
+  padding-inline-start: var(--opor-space-2);
+  border-radius: var(--opor-radius);
+  background: var(--opor-color-chip-bg);
+  box-shadow: inset 0 0 0 var(--opor-border-width) var(--opor-color-chip-edge);
+  color: var(--opor-color-chip-text-selected);
+}
+
+:host(.opor-chip-check[data-checked]) {
+  box-shadow: inset 0 0 0 var(--opor-border-width-selected) var(--opor-color-chip-edge-selected);
+}
+
+:host(.opor-chip-check:focus-visible) {
+  @include a11y.focus-ring;
+}
+
+.box {
+  @include checkbox.box(var(--opor-size-chip-box), null, var(--opor-color-chip-check));
+}
+
+.check {
+  width: var(--opor-size-icon-xs);
+  height: var(--opor-size-icon-xs);
+  stroke-width: var(--opor-icon-stroke-strong);
+  opacity: 0;
+}
+
+:host(.opor-chip-check[data-checked]) .box {
+  @include checkbox.box-on(var(--opor-color-chip-check-box));
+}
+
+:host(.opor-chip-check[data-checked]) .check {
+  opacity: 1;
+}
+
+:host(.opor-chip-check[aria-invalid='true']:not([data-checked])) {
+  box-shadow: inset 0 0 0 var(--opor-border-width-selected) var(--opor-color-error);
+}
+
+@media (forced-colors: active) {
+  :host(.opor-chip-check) {
+    border-color: ButtonText;
+  }
+
+  .box {
+    border: var(--opor-border-width) solid ButtonText;
+  }
+
+  :host(.opor-chip-check[data-checked]) {
+    border-color: Highlight;
+  }
+
+  :host(.opor-chip-check[data-checked]) .box {
+    border-color: Highlight;
+    background: Highlight;
+    color: HighlightText;
+  }
+}

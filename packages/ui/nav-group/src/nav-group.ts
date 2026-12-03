@@ -32,7 +32,7 @@ import { OporNavGroupPrimitive } from '@opor/primitives/nav-group';
   template: `
     @if (group.label()) {
       @if (group.isFoldable()) {
-        <button type="button" class="header toggle" data-opor-own [attr.aria-expanded]="group.open()" [attr.aria-controls]="group.contentId" (click)="group.toggle()">
+        <button type="button" class="header toggle" data-opor-own [attr.aria-expanded]="group.current()" [attr.aria-controls]="group.contentId" (click)="group.toggle()">
           <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="m9 18 6-6-6-6" />
           </svg>

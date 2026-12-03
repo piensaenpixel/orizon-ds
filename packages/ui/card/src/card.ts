@@ -5,11 +5,12 @@ import {
   ViewEncapsulation,
   booleanAttribute,
   computed,
+  inject,
   input,
   numberAttribute,
   viewChild,
 } from '@angular/core';
-import { oporId } from '@opor/primitives/core';
+import { OPOR_SECTION_LEVEL, type OporSectionLevelContext, oporClampLevel, oporId } from '@opor/primitives/core';
 import { oporHasContent } from '@opor/ui/internal';
 
 /** The heading level of the card's title, to fit the page outline. */
@@ -23,6 +24,8 @@ export type OporCardLevel = 2 | 3 | 4 | 5 | 6;
  * - `[slot=actions]` goes on the end side of the header (a header with only actions is drawn too).
  * - `[slot=footer]` goes under a line, full width.
  * - `isPadded` pads the body, never the header or the footer.
+ * - The sections inside it (SectionTitle, CollapsibleSection) are one level below its title (`OPOR_SECTION_LEVEL`);
+ *   without a title they keep the level around it.
  * - `titleId` sets the heading's id, to name something inside the card with `aria-labelledby`.
  * - Empty slots draw nothing.
  *
@@ -33,6 +36,17 @@ export type OporCardLevel = 2 | 3 | 4 | 5 | 6;
 @Component({
   selector: 'opor-card',
   exportAs: 'oporCard',
+  // The sections inside (SectionTitle, CollapsibleSection) sit one level below its title
+  providers: [
+    {
+      provide: OPOR_SECTION_LEVEL,
+      useFactory: (): OporSectionLevelContext => {
+        const card = inject(OporCard);
+        const parent = inject(OPOR_SECTION_LEVEL, { optional: true, skipSelf: true });
+        return { level: computed(() => (card.title() ? card.level() + 1 : parent?.level())) };
+      },
+    },
+  ],
   template: `
     <div class="head">
       @if (title()) {
@@ -77,7 +91,7 @@ export class OporCard {
   readonly meta = input<string | number | null | undefined>(undefined);
   /** The heading level, 2 to 6 (3 by default). */
   readonly level = input<OporCardLevel, unknown>(3, {
-    transform: (value: unknown) => Math.min(6, Math.max(2, Math.round(numberAttribute(value, 3)))) as OporCardLevel,
+    transform: (value: unknown) => oporClampLevel(numberAttribute(value, 3)) as OporCardLevel,
   });
   /** Pads the body (never the header or the footer). */
   readonly isPadded = input(false, { transform: booleanAttribute });

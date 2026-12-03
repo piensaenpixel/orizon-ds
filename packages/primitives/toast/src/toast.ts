@@ -63,8 +63,10 @@ const SAY_DELAY_MS = 100;
  *   (`role="status"`) and, for a red toast, an alert one (`role="alert"`). `said()` is what they hold: empty first,
  *   then the message after a short delay, so a repeated message is read again. The toast's buttons sit outside them,
  *   so their names are not read as part of the message.
- * - The region the UI passes to `attach` stays in this host (it is never moved). While an `aria-modal` dialog is open
- *   the region's id is added to the dialog's `aria-owns` (`oporOwnInModal`), so a screen reader that ignores
+ * - The region the UI passes to `attach` moves to the end of `<body>`, marked `aria-live="off"` (its live regions
+ *   inside keep their own politeness), and is removed when the Toaster goes. A direct child of body with `aria-live`
+ *   is the one sibling a modal dialog does not make inert (`oporInertBackground`). While an `aria-modal` dialog is
+ *   open the region's id is also added to the dialog's `aria-owns` (`oporOwnInModal`), so a screen reader that ignores
  *   everything outside the dialog still reaches it; `isInModal` says so. A native `<dialog>` opened with `showModal()`
  *   puts the page, toasts included, behind its top layer: give that dialog `aria-modal="true"` and keep toasts for
  *   after it closes.
@@ -72,6 +74,8 @@ const SAY_DELAY_MS = 100;
  * - Escape, with focus inside a toast that does not time out, closes it. Closing it from within puts focus back where
  *   it came from.
  * - Alt+Shift+T (`OPOR_FOCUS_ACTION_SHORTCUT`) moves focus to the toast's first button (its action, else Dismiss).
+ *   Not while a modal dialog is open: the dialog keeps focus inside it, so the shortcut does nothing and the hint is
+ *   not read. Its toasts are still read, and the person reaches the action after the dialog closes.
  */
 @Directive({
   selector: '[oporToasterPrimitive]',
@@ -119,7 +123,7 @@ export class OporToasterPrimitive {
           clearTimeout(sayTimer);
           this.said.set(null);
           if (t) {
-            const said = { message: t.message, hasHint: !!t.action, isAlert: t.tone === 'red' };
+            const said = { message: t.message, hasHint: !!t.action && !this.isInModal(), isAlert: t.tone === 'red' };
             sayTimer = setTimeout(() => this.said.set(said), SAY_DELAY_MS);
           }
         }
@@ -140,7 +144,8 @@ export class OporToasterPrimitive {
       if (this.isActive()) untracked(() => this.place());
     });
     oporShortcut(OPOR_FOCUS_ACTION_SHORTCUT, () => {
-      if (!this.isActive()) return false;
+      // A modal dialog keeps focus inside it: the toast is outside
+      if (!this.isActive() || this.isInModal()) return false;
       const button = this.region?.querySelector<HTMLElement>('[data-opor-toast]:not([data-opor-leaving]) button');
       if (!button) return false;
       if (!button.closest('[data-opor-toast]')?.contains(this.doc.activeElement)) this.back = this.doc.activeElement as HTMLElement | null;
@@ -153,6 +158,7 @@ export class OporToasterPrimitive {
       clearTimeout(sayTimer);
       this.observer?.disconnect();
       this.release();
+      this.region?.remove();
     });
   }
 
@@ -164,6 +170,9 @@ export class OporToasterPrimitive {
   /** The region the UI renders (always there, with the live regions inside, so they exist before the first message). */
   attach(region: HTMLElement): void {
     this.region = region;
+    // A direct child of body with aria-live: a modal dialog leaves it out of the inert background
+    region.setAttribute('aria-live', 'off');
+    if (this.doc.body && region.parentElement !== this.doc.body) this.doc.body.appendChild(region);
     this.observer?.disconnect();
     if (typeof MutationObserver !== 'undefined' && this.doc.body) {
       // A dialog opening or closing anywhere: an aria-modal element added or removed, or its attribute changed

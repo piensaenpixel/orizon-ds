@@ -1,1 +1,1 @@
-export { OporInput, type OporInputSize } from './input';
+export { OporInput, type OporInputSize, type OporInputVariant } from './input';

@@ -12,13 +12,18 @@ export type OporIconName =
   | 'circle-x'
   | 'octagon-alert'
   | 'copy'
-  | 'download';
+  | 'download'
+  | 'external-link'
+  | 'chevron-down'
+  | 'chevron-right'
+  | 'search';
 
 /**
  * One icon drawn by a component (a check, an X, a warning triangle…), so each path lives in one place. Put it on an
  * `<svg>`: `<svg opor-icon name="check" class="check"></svg>`. The svg gets the viewBox, the stroke and `aria-hidden`; its
  * size, stroke width and colour come from the component's styles (or a `stroke-width` attribute on the svg).
- * Internal: icons a person adds come from their own set (lucide) through a slot.
+ * Internal: icons a person adds come from their own set (lucide) through a slot. A chevron that points at the end side
+ * (`chevron-right`) mirrors in right-to-left with `:dir(rtl) { scale: -1 1; }` in the component.
  */
 @Component({
   selector: 'svg[opor-icon]',
@@ -67,6 +72,21 @@ export type OporIconName =
       @case ('copy') {
         <svg:rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
         <svg:path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+      }
+      @case ('chevron-down') {
+        <svg:path d="m6 9 6 6 6-6" />
+      }
+      @case ('chevron-right') {
+        <svg:path d="m9 18 6-6-6-6" />
+      }
+      @case ('search') {
+        <svg:circle cx="11" cy="11" r="8" />
+        <svg:path d="m21 21-4.3-4.3" />
+      }
+      @case ('external-link') {
+        <svg:path d="M15 3h6v6" />
+        <svg:path d="M10 14 21 3" />
+        <svg:path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
       }
       @case ('download') {
         <svg:path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />

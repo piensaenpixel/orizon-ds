@@ -1,0 +1,213 @@
+// Overlay mixins shared by the @opor/ui components (batch 3: Menu, Popover, Toggletip, PresetSelect, MultiSelect,
+// Modal, SidePanel, CommandPalette; the Select list uses `layer` and `row`). Semantic tokens only. Motion uses
+// transitions, not keyframes, so a layer closed half-way through its entrance turns back from where it is.
+@use 'a11y';
+
+// An anchored layer (a Menu, a Popover, the Select list): its surface, and its motion. It scales in from its anchor
+// (oporLayer sets transform-origin toward it) and leaves shorter while it carries data-opor-leaving, taking no clicks
+// (make it inert too). No movement with reduced motion; a visible edge in forced colours
+@mixin layer($selector: '.layer') {
+  #{$selector} {
+    box-sizing: border-box;
+    padding: var(--opor-space-1);
+    border-radius: var(--opor-overlay-radius-layer);
+    background: var(--opor-color-overlay-layer);
+    box-shadow: var(--opor-overlay-shadow-layer);
+    color: var(--opor-color-text-secondary);
+    font-family: var(--opor-font-family-sans);
+    font-size: var(--opor-font-size-md);
+    outline: 0;
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity var(--opor-motion-duration-base) var(--opor-motion-easing-enter),
+      transform var(--opor-motion-duration-base) var(--opor-motion-easing-enter);
+
+    @starting-style {
+      opacity: 0;
+      transform: scale(var(--opor-motion-press-scale));
+    }
+  }
+
+  #{$selector}[data-opor-leaving] {
+    opacity: 0;
+    transform: scale(var(--opor-motion-press-scale));
+    transition-duration: var(--opor-motion-duration-exit);
+    transition-timing-function: var(--opor-motion-easing-exit);
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #{$selector},
+    #{$selector}[data-opor-leaving] {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    #{$selector} {
+      border: var(--opor-border-width) solid transparent;
+    }
+  }
+}
+
+// A row in a layer (a Menu item, a Select option, a CommandPalette result). $active is the selector of the row under
+// the keyboard (data-active for an aria-activedescendant list, :focus-visible for a menu that moves focus). It is
+// filled and carries the inset focus ring (the fill alone is too faint to show where the keyboard is), never a bar on
+// its side; forced colours paint the ring
+@mixin row($selector: '.layer-row', $active: '[data-active]') {
+  #{$selector} {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--opor-space-2);
+    min-height: var(--opor-size-overlay-row);
+    padding: 0 var(--opor-space-2);
+    border-radius: var(--opor-overlay-radius-row);
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  #{$selector}#{$active} {
+    background: var(--opor-color-overlay-row-hover);
+    color: var(--opor-color-text);
+
+    @include a11y.focus-ring-inset;
+  }
+
+  #{$selector}[aria-disabled='true'],
+  #{$selector}[data-disabled] {
+    cursor: default;
+    opacity: var(--opor-opacity-disabled-control);
+  }
+}
+
+// The backdrop of a modal surface: oporDialog gives it the class opor-scrim (OPOR_SCRIM_CLASS). It lives in the CDK
+// overlay container, outside the component, so the rule is not scoped (::ng-deep); include it once per component that
+// opens a dialog. $strength: strong (Modal, SidePanel) or default (CommandPalette). It fades in with the surface and
+// out faster while it carries data-opor-leaving
+@mixin scrim($strength: 'strong') {
+  ::ng-deep .cdk-overlay-backdrop.opor-scrim {
+    @if $strength == 'strong' {
+      background: var(--opor-color-scrim-strong);
+    } @else {
+      background: var(--opor-color-scrim);
+    }
+
+    overscroll-behavior: contain;
+    transition: opacity var(--opor-motion-duration-base) var(--opor-motion-easing-enter);
+  }
+
+  ::ng-deep .cdk-overlay-backdrop.opor-scrim[data-opor-leaving] {
+    transition-duration: var(--opor-motion-duration-exit);
+    transition-timing-function: var(--opor-motion-easing-exit);
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    ::ng-deep .cdk-overlay-backdrop.opor-scrim {
+      transition: none;
+    }
+  }
+}
+
+// The CDK pane of a modal surface (OPOR_DIALOG_PANE_CLASS): the CDK container is the dialog element (role, name,
+// focus trap) and the surface inside it draws the box, so the container only lays it out. When nothing inside asks
+// for focus, the title takes it (data-opor-dialog-title, tabindex -1): forced colours show where focus is
+@mixin dialog-pane {
+  ::ng-deep .opor-dialog-pane > .cdk-dialog-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    outline: 0;
+  }
+
+  ::ng-deep .opor-dialog-pane > .cdk-dialog-container > * {
+    min-height: 0;
+  }
+
+  ::ng-deep [data-opor-dialog-title]:focus-visible {
+    @include a11y.focus-ring;
+  }
+}
+
+// A modal surface (Modal, CommandPalette): it rises and scales in, and leaves shorter while it carries
+// data-opor-leaving. No movement with reduced motion; a visible edge in forced colours. SidePanel slides from its
+// side instead: it brings its own keyframes
+@mixin dialog-surface($selector: '.surface') {
+  #{$selector} {
+    border-radius: var(--opor-overlay-radius-dialog);
+    background: var(--opor-color-overlay-dialog);
+    box-shadow: var(--opor-overlay-shadow-dialog);
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity var(--opor-motion-duration-slow) var(--opor-motion-easing-enter),
+      transform var(--opor-motion-duration-slow) var(--opor-motion-easing-enter);
+
+    @starting-style {
+      opacity: 0;
+      transform: scale(var(--opor-motion-press-scale));
+    }
+  }
+
+  #{$selector}[data-opor-leaving] {
+    opacity: 0;
+    transform: scale(var(--opor-motion-press-scale));
+    transition-duration: var(--opor-motion-duration-exit);
+    transition-timing-function: var(--opor-motion-easing-exit);
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #{$selector},
+    #{$selector}[data-opor-leaving] {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    #{$selector} {
+      border: var(--opor-border-width) solid CanvasText;
+    }
+  }
+}
+
+// A bottom sheet being dragged (oporSheetDrag marks it data-opor-dragging): it follows the finger with no transition
+// and selects no text. The area marked data-opor-sheet-handle gets a grab bar
+@mixin sheet($selector: '.surface') {
+  #{$selector}[data-opor-dragging],
+  #{$selector}[data-opor-dragging] * {
+    cursor: grabbing;
+    user-select: none;
+  }
+
+  #{$selector}[data-opor-dragging] {
+    transition: none;
+  }
+
+  #{$selector} [data-opor-sheet-handle] {
+    position: relative;
+    cursor: grab;
+    touch-action: pan-x;
+  }
+
+  #{$selector} [data-opor-sheet-handle]::before {
+    content: '';
+    position: absolute;
+    top: var(--opor-space-2);
+    left: 50%;
+    width: var(--opor-space-8);
+    height: var(--opor-space-1);
+    margin-left: calc(-1 * var(--opor-space-8) / 2);
+    border-radius: var(--opor-radius-pill);
+    background: var(--opor-color-border-heavy);
+  }
+
+  @media (forced-colors: active) {
+    #{$selector} [data-opor-sheet-handle]::before {
+      background: CanvasText;
+    }
+  }
+}

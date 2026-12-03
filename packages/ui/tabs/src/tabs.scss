@@ -1,0 +1,50 @@
+// Tabs: a row of tabs over a hairline. One line under the selected tab slides to it (--_line-x and --_line-w, its
+// offset and width, measured by the component). Never a bar on the start side. Semantic tokens only.
+:host(.opor-tabs) {
+  position: relative;
+  display: flex;
+  gap: var(--opor-space-5);
+  margin-bottom: var(--opor-space-5);
+  overflow-x: auto;
+  border-bottom: var(--opor-border-width) solid var(--opor-color-tabs-divider);
+  font-family: var(--opor-font-family-sans);
+  scrollbar-width: none;
+}
+
+.line {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: var(--opor-border-width);
+  height: var(--opor-border-width-selected);
+  background: var(--opor-color-tabs-line);
+  opacity: 0;
+  transform: translateX(var(--_line-x, 0)) scaleX(var(--_line-w, 0));
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+:host(.opor-tabs[data-has-line]) .line {
+  opacity: 1;
+}
+
+.line.is-ready {
+  transition: transform var(--opor-motion-duration-slow) var(--opor-motion-easing-enter);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line.is-ready {
+    transition: none;
+  }
+}
+
+// Forced colours: the line takes the highlight colour (the selected tab is also underlined, see tab.scss)
+@media (forced-colors: active) {
+  :host(.opor-tabs) {
+    border-bottom-color: CanvasText;
+  }
+
+  .line {
+    background: Highlight;
+  }
+}

@@ -89,6 +89,18 @@
         "$type": "dimension",
         "$description": "a fixed 20px line: radio and checkbox labels align with their 16px box"
       }
+    },
+    "letter-spacing": {
+      "caps": {
+        "$value": "{primitive.letter-spacing.caps}",
+        "$type": "dimension",
+        "$description": "small uppercase text: SectionTitle"
+      },
+      "initials": {
+        "$value": "{primitive.letter-spacing.initials}",
+        "$type": "dimension",
+        "$description": "the initials of an Avatar"
+      }
     }
   }
 }

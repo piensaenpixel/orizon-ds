@@ -1,0 +1,31 @@
+{
+  "size": {
+    "side-panel": {
+      "md": {
+        "$value": "{primitive.dimension.140}",
+        "$type": "dimension",
+        "$description": "SidePanel: width of an md SidePanel, the default (560px)"
+      },
+      "lg": {
+        "$value": "{primitive.dimension.200}",
+        "$type": "dimension",
+        "$description": "SidePanel: width of an lg SidePanel (800px)"
+      },
+      "inline-height": {
+        "$value": "{primitive.dimension.130}",
+        "$type": "dimension",
+        "$description": "SidePanel: height of an inline SidePanel drawn in the page (520px)"
+      },
+      "gap": {
+        "$value": "{space.2}",
+        "$type": "dimension",
+        "$description": "SidePanel: the room between a floating SidePanel and the edges of the screen (8px)"
+      },
+      "sheet-height": {
+        "$value": "{primitive.dimension.screen-height-92}",
+        "$type": "dimension",
+        "$description": "SidePanel on a phone: a bottom sheet is as tall as its content, up to 92% of the screen's height"
+      }
+    }
+  }
+}

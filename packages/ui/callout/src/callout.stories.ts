@@ -50,17 +50,17 @@ export const Success = one(
   `<opor-callout tone="success">GitHub connected · Orizon app in the acme organization · 3 repositories<opor-badge tone="green" slot="actions">Active</opor-badge></opor-callout>`,
 );
 export const Danger = one(
-  `<opor-callout tone="danger" title="Last load failed">ORA-01017 on PROD_RSI_01 at 06:02. Detections on this database use yesterday’s data.<button opor-button size="sm" slot="actions">Retry</button></opor-callout>`,
+  `<opor-callout tone="danger" title="Last load failed">ORA-01017 on PROD_ACME_01 at 06:02. Detections on this database use yesterday’s data.<button opor-button size="sm" slot="actions">Retry</button></opor-callout>`,
 );
 export const WithTitle = one(`<opor-callout title="Weekly summary">Orizon writes it every Monday at 08:00 from this report’s widgets.</opor-callout>`, 'With title');
 export const Wrapping = one(
-  `<div style="max-width: 380px"><opor-callout tone="warning">This table hasn’t been loaded for PROD_RSI_01 yet. Detections that use it will have no data until it’s loaded.<button opor-button size="sm" slot="actions">Load</button></opor-callout></div>`,
+  `<div style="max-width: 380px"><opor-callout tone="warning">This table hasn’t been loaded for PROD_ACME_01 yet. Detections that use it will have no data until it’s loaded.<button opor-button size="sm" slot="actions">Load</button></opor-callout></div>`,
   'Wrapping text with action',
 );
 export const NarrowContainer = one(
   `<div class="sb-stack" style="max-width: 260px">
     <opor-callout tone="danger">The user can’t read <code>CONTROL_MANAGEMENT_PACK_ACCESS</code>. Grant SELECT on it and test again.<button opor-button size="sm" slot="actions">Test again</button></opor-callout>
-    <opor-callout isDismissible>Orizon answered from the last 7 days of PROD_RSI_01.</opor-callout>
+    <opor-callout isDismissible>Orizon answered from the last 7 days of PROD_ACME_01.</opor-callout>
     <opor-callout tone="warning" isDismissible>Some sources are still loading.<button opor-button size="sm" slot="actions">Load</button></opor-callout>
   </div>`,
   'Narrow container',

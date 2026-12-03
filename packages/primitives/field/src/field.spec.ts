@@ -30,7 +30,7 @@ import { OporFieldPrimitive } from './field';
     </div>
     <div class="dbs" oporFieldPrimitive #dbs="oporFieldPrimitive" label="Databases" hint="Pick the ones to analyze">
       <span [id]="dbs.labelId">Databases</span>
-      <label><input type="checkbox" />PROD_RSI_01</label>
+      <label><input type="checkbox" />PROD_ACME_01</label>
       <span [id]="dbs.hintId">Pick the ones to analyze</span>
     </div>
   `,

@@ -1,0 +1,255 @@
+// SidePanel. The host draws nothing in place unless it is inline: the surface renders in the CDK overlay (it is this
+// component's template, so these rules reach it). Head (tags, title, description, close), a body that scrolls, a foot
+// under a line. It slides in from its side; on a phone the end side panel is a bottom sheet that rises. Semantic tokens
+// only.
+@use '../../internal/scss/a11y';
+@use '../../internal/scss/overlay';
+
+// The backdrop, the CDK pane and the sheet's drag (SidePanel brings its own entrance: it slides from its side)
+@include overlay.scrim('strong');
+@include overlay.dialog-pane;
+@include overlay.sheet('.surface');
+
+:host(.opor-side-panel) {
+  display: none;
+}
+
+:host(.opor-side-panel[data-inline]) {
+  display: flex;
+  min-width: 0;
+}
+
+.surface {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: var(--opor-size-side-panel-md);
+  max-width: calc(var(--opor-size-overlay-screen-width) - 2 * var(--opor-size-side-panel-gap));
+  height: calc(var(--opor-size-overlay-screen-height) - 2 * var(--opor-size-side-panel-gap));
+  min-height: 0;
+  margin: var(--opor-size-side-panel-gap);
+  overflow: hidden;
+  border-radius: var(--opor-overlay-radius-dialog);
+  background: var(--opor-color-overlay-dialog);
+  box-shadow: var(--opor-overlay-shadow-panel);
+  color: var(--opor-color-text);
+  font-family: var(--opor-font-family-sans);
+  font-size: var(--opor-font-size-md);
+  line-height: var(--opor-font-line-height);
+  animation: opor-side-panel-in var(--opor-motion-duration-slow) var(--opor-motion-easing-enter) backwards;
+}
+
+.surface[data-size='lg'] {
+  width: var(--opor-size-side-panel-lg);
+}
+
+.surface[data-left] {
+  animation-name: opor-side-panel-in-left;
+}
+
+// It leaves toward its side, shorter
+.surface[data-opor-leaving] {
+  opacity: 0;
+  transform: translateX(var(--opor-space-6));
+  transition:
+    opacity var(--opor-motion-duration-exit) var(--opor-motion-easing-exit),
+    transform var(--opor-motion-duration-exit) var(--opor-motion-easing-exit);
+  pointer-events: none;
+}
+
+.surface[data-left][data-opor-leaving] {
+  transform: translateX(calc(-1 * var(--opor-space-6)));
+}
+
+@keyframes opor-side-panel-in {
+  from {
+    opacity: 0;
+    transform: translateX(var(--opor-space-8));
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes opor-side-panel-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(calc(-1 * var(--opor-space-8)));
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes opor-side-panel-rise {
+  from {
+    transform: translateY(100%);
+  }
+
+  to {
+    transform: none;
+  }
+}
+
+// Inline: a region in the page, with a ring instead of the floating shadow
+.surface[data-inline] {
+  width: 100%;
+  max-width: 100%;
+  height: var(--opor-size-side-panel-inline-height);
+  margin: 0;
+  box-shadow:
+    0 0 0 var(--opor-border-width) var(--opor-color-overlay-divider),
+    var(--opor-shadow-sm);
+  animation: none;
+}
+
+.head {
+  display: flex;
+  flex: none;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--opor-space-3);
+  padding: var(--opor-space-5) var(--opor-space-6);
+  border-bottom: var(--opor-border-width) solid var(--opor-color-overlay-divider);
+}
+
+.titles {
+  min-width: 0;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--opor-space-1-5);
+  margin-bottom: var(--opor-space-2);
+}
+
+.tags:empty {
+  display: none;
+}
+
+// h2 and p: Bootstrap sets their margins, size and weight; every one is set here
+.title {
+  margin: 0;
+  color: var(--opor-color-text);
+  font-family: inherit;
+  font-size: var(--opor-font-size-lg);
+  font-weight: var(--opor-font-weight-medium);
+  line-height: var(--opor-font-line-height-snug);
+  overflow-wrap: anywhere;
+}
+
+.description {
+  margin: var(--opor-space-1) 0 0;
+  color: var(--opor-color-text-muted);
+  font-size: var(--opor-font-size-sm);
+  line-height: var(--opor-font-line-height-snug);
+}
+
+.close {
+  flex: none;
+  margin-inline-end: calc(-1 * var(--opor-space-1));
+}
+
+.body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--opor-space-5);
+  min-height: 0;
+  padding: var(--opor-space-5) var(--opor-space-6);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.body[tabindex='0']:focus-visible {
+  @include a11y.focus-ring-inset;
+}
+
+// Flush: the body hands its padding and its scroll to its one child (a chat log)
+.body[data-flush] {
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.body[data-flush] ::ng-deep > * {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.foot {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--opor-space-3);
+  padding: var(--opor-space-3-5) var(--opor-space-6);
+  border-top: var(--opor-border-width) solid var(--opor-color-overlay-divider);
+}
+
+.foot:empty {
+  display: none;
+}
+
+.foot ::ng-deep > :only-child {
+  margin-inline-start: auto;
+}
+
+// A bottom sheet (phone): full width, as tall as its content up to most of the screen; it rises and leaves downward
+.surface[data-sheet] {
+  width: 100%;
+  max-width: none;
+  height: auto;
+  max-height: var(--opor-size-side-panel-sheet-height);
+  margin: 0;
+  border-radius: var(--opor-overlay-radius-dialog) var(--opor-overlay-radius-dialog) 0 0;
+  animation-name: opor-side-panel-rise;
+  transition: translate var(--opor-motion-duration-slow) var(--opor-motion-easing-enter);
+}
+
+.surface[data-sheet][data-opor-leaving] {
+  opacity: 1;
+  transform: none;
+  translate: 0 100%;
+  transition: translate var(--opor-motion-duration-base) var(--opor-motion-easing-exit);
+}
+
+.surface[data-sheet] .head {
+  padding: var(--opor-space-6) var(--opor-space-4) var(--opor-space-4);
+}
+
+.surface[data-sheet] .body {
+  padding: var(--opor-space-4);
+}
+
+.surface[data-sheet] .body[data-flush] {
+  padding: 0;
+}
+
+.surface[data-sheet] .foot {
+  padding: var(--opor-space-3) var(--opor-space-4) calc(var(--opor-space-3) + env(safe-area-inset-bottom));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .surface,
+  .surface[data-opor-leaving],
+  .surface[data-sheet],
+  .surface[data-sheet][data-opor-leaving] {
+    transition: none;
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .surface {
+    border: var(--opor-border-width) solid CanvasText;
+  }
+}

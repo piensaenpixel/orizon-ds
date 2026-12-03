@@ -22,7 +22,7 @@ const meta: Meta<Args> = {
     current: { control: 'text' },
     isMono: { control: 'boolean' },
   },
-  args: { label: '', current: 'PROD_RSI_01', isMono: true },
+  args: { label: '', current: 'PROD_ACME_01', isMono: true },
   render: (args) => ({
     props: args,
     template: `<opor-breadcrumb [label]="label || undefined">
@@ -64,7 +64,7 @@ export const Wrapping: Story = {
   render: () => ({
     template: `<opor-breadcrumb>
       <opor-breadcrumb-item><a href="#">Databases</a></opor-breadcrumb-item>
-      <opor-breadcrumb-item isMono><a href="#">PROD_RSI_01</a></opor-breadcrumb-item>
+      <opor-breadcrumb-item isMono><a href="#">PROD_ACME_01</a></opor-breadcrumb-item>
       <opor-breadcrumb-item><a href="#">Detections</a></opor-breadcrumb-item>
       <opor-breadcrumb-item isCurrent>Unused indexes on partitioned tables</opor-breadcrumb-item>
     </opor-breadcrumb>`,

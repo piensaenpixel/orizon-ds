@@ -16,7 +16,7 @@ const outer = signal(false);
       </div>
       <div oporNavGroupPrimitive #g="oporNavGroupPrimitive" class="manage" label="Management" [count]="3" countLabel="3 open" isCollapsible [(isOpen)]="open" [isCollapsed]="collapsed()">
         @if (g.isFoldable()) {
-          <button type="button" class="toggle" [attr.aria-expanded]="g.open()" [attr.aria-controls]="g.contentId" (click)="g.toggle()">
+          <button type="button" class="toggle" [attr.aria-expanded]="g.current()" [attr.aria-controls]="g.contentId" (click)="g.toggle()">
             <span [id]="g.labelId">{{ g.label() }}</span> <span aria-hidden="true">{{ g.count() }}</span><span class="count-text">, {{ g.countText() }}</span>
           </button>
         } @else {

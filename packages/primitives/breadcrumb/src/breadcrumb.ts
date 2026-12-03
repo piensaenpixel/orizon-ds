@@ -13,7 +13,7 @@ import { OPOR_BREADCRUMB_MESSAGES } from './messages';
  * ```html
  * <nav oporBreadcrumbPrimitive><ol><li oporBreadcrumbItemPrimitive><a href="/databases">Databases</a></li>
  *   <li oporBreadcrumbItemPrimitive isCurrent #c="oporBreadcrumbItemPrimitive">
- *     <span [attr.aria-current]="c.ariaCurrent()">PROD_RSI_01</span></li></ol></nav>
+ *     <span [attr.aria-current]="c.ariaCurrent()">PROD_ACME_01</span></li></ol></nav>
  * ```
  */
 @Directive({

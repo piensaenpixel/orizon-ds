@@ -1,0 +1,35 @@
+{
+  "color": {
+    "kbd": {
+      "text": {
+        "$value": "{color.text.muted}",
+        "$type": "color",
+        "$description": "Kbd: the key's text (4.5:1 on its surface)"
+      },
+      "bg": {
+        "$value": "{color.surface.default}",
+        "$type": "color",
+        "$description": "Kbd: the key's face"
+      },
+      "edge": {
+        "$value": "{color.border.default}",
+        "$type": "color",
+        "$description": "Kbd: the key's edge"
+      },
+      "under": {
+        "$value": "{color.border.subtle}",
+        "$type": "color",
+        "$description": "Kbd: the line under the key, so it reads as a key cap"
+      }
+    }
+  },
+  "size": {
+    "kbd": {
+      "height": {
+        "$value": "{primitive.dimension.5}",
+        "$type": "dimension",
+        "$description": "Kbd: the height and the smallest width of a key (20px)"
+      }
+    }
+  }
+}

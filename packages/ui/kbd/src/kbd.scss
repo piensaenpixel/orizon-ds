@@ -1,0 +1,44 @@
+// Kbd: a key cap. Its face is the surface, its edge a ring and a line under it, so it reads as a key, never as a
+// button. Semantic tokens only.
+:host(.opor-kbd) {
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+// kbd: Bootstrap paints it as a dark pill (background, colour, padding, radius); every one of those is set here
+.key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: var(--opor-size-kbd-height);
+  height: var(--opor-size-kbd-height);
+  margin: 0;
+  padding: 0 var(--opor-space-1-5);
+  border: 0;
+  border-radius: var(--opor-radius-sm);
+  background: var(--opor-color-kbd-bg);
+  box-shadow:
+    inset 0 0 0 var(--opor-border-width) var(--opor-color-kbd-edge),
+    0 var(--opor-border-width) 0 var(--opor-color-kbd-under);
+  color: var(--opor-color-kbd-text);
+  font-family: var(--opor-font-family-sans);
+  font-size: var(--opor-font-size-xs);
+  font-weight: var(--opor-font-weight-regular);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+// An icon in a key (an arrow) takes the text size
+.key ::ng-deep > svg {
+  width: var(--opor-size-icon-xs);
+  height: var(--opor-size-icon-xs);
+  stroke-width: var(--opor-icon-stroke);
+}
+
+// Forced colours drop the shadow: a border keeps the key's edge
+@media (forced-colors: active) {
+  .key {
+    border: var(--opor-border-width) solid CanvasText;
+  }
+}

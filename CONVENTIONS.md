@@ -61,14 +61,17 @@ Nx enforces the direction with `@nx/enforce-module-boundaries` on the project ta
 - Booleans start with `is` or `has` (`isDanger`, `isStatic`, `hasDivider`), except `disabled`, `loading` and
   `selected`. Use Angular's `booleanAttribute` transform, so `<button opor-button isDanger>` works. ESLint rejects any
   other name on an input with that transform.
-- No aliases (`input('', { alias })`): ESLint's `no-input-rename` is on.
+- No aliases (`input('', { alias })`): ESLint's `no-input-rename` is on. The one exception is an alias equal to the
+  directive's attribute selector (`[oporSectionLevel]` takes `oporSectionLevel`), so the attribute that applies the
+  directive also carries its value; the rule allows that case.
 - Two-way values (`[(isChecked)]`, `[(value)]`, `[(isShown)]`, `[(isOpen)]`) are an `input()`, an `output()` named
   `<input>Change` and a `linkedSignal` that follows the input and holds what is on screen. Only the person emits the
   output, explicitly, in the method that changes the state; a value bound to the input or written by a form
   (`writeValue`) updates the `linkedSignal` without emitting. Never `model()`: after a form writes a value the model
   keeps the old one, and when the person changes it back to that old value nothing is emitted. A boolean two-way input
   takes `booleanAttribute`, so `<opor-password isShown>` starts it shown. The on/off controls take this from
-  `OporCheckedControl` (`isChecked`) and the one-of-several ones from `OporSingleChoice` (`value`).
+  `OporCheckedControl` (`isChecked`) and the one-of-several ones from `OporSingleChoice` (`value`); any other
+  component writes it with `oporTwoWay(input, output)` from `@opor/primitives/core`.
 - `loading`, not `disabled`, while an action runs: the control keeps focus and announces when it starts and ends.
   `disabled` is for an action that is not available at all.
 - "Coming soon" (an action that exists but is not available yet): `disabled isDisabledInteractive` on Button,
@@ -184,11 +187,11 @@ Versions: `primitives` and `ui` are a fixed release group (they always share a v
 
 | Home | What goes there | Today |
 |---|---|---|
-| `@opor/primitives/core` | Behaviour shared by primitives and UI: ids, focus, keyboard, overlays, layers, motion timing, forms, announcements, dev warnings | `OporIdGenerator`, `oporId`, `oporFocusables`, `oporFocus`, `oporTabOut`, `oporNextIndex`, `oporDevWarn`, `OporAnnouncer`, `OporOverlay`, `oporConnectedPositions`, `oporAnchored`, `oporTrigger`, `oporLayer`, `oporExit`, `oporPresence`, `oporReducedMotion`, `OporCheckedControl` (on/off controls: Toggle, Checkbox), `OporSingleChoice` (one value out of several: Select, RadioGroup), `OporRovingChoice` (a radio group of buttons with a roving Tab stop: OptionGroup, Segmented), `OporPausableTimer`, `oporShortcut` and `OPOR_FOCUS_ACTION_SHORTCUT` (Alt+Shift+T), `OporToastStack` (the toast queue: one at a time, timeouts, pause, Undo), `OporClipboard` and `oporCopied` (copy and the "Copied" state, strings in the `copy` i18n group), `oporDownloadText`, `oporLandmark`, `oporOwnInModal`, `oporOptionItems`, `OPOR_FIELD_CONTROL`, `oporIdList`, `oporOptionalBoolean`, `oporOptionalNumber`, `oporSame`, `OporTone` and `OPOR_TONES` (the tone family of Badge, Status and Toast), `oporWarnUnknownTone` (dev warning for a tone outside a component's set), `oporBlockWhileInactive` (stops clicks on a disabled-but-focusable control), `oporInDocumentOrder` and `oporHasCount` (ordering and counting projected children) |
+| `@opor/primitives/core` | Behaviour shared by primitives and UI: ids, focus, keyboard, overlays, layers, motion timing, forms, announcements, dev warnings | `OporIdGenerator`, `oporId`, `oporFocusables`, `oporFocus`, `oporTabOut`, `oporNextIndex`, `oporDevWarn`, `OporAnnouncer`, `OporOverlay`, `oporConnectedPositions`, `oporAnchored`, `oporTrigger`, `oporLayer`, `oporExit`, `oporPresence`, `oporReducedMotion`, `OporCheckedControl` (on/off controls: Toggle, Checkbox), `OporSingleChoice` (one value out of several: Select, RadioGroup), `OporRovingChoice` (a radio group of buttons with a roving Tab stop: OptionGroup, Segmented), `OporPausableTimer`, `oporShortcut` and `OPOR_FOCUS_ACTION_SHORTCUT` (Alt+Shift+T), `OporToastStack` (the toast queue: one at a time, timeouts, pause, Undo), `OporClipboard` and `oporCopied` (copy and the "Copied" state, strings in the `copy` i18n group), `oporDownloadText`, `oporLandmark`, `oporOwnInModal`, `oporOptionItems`, `OPOR_FIELD_CONTROL`, `oporIdList`, `oporOptionalBoolean`, `oporOptionalNumber`, `oporSame`, `OporTone` and `OPOR_TONES` (the tone family of Badge, Status and Toast), `oporWarnUnknownTone` (dev warning for a tone outside a component's set), `oporBlockWhileInactive` (stops clicks on a disabled-but-focusable control), `oporInDocumentOrder` and `oporHasCount` (ordering and counting projected children), and for batch 3 (see "Batch 3"): `oporDialog`, `oporIsSheet` and `oporSheetDrag`, `oporReplaceFocus`, `oporScrollStop`, `OPOR_SECTION_LEVEL` / `oporSectionLevel` / `[oporSectionLevel]`, `OporTypeahead`, `oporRovingFocus`, `oporTwoWay`, `OporOpenState`, `oporFormat` and `oporPlural`, the `overlay` and `search` i18n groups |
 | `@opor/primitives/field` | The link between a Field and the control inside it: label, hint and error ids, invalid and required | `OporFieldPrimitive` (a control reads it with `inject(OporFieldPrimitive, { optional: true })`) |
 | `@opor/primitives/i18n` | The library's own strings, declared per component | `OporI18n`, `provideOporI18n`, `oporDefineMessages` |
-| `@opor/ui/internal` | TypeScript helpers only the UI needs (how a component looks or reads). Private: the components use it, apps must not (it changes in any release) | `oporHasContent`, `oporTextOf`, `oporCssLength`, `oporDescribeFilters` (harness errors), `oporHighlight`, `oporHighlightSql`, `oporHighlightShell`, `oporEscapeHtml`, `OporCodeLanguage`, `OPOR_FIELD_BUTTON_SIZE` (the button size that fits each field size), `OporIcon` (`svg[opor-icon]`: the check, X, warning and other icons components draw themselves) |
-| `packages/ui/internal/scss` | Sass mixins shared by UI components, semantic tokens only. Compiled into each component, not shipped | `a11y.focus-ring`, `a11y.focus-ring-inset`, `a11y.visually-hidden`, `reset.native-control`, `motion.spinner`, `motion.icon-swap` |
+| `@opor/ui/internal` | TypeScript helpers only the UI needs (how a component looks or reads). Private: the components use it, apps must not (it changes in any release) | `oporHasContent`, `oporTextOf`, `oporCssLength`, `oporDescribeFilters` (harness errors), `oporHighlight`, `oporHighlightSql`, `oporHighlightShell`, `oporEscapeHtml`, `OporCodeLanguage`, `OPOR_FIELD_BUTTON_SIZE` (the button size that fits each field size), `OporIcon` (`svg[opor-icon]`: `check`, `dash`, `x`, `warning`, `info`, `alert-circle`, `circle-check`, `circle-x`, `octagon-alert`, `copy`, `download`, `chevron-down`, `chevron-right`, `search`) |
+| `packages/ui/internal/scss` | Sass mixins shared by UI components, semantic tokens only. Compiled into each component, not shipped | `a11y.focus-ring`, `a11y.focus-ring-inset`, `a11y.visually-hidden`, `reset.native-control`, `motion.spinner`, `motion.icon-swap`, `overlay.layer`, `overlay.row`, `overlay.scrim`, `overlay.dialog-pane`, `overlay.dialog-surface`, `overlay.sheet` |
 
 The helpers of the first batch of components (Tooltip, IconButton, NavItem, Breadcrumb, Field, Input, Select,
 RadioGroup, Option, Stepper) and those batch 2 needs are in their homes. Batch 2 builds on them:
@@ -208,8 +211,9 @@ component branch (see "Adding a component"):
 
 | Helper | Goes to |
 |---|---|
-| `dialog`, `scroll-stop`, `replace-focus`, `section-level`, `chart` focus and point state | `@opor/primitives/core` |
-| `chart` path maths (`ozLinePath`, series summary), `sheet` (bottom sheet look and drag) | `@opor/ui/internal` |
+| `dialog`, `scroll-stop`, `replace-focus`, `section-level`, `sheet` | Done: `@opor/primitives/core` (the sheet's look is `overlay.sheet`) |
+| `chart` focus and point state | `@opor/primitives/core` |
+| `chart` path maths (`ozLinePath`, series summary) | `@opor/ui/internal` |
 | `coerce` `flag` / `num` | Angular's `booleanAttribute` / `numberAttribute` directly |
 | `types` `OzIcon` | Not ported: icons are projected (`[slot=icon-start]`), so no component takes an icon input |
 
@@ -235,7 +239,10 @@ control touched only when focus leaves it.
 ### Global CSS
 
 The only global stylesheet is `@opor/tokens/tokens.css`: the CSS variables on `:root` / `[data-opor-theme]`. There is no
-global component CSS: each component carries its styles (Emulated).
+global component CSS: each component carries its styles (Emulated). The one exception is what the CDK creates outside
+any component for a modal surface, the backdrop (`.opor-scrim`) and the pane (`.opor-dialog-pane`): the components
+that open one include `overlay.scrim` and `overlay.dialog-pane`, which write those rules unscoped (`::ng-deep`), so
+they load with the component and need nothing from the app.
 
 The CDK overlay structure needs no global CSS either: since CDK 19 the overlay container loads its own structural
 styles the first time an overlay opens (Select, Tooltip…), so an app adds nothing, and neither does Storybook. Its
@@ -306,6 +313,142 @@ inject(OporI18n).locale.set('fr');
   | `motion.duration.pulse`, `opacity.pulse` | The pulse of a live status (1400ms, down to 0.3) |
   | `motion.swap-scale` | How small an icon gets while it swaps (`motion.icon-swap`) |
 
+## Batch 3
+
+Three groups convert in parallel, each in its own worktree and folders:
+
+| Group | Components |
+|---|---|
+| A, overlays | Modal (with its settings nav, `OporModalNav`), SidePanel, CommandPalette, and in the end Kbd and ProgressBar/Meter (A needed Kbd first, so it built it, and took Progress with it) |
+| B, menus and selection | Menu (Trigger, Item, Group, Label, Separator, Grid), Popover, PopoverTrigger, Toggletip, PresetSelect, MultiSelect, SearchInput, SearchTrigger |
+| C, content | Tabs and TabPanel, Chip, ChipCheck, ChipGroup, ChipTag, Table (Cell, Sub, Empty), EmptyState, CollapsibleSection, SectionTitle, TextLink, Avatar and UserItem |
+
+### APIs that cross groups
+
+- Open state: `isOpen` (`booleanAttribute`) + `isOpenChange`, written with `oporTwoWay` (Modal, SidePanel,
+  CommandPalette, Menu, Popover, Toggletip, Select, and the lists of PresetSelect and MultiSelect). Select's old
+  `closed` output is deprecated. A disclosure that folds
+  content in the page (CollapsibleSection) says `isExpanded` + `isExpandedChange` instead. Escape, the backdrop, a click outside, Tab out and a pick emit `isOpenChange(false)`; binding the
+  input never emits. There is no separate `(closed)` output: `isOpenChange` is the one event.
+- Every layer that opens implements `OporOpenState` (`isShown()` and `panelId`), so a trigger points at it without
+  importing it (the UI components implement it themselves; a primitive exposes it as `.target`): `<button opor-search-trigger [controls]="palette">`. The trigger binds `aria-expanded`, and
+  `aria-controls` while open. Menu and Popover triggers use `oporTrigger` with `OporTriggerTarget` (`show()`,
+  `close(restoreFocus)`, `trigger`).
+- Placement of an anchored layer: `side` (`OporSide`: `top | bottom | start | end`, `bottom` by default) and `align`
+  (`OporAlign`: `start | center | end`, `start` by default), as Tooltip. No `placement` string.
+- Size: `size` is `sm | md | lg` where a surface has sizes (Modal `md` 560px and `lg` wide; SidePanel `md` and `lg`),
+  as a local union type. Width in px is never an input.
+- SidePanel side: `side` is `start | end` (`end` by default), following the reading direction.
+- Titles of surfaces: `title` (string) names the dialog (`aria-labelledby` to the heading, an `h2`); `description`
+  (string) describes it (`aria-describedby`). A dialog with no visible title takes `label` (`aria-label`). The surface
+  provides `OPOR_SECTION_LEVEL` 3 to what is inside.
+- Headings: a component whose title is a string (Card, CodeBlock, Popover, the surfaces) renders a real `h2`–`h6`
+  through an `@switch` on the level; one that projects its title (SectionTitle, CollapsibleSection) keeps
+  `role="heading"` with `aria-level`. Levels are clamped 2 to 6 with `oporClampLevel`. A Card provides
+  `OPOR_SECTION_LEVEL` one below its own title, so a SectionTitle inside it follows; a section with nothing around it
+  is an `h2`.
+- Close button: an IconButton named with `messages()[OPOR_OVERLAY_MESSAGES].close`, with `data-opor-own`; `hasClose`
+  (default true) hides it. On a surface (Modal, SidePanel) it is `md` with a tooltip; in a small layer (Popover,
+  Callout, Toast) it is `sm` without one. ChipTag's 16px remove button is the one exception to those sizes.
+- Modals make the rest of the page `inert` (`oporInertBackground`), besides the CDK's `aria-hidden`. The toast region
+  sits at the end of `body`, after the overlay container, so it stays out of the inert part; in a modal its
+  Alt+Shift+T shortcut and hint are off.
+- A list inside a layer that highlights with `aria-activedescendant` (CommandPalette, the Select lists) marks the row
+  `data-active`; a menu that moves focus uses `:focus-visible`. Both draw the row with `overlay.row`.
+- Search: the strings come from `OPOR_SEARCH_MESSAGES` (`label`, `labelFor`, `placeholder`, `clear`, `noResults`,
+  `noMatches`, result counts through `oporPlural`), and result counts are announced with `oporAnnounceCount`.
+- Names of state, one word each: `isShown` is a layer that is rendered (Menu, Popover, Toggletip, the lists, the
+  Tooltip trigger, CollapsibleSection's content); `current` is the value of a two-way binding inside a component
+  (NavGroup); `target` is the `OporOpenState` a primitive exposes. Password keeps `shown` for its visible text,
+  because `current` is already its value.
+- Disabled: Chip, ChipCheck, ChipTag and SearchTrigger take `disabled` and use `opacity.disabled-control`, like the
+  other controls; a disabled SearchTrigger also drops its shortcut.
+- Menu: MenuLabel is decorative only (`aria-hidden`; name a group with MenuGroup's `label`). A grid menu
+  (`columns`) moves with the four arrows over rows and columns, Home and End go to the first and last item, and it
+  stays a `menu` of `menuitem`s (not a `grid`), so a screen reader reads it as a menu. The current item has medium
+  weight and a check at the end.
+- SearchTrigger's sizes are its own (`sm`, `md`), not field sizes: it is a button that looks like a field.
+
+### Which components get a primitive
+
+A primitive for anything with behaviour, ARIA state or strings of its own; UI only for static layout.
+
+| Primitive (`packages/primitives/<name>`) | UI only |
+|---|---|
+| A: `modal` (and its nav), `side-panel`, `command-palette` | |
+| B: `menu` (menu, trigger, item, group), `popover` (popover, trigger, toggletip), `preset-select`, `multi-select`, `search-input`, `search-trigger` | B: Menu label and separator, Kbd (no strings: the key text is the consumer's) |
+| C: `tabs` (tabs, tab panel), `chip` (removable chip, chip check on `OporCheckedControl`, chip group), `collapsible-section`, `section-title` (heading level), `table` (scroll stop and its name), `text-link` (the hidden "opens in a new tab"), `progress` (progressbar and meter, value text) | C: ChipTag, Table cell, sub and empty row, EmptyState, Avatar, UserItem |
+
+### What each component uses
+
+| Component | Helpers | Tokens and mixins |
+|---|---|---|
+| Modal, SidePanel | `oporDialog` (focus, Escape, backdrop, aria-modal, scroll lock, stacking), `oporTwoWay`, `oporIsSheet` and `oporSheetDrag` (bottom sheet on a phone), `oporScrollStop` (the body takes a Tab stop when it scrolls with nothing focusable), `OPOR_SECTION_LEVEL` (3), `OPOR_OVERLAY_MESSAGES` | `overlay.scrim`, `overlay.dialog-pane`, `overlay.dialog-surface` (Modal), `overlay.sheet`, `color.overlay.dialog`, `overlay.shadow.dialog` / `.panel`, `overlay.radius.dialog`, `color.overlay.divider` |
+| CommandPalette | `oporDialog`, `oporTwoWay`, `OporAnnouncer` with `oporPlural` for the count, `OPOR_SEARCH_MESSAGES`, `OporOpenState` | `overlay.scrim('default')`, `overlay.dialog-pane`, `overlay.dialog-surface`, `overlay.row`, `color.overlay.row-hover`, Kbd from group B |
+| Menu | `oporAnchored`, `oporTrigger`, `oporRovingFocus` with an `OporTypeahead` (and `columns` for the grid), `oporTabOut`, `oporOwnInModal` inside a dialog | `overlay.layer`, `overlay.row` with `:focus-visible`, `color.overlay.divider` |
+| Popover, Toggletip | `oporAnchored`, `oporTrigger`, `oporTabOut`, `oporOwnInModal`, `OPOR_OVERLAY_MESSAGES` | `overlay.layer` |
+| PresetSelect, MultiSelect | `oporLayer`, `OporTypeahead`, `OporSingleChoice` (PresetSelect), `oporOwnInModal`, `oporFieldControl`, `OPOR_SEARCH_MESSAGES` for the filter | `overlay.layer`, `overlay.row`, `chevron-down` and `search` icons |
+| SearchInput, SearchTrigger | `oporShortcut` (SearchTrigger's key), `OporOpenState` (SearchTrigger), `OPOR_SEARCH_MESSAGES` | `search` and `x` icons |
+| Tabs | `oporRovingFocus` (`horizontal`), `oporReplaceFocus` (the panel), `oporTwoWay` (`value`) | own `tabs.json` |
+| Chip, ChipGroup | `OporCheckedControl` (ChipCheck), `oporRovingFocus` (a group of chips), `oporTwoWay` | own `chip.json`, `x` icon |
+| CollapsibleSection, SectionTitle | `oporTwoWay` (`isExpanded`), `oporSectionLevel` | `chevron-right` icon (mirrored in RTL) |
+| Table | `oporScrollStop` (`always`: it scrolls sideways with controls inside) | `table.json` (already Table's: group C may add to it) |
+| ProgressBar, Meter | `oporFormat` for the value text | own `progress.json` |
+
+### The shared helpers' API
+
+All in `@opor/primitives/core` unless said. "Injection context": call it in a constructor or field initialiser.
+
+| Helper | API |
+|---|---|
+| `oporDialog({ dismiss })` | Injection context. Returns `{ attached, leaving, open(template, config), close(exitMs?), ref(), container(), updatePosition(position, size?) }`. `config`: `ariaLabelledBy`, `ariaLabel`, `id`, `position`, `panelClass`, `backdropClass`, `width`, `height`, `maxWidth`. `dismiss` runs on Escape, the backdrop or a CDK close; the component then sets its state and calls `close()`. Render the surface with `data-opor-leaving` and `inert` while `leaving()`. Constants: `OPOR_SCRIM_CLASS`, `OPOR_DIALOG_PANE_CLASS`, `OPOR_DIALOG_TITLE_ATTRIBUTE` (`data-opor-dialog-title`, the fallback focus target) |
+| `oporIsSheet()` | Injection context. A signal: true at 640px or less (`OPOR_SHEET_QUERY`), when SidePanel and the settings Modal are bottom sheets |
+| `oporSheetDrag(node, onClose, isSheet)` | Swipe down to close a sheet: drags from `[data-opor-sheet-handle]`, or from `[data-opor-sheet-body]` scrolled to the top; marks `data-opor-dragging`. Returns the cleanup |
+| `oporScrollStop(el, { always? })` | Injection context. A signal: the element scrolls and should take a Tab stop (tabindex 0 and a name); `always` also when it holds controls |
+| `oporReplaceFocus(key, box)` | Injection context. When `key()` changes and the focused control inside `box()` is gone, focus goes to the first control of the new content, else the box. Returns a signal: the key has changed at least once |
+| `OPOR_SECTION_LEVEL`, `oporSectionLevel(own)`, `[oporSectionLevel]` (`OporSectionLevelPrimitive`) | A surface provides the heading level of its sections (Modal and SidePanel: 3); `oporSectionLevel(() => this.level())` resolves own, else surface, else 5, clamped 2 to 6 |
+| `new OporTypeahead()` | `next(key, labels, from, isEnabled?)` returns the index to move to or -1; `isTyping()` (a Space then extends the prefix); `reset()`. `oporIsTypeaheadKey(event)`, `OPOR_TYPEAHEAD_MS` (500) |
+| `oporRovingFocus(event, items, { orientation?, columns?, rtl?, typeahead? })` | In `(keydown)`: arrows (wrapping), Home and End, a grid by `columns`, letters with the typeahead. Moves focus, never selects; disabled items stay reachable. Returns true when it handled the key |
+| `oporTwoWay(input, output, equal?)` | `{ value, set(v), write(v) }`: `value` follows the input; `set` updates and emits only on a change (by `equal`, `Object.is` by default; arrays compare item by item with `oporSame`); `write` updates without emitting (a form writing the value) |
+| `OporOpenState` | `{ isShown: Signal<boolean>; panelId: string }`. `OporTriggerTarget` adds `trigger`, `show()` and `close(restoreFocus?)` for `oporTrigger` |
+| `oporAnchored`, `oporLayer`, `oporTrigger`, `oporTabOut`, `oporOwnInModal`, `oporPresence`, `oporExit` | Unchanged from batch 1 (see their doc comments); `oporAnchored`'s `open` is the `value` of `oporTwoWay`, and `oporAnchored({ ownInModal: true })` adds the panel to an open modal's `aria-owns` (Menu, Popover, MultiSelect) |
+| `oporInertBackground()` | Injection context. While a modal is open, every sibling of the overlay container except the toast region is `inert`; restored on close |
+| `oporAnnounceCount({ count, query, isShown?, when?, from? })` | Injection context. Announces the result count (`oporPlural` with the search strings) after `OPOR_ANNOUNCE_COUNT_MS` of quiet typing, only while shown |
+| `oporClampLevel(level)` | Clamps a heading level to 2–6. `oporSectionLevel` uses it |
+| Dialog surface | `oporDialog` and its surface (title, `ariaDescribedBy`, `target`) live in core and are shared by Modal, SidePanel and CommandPalette |
+| `oporFormat(template, values)`, `oporPlural(count, one, other, lang?)` | Fill `{name}` placeholders; pick singular or plural and fill `{count}` |
+| `OPOR_OVERLAY_MESSAGES` (`close`), `OPOR_SEARCH_MESSAGES` (`label`, `placeholder`, `clear`, `noResults`, `resultsOne`, `resultsOther`) | Read as `i18n.messages()[OPOR_SEARCH_MESSAGES]`; a component's other strings go in its own `messages.ts` |
+| `overlay.*` mixins (`packages/ui/internal/scss/_overlay.scss`) | `layer($selector)`, `row($selector, $active)`, `scrim($strength)`, `dialog-pane`, `dialog-surface($selector)`, `sheet($selector)` |
+| `field.*` mixins (`_field.scss`) | `size($size)`, `sizes($host)`, `edge`, `focus`, `invalid`: the one field box of Input, Select, MultiSelect, SearchInput and PresetSelect's free field (`input[opor-input]`). Input `variant="inline"` drops the edge until hover or focus |
+| `checkbox.*` mixins (`_checkbox.scss`) | `box`, `box-on`: the one check box of Checkbox, ChipCheck and MultiSelect's rows |
+| `oporHarnessLabel(root, el)` (`@opor/ui/internal`) | A harness reads an element's accessible name: `aria-label`, else the text of its `aria-labelledby` ids |
+| Templates | Table and CommandPalette use Angular's `NgTemplateOutlet`; `@angular/common` is a peer dependency of `@opor/ui` |
+
+### Harness vocabulary for overlays
+
+- An anchored layer's harness hosts on its trigger (`OporMenuHarness`, `OporPopoverHarness`) and finds the panel by the
+  trigger's `aria-controls` with `documentRootLocatorFactory()`, because the panel renders at the end of the page.
+- A modal surface's harness hosts on the component (`opor-modal`, `opor-side-panel`, `opor-command-palette`) and finds
+  the CDK container by the component's dialog id, also from the document root.
+- Methods: `open()` (anchored layers only: a surface is opened by the app, so its harness has none), `close()` (as the
+  person would: the close button, else Escape), `isOpen()`, `getTitle()` for surfaces (`string | null`),
+  `isTriggerFocused()` and `getPanelLabel()` for anchored layers and lists, `getItems(filters)` (item harnesses, filtered by `text` and `disabled`) and `select(filters)` (clicks the
+  first match; throws with `oporDescribeFilters` when none matches) for menus and lists, `search(text)` for anything
+  with a filter, and `pressEscape()` only where Escape does something other than close.
+
+
+### Pending and notes
+
+- Meter has not been checked with NVDA yet (how it reads the value and the low/high bands); nor has a toast shown over
+  an open Modal been checked with a screen reader.
+- NavItem needs a horizontal variant for the mobile sheet of the settings Modal (today the nav stacks).
+- The empty state inside layers (Menu, the Select lists, CommandPalette, MultiSelect's filter) is drawn by each
+  component; it should become one shared row.
+- Batch 3 tokens, besides the shared overlay ones: one file per component (`kbd`, `menu`, `popover`, `modal`,
+  `side-panel`, `command-palette`, `multi-select`, `search-trigger`, `tabs`, `chip`, `table`, `empty-state`,
+  `section-title`, `text-link`, `avatar`, `progress`), named by kind as in "Tokens". i18n groups are named in
+  kebab-case after the component (`command-palette`, `preset-select`, `multi-select`).
+
 ## Adding a component
 
 A checklist for converting one component. Each component lives in its own folders, so several people (or agents) can
@@ -333,7 +476,9 @@ work in parallel without touching the same files.
      dots `color.status.{ok,warn,idle,error,info,ai}`, `color.health-light.*` and `size.health-light.*`,
      `color.card.*` (with `shadow.card` and `radius.card`), `color.callout.*` and `callout.mix.*`, `color.toast.*` (with
      `z-index.toast`), `color.code.*`, `color.toggle.*` and `size.toggle.*`, `color.checkbox.*` and `size.checkbox.*`,
-     `color.segmented.*` and `size.segmented.*`.
+     `color.segmented.*` and `size.segmented.*`;
+   - batch 3: `color.overlay.{layer,dialog,row-hover,divider}`, `size.overlay.row`, `overlay.shadow.{layer,dialog,panel}`,
+     `overlay.radius.{layer,dialog,row}`, `z-index.overlay`, and the scrims `color.scrim` and `color.scrim.strong`.
 7. Add the component to the README and CONVENTIONS tables if it introduces a new pattern.
 8. Check: `pnpm nx run-many -t lint stylelint typecheck test build -p tokens primitives ui`,
    `pnpm nx a11y-storybook ui` (builds Storybook and runs axe in light and dark, with Bootstrap on and off), and open the

@@ -1,0 +1,28 @@
+// The check box shared by Checkbox, ChipCheck and MultiSelect's rows: a small rounded box with a 1px edge that fills
+// when ticked (the check inside is the component's). Semantic tokens only.
+
+// The box. $size, $fill (unticked; null for none) and $ink (the check) change for ChipCheck.
+@mixin box($size: var(--opor-size-checkbox-box), $fill: var(--opor-color-checkbox-box), $ink: var(--opor-color-checkbox-check)) {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: $size;
+  height: $size;
+  border-radius: var(--opor-radius-sm);
+  background: $fill;
+  box-shadow: inset 0 0 0 var(--opor-border-width) var(--opor-color-checkbox-edge);
+  color: $ink;
+  transition:
+    background-color var(--opor-motion-duration-fast) ease,
+    box-shadow var(--opor-motion-duration-fast) ease;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+// Ticked (or mixed): filled, without the edge.
+@mixin box-on($fill: var(--opor-color-checkbox-box-on)) {
+  background: $fill;
+  box-shadow: none;
+}

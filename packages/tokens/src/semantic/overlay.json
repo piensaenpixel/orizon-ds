@@ -1,0 +1,83 @@
+{
+  "color": {
+    "overlay": {
+      "$description": "The surfaces of the overlays (batch 3): anchored layers (Menu, Popover, Toggletip, the Select, PresetSelect and MultiSelect lists, an anchored CommandPalette) and modal surfaces (Modal, SidePanel, CommandPalette). The scrim behind a modal surface is color.scrim.strong (Modal, SidePanel) or color.scrim.default (CommandPalette)",
+      "layer": {
+        "$value": "{color.surface.default}",
+        "$type": "color",
+        "$description": "an anchored layer: Menu, Popover, the Select list"
+      },
+      "dialog": {
+        "$value": "{color.surface.default}",
+        "$type": "color",
+        "$description": "a modal surface: Modal, SidePanel, CommandPalette"
+      },
+      "row-hover": {
+        "$value": "{color.surface.hover}",
+        "$type": "color",
+        "$description": "the row under the pointer or the keyboard in a layer: a Menu item, a Select option, a CommandPalette result"
+      },
+      "divider": {
+        "$value": "{color.border.subtle}",
+        "$type": "color",
+        "$description": "a separator inside an overlay: a Menu separator, the line under a dialog head or above its foot"
+      }
+    }
+  },
+  "size": {
+    "overlay": {
+      "row": {
+        "$value": "{size.control.md}",
+        "$type": "dimension",
+        "$description": "the height of a row in a layer: Menu item, Select option, CommandPalette result (32px)"
+      },
+      "screen-width": {
+        "$value": "{primitive.dimension.screen-width}",
+        "$type": "dimension",
+        "$description": "the width of the screen (100dvw): no overlay is wider than this, less its edges"
+      },
+      "screen-height": {
+        "$value": "{primitive.dimension.screen-height}",
+        "$type": "dimension",
+        "$description": "the height of the screen (100dvh): no overlay is taller than this, less its edges"
+      }
+    }
+  },
+  "overlay": {
+    "$description": "Shadows and radii of the overlays, shared by groups A and B",
+    "shadow": {
+      "layer": {
+        "$value": "{shadow.pop}",
+        "$type": "shadow",
+        "$description": "an anchored layer"
+      },
+      "dialog": {
+        "$value": "{shadow.lg}",
+        "$type": "shadow",
+        "$description": "a Modal and a CommandPalette"
+      },
+      "panel": {
+        "$value": "{shadow.panel}",
+        "$type": "shadow",
+        "$description": "a SidePanel"
+      }
+    },
+    "radius": {
+      "layer": {
+        "$value": "{radius.pop}",
+        "$type": "dimension",
+        "$description": "an anchored layer"
+      },
+      "dialog": {
+        "$value": "{radius.lg}",
+        "$type": "dimension",
+        "$description": "a Modal, a SidePanel, a CommandPalette, and the top corners of a bottom sheet"
+      },
+      "row": {
+        "$value": "{radius.item}",
+        "$type": "dimension",
+        "$description": "a row in a layer"
+      }
+    }
+  }
+}

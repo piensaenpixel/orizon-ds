@@ -59,7 +59,7 @@ export const Hero: Story = {
   render: () => ({
     template: `<div class="sb-row" style="gap: var(--opor-space-4)">
       <opor-health-light state="critical" isDecorative />
-      <div><h2 style="margin: 0; font-size: var(--opor-font-size-xl); font-weight: var(--opor-font-weight-medium)">PROD_RSI_01 is critical</h2><p style="margin: 0">2 detections failing since 06:02.</p></div>
+      <div><h2 style="margin: 0; font-size: var(--opor-font-size-xl); font-weight: var(--opor-font-weight-medium)">PROD_ACME_01 is critical</h2><p style="margin: 0">2 detections failing since 06:02.</p></div>
     </div>`,
   }),
 };

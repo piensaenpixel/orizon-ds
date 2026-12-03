@@ -1,10 +1,20 @@
 {
   "z-index": {
     "$description": "Semantic z-index tokens (light, the default theme). Components use only this layer.",
+    "overlay": {
+      "$value": "{primitive.z-index.1000}",
+      "$type": "number",
+      "$description": "the CDK overlay container, where every Modal, SidePanel, CommandPalette, Menu, Popover and Select list opens. Inside it they stack in the order they open (a later one on top), so they take no z-index of their own"
+    },
     "toast": {
       "$value": "{primitive.z-index.1100}",
       "$type": "number",
       "$description": "toast region: above CDK overlays (1000), so a toast shows over an open dialog"
+    },
+    "raised": {
+      "$value": "{primitive.z-index.1}",
+      "$type": "number",
+      "$description": "a control laid over the content of its own surface (the close button in the corner of a settings Modal): one step above its siblings"
     }
   }
 }

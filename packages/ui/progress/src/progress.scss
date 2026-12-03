@@ -1,0 +1,246 @@
+// ProgressBar and Meter. The host carries the role; the label, the bar and the value are drawn inside it. Each tone
+// sets --_fill; every fill passes 3:1 on the track, and the track ends in a 3:1 mark. The fill is scaled from the
+// start side (transform, not width, so it animates on the compositor). Semantic tokens only.
+// Private properties: --_h, the height of the track; --_fill, the colour of the fill; --_slide, the width of the
+// piece that slides while indeterminate (a share of the track); --_slide-end, how far it travels (in its own widths)
+// so it leaves the track on the end side; --_dir, 1 in left-to-right and -1 in right-to-left.
+:host(.opor-progress) {
+  --_h: var(--opor-size-progress-md);
+  --_fill: var(--opor-color-progress-fill-neutral);
+  --_slide: 35%;
+  --_slide-end: 290%;
+  --_dir: 1;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--opor-space-1-5);
+  min-width: 0;
+  color: var(--opor-color-text-secondary);
+  font-family: var(--opor-font-family-sans);
+  font-size: var(--opor-font-size-sm);
+  line-height: var(--opor-font-line-height-snug);
+}
+
+:host(.opor-progress[data-size='sm']) {
+  --_h: var(--opor-size-progress-sm);
+}
+
+:host(.opor-progress[data-tone='green']) {
+  --_fill: var(--opor-color-progress-fill-green);
+}
+
+:host(.opor-progress[data-tone='amber']) {
+  --_fill: var(--opor-color-progress-fill-amber);
+}
+
+:host(.opor-progress[data-tone='red']) {
+  --_fill: var(--opor-color-progress-fill-red);
+}
+
+:host(.opor-progress[data-tone='violet']) {
+  --_fill: var(--opor-color-progress-fill-violet);
+}
+
+:host(.opor-progress[data-tone='blue']) {
+  --_fill: var(--opor-color-progress-fill-blue);
+}
+
+// One row: label, bar, value (inline, and always with segments)
+:host(.opor-progress[data-inline]),
+:host(.opor-progress[data-segmented]) {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--opor-space-2-5);
+}
+
+:host(.opor-progress[data-segmented]) {
+  display: inline-flex;
+  gap: var(--opor-space-1-5);
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--opor-space-2);
+}
+
+// A long label wraps in its column, never cut
+.label {
+  flex: none;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  color: var(--opor-color-text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.head .label {
+  flex: 0 1 auto;
+}
+
+:host([data-mono]) .label {
+  font-family: var(--opor-font-family-mono);
+}
+
+.value {
+  flex: none;
+  color: var(--opor-color-text-muted);
+  font-family: var(--opor-font-family-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+:host([data-inline]) .value {
+  min-width: var(--opor-size-progress-value);
+  text-align: end;
+}
+
+:host([data-segmented]) .value {
+  font-family: var(--opor-font-family-sans);
+  white-space: nowrap;
+}
+
+:host([data-segmented][data-tone='green']) .value {
+  color: var(--opor-color-success-text);
+}
+
+:host([data-segmented][data-tone='amber']) .value {
+  color: var(--opor-color-warning-text);
+}
+
+:host([data-segmented][data-tone='red']) .value {
+  color: var(--opor-color-error-text);
+}
+
+.track {
+  position: relative;
+  display: block;
+  flex: none;
+  height: var(--_h);
+  border-radius: var(--opor-radius-pill);
+  background: var(--opor-color-progress-track);
+  overflow: hidden;
+}
+
+:host([data-inline]) > .rail {
+  flex: 1;
+  min-width: var(--opor-space-10);
+}
+
+// The end of the track: a 3:1 line on the end side
+.track[data-end]::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  width: var(--opor-size-progress-end);
+  background: var(--opor-color-progress-end);
+}
+
+.fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--_fill);
+  transform-origin: left center;
+  transition: transform var(--opor-motion-duration-slow) var(--opor-motion-easing-enter);
+}
+
+:host(.opor-progress:dir(rtl)) {
+  --_dir: -1;
+}
+
+:host(.opor-progress:dir(rtl)) .fill {
+  transform-origin: right center;
+}
+
+// Indeterminate: a third of the track slides across, again and again
+:host([data-indeterminate]) .fill {
+  position: absolute;
+  inset-inline-start: 0;
+  width: var(--_slide);
+  animation: opor-progress-slide var(--opor-motion-duration-pulse) ease infinite;
+}
+
+// From before the start side to past the end side, in the reading direction
+@keyframes opor-progress-slide {
+  from {
+    transform: translateX(calc(-100% * var(--_dir)));
+  }
+
+  to {
+    transform: translateX(calc(var(--_slide-end) * var(--_dir)));
+  }
+}
+
+// Segments: separate pieces, the ones reached filled
+.track[data-segments] {
+  display: flex;
+  gap: var(--opor-space-0-5);
+  height: auto;
+  border-radius: 0;
+  background: none;
+  overflow: visible;
+}
+
+.segment {
+  display: block;
+  width: var(--opor-size-progress-segment);
+  height: var(--_h);
+  border-radius: var(--opor-radius-pill);
+  background: var(--opor-color-progress-segment);
+  box-shadow: inset 0 0 0 var(--opor-border-width) var(--opor-color-progress-end);
+}
+
+.segment[data-on] {
+  background: var(--_fill);
+  box-shadow: none;
+}
+
+// A reference value: a tick across the track, taller than it
+.rail {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+
+.tick {
+  position: absolute;
+  top: 50%;
+  width: var(--opor-size-progress-end);
+  height: calc(var(--_h) + var(--opor-space-2));
+  margin-block-start: calc((var(--_h) + var(--opor-space-2)) / -2);
+  margin-inline-start: calc(var(--opor-size-progress-end) / -2);
+  border-radius: var(--opor-size-progress-end);
+  background: var(--opor-color-progress-mark);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fill {
+    transition: none;
+  }
+
+  :host([data-indeterminate]) .fill {
+    width: 100%;
+    animation: none;
+    opacity: var(--opor-opacity-disabled);
+  }
+}
+
+// Forced colours: the track keeps an edge and the fill takes the text colour
+@media (forced-colors: active) {
+  .track:not([data-segments]),
+  .segment {
+    border: var(--opor-border-width) solid CanvasText;
+  }
+
+  .fill,
+  .segment[data-on],
+  .tick {
+    background: CanvasText;
+  }
+}

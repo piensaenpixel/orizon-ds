@@ -1,0 +1,30 @@
+{
+  "color": {
+    "avatar": {
+      "bg": {
+        "$value": "{color.surface.selected}",
+        "$type": "color",
+        "$description": "Avatar: the circle behind the initials"
+      },
+      "text": {
+        "$value": "{color.text.default}",
+        "$type": "color",
+        "$description": "Avatar: the initials"
+      }
+    }
+  },
+  "size": {
+    "avatar": {
+      "md": {
+        "$value": "{size.control.md}",
+        "$type": "dimension",
+        "$description": "Avatar md, 32px"
+      },
+      "sm": {
+        "$value": "{size.control.xs}",
+        "$type": "dimension",
+        "$description": "Avatar sm, 24px"
+      }
+    }
+  }
+}

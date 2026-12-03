@@ -1,0 +1,27 @@
+// SectionTitle: the small uppercase heading of a section, with an optional action on the end side. The heading level
+// (h2 to h6) fits the page outline; the look stays the same at every level. Semantic tokens only.
+:host(.opor-section-title) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--opor-space-2);
+  margin-bottom: var(--opor-space-2);
+  font-family: var(--opor-font-family-sans);
+}
+
+.heading {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--opor-color-section-title-text);
+  font-family: inherit;
+  font-size: var(--opor-font-size-xs);
+  font-weight: var(--opor-font-weight-regular);
+  line-height: var(--opor-font-line-height-snug);
+  letter-spacing: var(--opor-font-letter-spacing-caps);
+  text-transform: uppercase;
+}
+
+.actions {
+  display: contents;
+}

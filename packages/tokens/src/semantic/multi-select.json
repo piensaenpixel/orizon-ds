@@ -1,0 +1,11 @@
+{
+  "size": {
+    "multi-select": {
+      "list": {
+        "$value": "{primitive.dimension.70}",
+        "$type": "dimension",
+        "$description": "MultiSelect: the tallest its list of options gets before it scrolls (280px, about eight rows)"
+      }
+    }
+  }
+}

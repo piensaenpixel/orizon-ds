@@ -10,7 +10,7 @@ import { OporBreadcrumbItemPrimitive, OporBreadcrumbPrimitive } from './breadcru
       <ol>
         <li oporBreadcrumbItemPrimitive><a href="#databases">Databases</a></li>
         <li oporBreadcrumbItemPrimitive #team="oporBreadcrumbItemPrimitive" [isCurrent]="current() === 'team'"><span [attr.aria-current]="team.ariaCurrent()">Team</span></li>
-        <li oporBreadcrumbItemPrimitive #db="oporBreadcrumbItemPrimitive" [isCurrent]="current() === 'db'"><span [attr.aria-current]="db.ariaCurrent()">PROD_RSI_01</span></li>
+        <li oporBreadcrumbItemPrimitive #db="oporBreadcrumbItemPrimitive" [isCurrent]="current() === 'db'"><span [attr.aria-current]="db.ariaCurrent()">PROD_ACME_01</span></li>
       </ol>
     </nav>
     <div oporBreadcrumbPrimitive class="div" label="Sections"><ol><li oporBreadcrumbItemPrimitive isCurrent #home="oporBreadcrumbItemPrimitive"><span [attr.aria-current]="home.ariaCurrent()">Home</span></li></ol></div>
@@ -49,7 +49,7 @@ describe('OporBreadcrumbPrimitive', () => {
     const { fixture, host, items, nav } = await setup();
     expect(items.map((li) => li.hasAttribute('data-current'))).toEqual([false, false, true]);
     expect(items.map((li) => li.getAttribute('aria-current'))).toEqual([null, null, null]);
-    expect(Array.from(nav.querySelectorAll('[aria-current="page"]')).map((e) => e.textContent)).toEqual(['PROD_RSI_01']);
+    expect(Array.from(nav.querySelectorAll('[aria-current="page"]')).map((e) => e.textContent)).toEqual(['PROD_ACME_01']);
     host.current.set('team');
     await fixture.whenStable();
     expect(Array.from(nav.querySelectorAll('[aria-current="page"]')).map((e) => e.textContent)).toEqual(['Team']);

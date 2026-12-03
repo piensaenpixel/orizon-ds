@@ -1,0 +1,50 @@
+{
+  "color": {
+    "modal": {
+      "settings-side": {
+        "$value": "{color.background.page}",
+        "$type": "color",
+        "$description": "Modal: the sections column of a settings Modal, on the page tone (the content is on the dialog surface)"
+      },
+      "settings-edge": {
+        "$value": "{color.border.card}",
+        "$type": "color",
+        "$description": "Modal: the line between the sections column and the content of a settings Modal"
+      }
+    }
+  },
+  "size": {
+    "modal": {
+      "md": {
+        "$value": "{primitive.dimension.140}",
+        "$type": "dimension",
+        "$description": "Modal: width of an md Modal, the default (560px)"
+      },
+      "lg": {
+        "$value": "{primitive.dimension.260}",
+        "$type": "dimension",
+        "$description": "Modal: width of an lg Modal and of the settings Modal (1040px)"
+      },
+      "settings-height": {
+        "$value": "{primitive.dimension.190}",
+        "$type": "dimension",
+        "$description": "Modal: height of the settings Modal (760px), less on a short screen"
+      },
+      "settings-side": {
+        "$value": "{primitive.dimension.62}",
+        "$type": "dimension",
+        "$description": "Modal: width of the sections column of the settings Modal (248px)"
+      },
+      "settings-content": {
+        "$value": "{primitive.dimension.160}",
+        "$type": "dimension",
+        "$description": "Modal: the measure of the settings content, centred in its pane (640px)"
+      },
+      "edge": {
+        "$value": "{space.6}",
+        "$type": "dimension",
+        "$description": "Modal: the room kept between a Modal and the edges of the screen (24px)"
+      }
+    }
+  }
+}

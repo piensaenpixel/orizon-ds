@@ -1,0 +1,73 @@
+// Chip: a filter pill (a ring; selected: the text colour, medium weight and a stronger ring) or an action pill (an
+// accent tint). Floating: opaque, for a chip over a canvas. Never a bar on its side.
+@use '../../internal/scss/a11y';
+@use 'chip-base';
+@include chip-base.pill('.opor-chip');
+@include chip-base.pressable('.opor-chip');
+
+:host(.opor-chip[data-variant='filter']) {
+  background: var(--opor-color-chip-bg);
+  box-shadow: inset 0 0 0 var(--opor-border-width) var(--opor-color-chip-edge);
+  color: var(--opor-color-chip-text);
+}
+
+:host(.opor-chip[data-variant='filter'][data-selected]) {
+  box-shadow: inset 0 0 0 var(--opor-border-width-selected) var(--opor-color-chip-edge-selected);
+  color: var(--opor-color-chip-text-selected);
+  font-weight: var(--opor-font-weight-medium);
+}
+
+:host(.opor-chip[data-variant='action']) {
+  background: var(--opor-color-chip-action-bg);
+  color: var(--opor-color-chip-text-selected);
+}
+
+:host(.opor-chip[data-variant='action'][data-floating]) {
+  background: var(--opor-color-chip-action-bg-floating);
+  box-shadow: 0 0 0 var(--opor-border-width) var(--opor-color-chip-floating-ring);
+}
+
+@media (hover: hover) {
+  :host(.opor-chip[data-variant='filter']:not([data-disabled]):hover) {
+    color: var(--opor-color-chip-text-selected);
+  }
+
+  :host(.opor-chip[data-variant='action']:not([data-disabled]):hover) {
+    background: var(--opor-color-chip-action-bg-hover);
+  }
+
+  :host(.opor-chip[data-variant='action'][data-floating]:not([data-disabled]):hover) {
+    background: var(--opor-color-chip-action-bg-floating-hover);
+  }
+}
+
+:host(.opor-chip:focus-visible) {
+  @include a11y.focus-ring;
+}
+
+.count {
+  color: var(--opor-color-chip-count);
+  font-weight: var(--opor-font-weight-regular);
+  font-variant-numeric: tabular-nums;
+}
+
+.opor-visually-hidden {
+  @include a11y.visually-hidden;
+}
+
+// Forced colours: a border for every chip; a selected filter takes the highlight colour
+@media (forced-colors: active) {
+  :host(.opor-chip) {
+    border-color: ButtonText;
+  }
+
+  :host(.opor-chip[data-selected]) {
+    border-color: Highlight;
+    background: Highlight;
+    color: HighlightText;
+  }
+
+  :host(.opor-chip[data-selected]) .count {
+    color: HighlightText;
+  }
+}

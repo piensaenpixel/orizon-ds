@@ -19,7 +19,7 @@ import { OporField } from './field';
       <opor-radio-group [options]="['Table', 'Column']" value="Table" />
     </opor-field>
     <opor-field label="Databases" hint="Pick the ones to analyze">
-      <label><input type="checkbox" />PROD_RSI_01</label>
+      <label><input type="checkbox" />PROD_ACME_01</label>
     </opor-field>
   `,
 })

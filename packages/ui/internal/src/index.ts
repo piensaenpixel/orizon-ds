@@ -4,6 +4,6 @@
 export { oporHasContent, oporTextOf } from './content';
 export { oporCssLength } from './css-length';
 export { OPOR_FIELD_BUTTON_SIZE } from './field-button';
-export { oporDescribeFilters } from './filters';
+export { oporDescribeFilters, oporHarnessLabel } from './filters';
 export { OporIcon, type OporIconName } from './icon';
 export { oporEscapeHtml, oporHighlight, oporHighlightShell, oporHighlightSql, type OporCodeLanguage } from './highlight';

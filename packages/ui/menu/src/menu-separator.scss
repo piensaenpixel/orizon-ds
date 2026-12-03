@@ -1,0 +1,13 @@
+// MenuSeparator: a hairline between groups of items
+:host(.opor-menu-separator) {
+  display: block;
+  height: var(--opor-border-width);
+  margin: var(--opor-space-1) 0;
+  background: var(--opor-color-overlay-divider);
+}
+
+@media (forced-colors: active) {
+  :host(.opor-menu-separator) {
+    background: CanvasText;
+  }
+}

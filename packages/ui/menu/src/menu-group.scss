@@ -1,0 +1,14 @@
+// MenuGroup: its heading, small and muted, above its items
+:host(.opor-menu-group) {
+  display: block;
+}
+
+:host(.opor-menu-group + .opor-menu-group) {
+  margin-top: var(--opor-space-1);
+}
+
+.heading {
+  padding: var(--opor-space-2) var(--opor-space-2) var(--opor-space-1);
+  color: var(--opor-color-text-muted);
+  font-size: var(--opor-font-size-xs);
+}

@@ -1,0 +1,69 @@
+// Tag chip: a small grey chip with its own remove button. Floating: opaque with a 1px ring, over a canvas.
+@use '../../internal/scss/a11y';
+@use '../../internal/scss/reset';
+@use 'chip-base';
+@include chip-base.pill('.opor-chip-tag');
+
+:host(.opor-chip-tag) {
+  gap: var(--opor-space-1);
+  height: var(--opor-size-chip-tag);
+  padding-inline: var(--opor-space-2) var(--opor-space-1);
+  border-radius: var(--opor-radius-item);
+  background: var(--opor-color-chip-tag-bg);
+  color: var(--opor-color-chip-tag-text);
+}
+
+:host(.opor-chip-tag[data-floating]) {
+  background: var(--opor-color-chip-tag-bg-floating);
+  box-shadow: 0 0 0 var(--opor-border-width) var(--opor-color-chip-floating-ring);
+}
+
+.remove {
+  @include reset.native-control;
+
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--opor-size-chip-remove);
+  height: var(--opor-size-chip-remove);
+  padding: 0;
+  border-radius: var(--opor-radius-sm);
+  background: transparent;
+  color: var(--opor-color-chip-remove);
+  cursor: pointer;
+}
+
+// The target reaches 24px around the 16px button
+.remove::after {
+  position: absolute;
+  inset: calc((var(--opor-size-chip-remove) - var(--opor-size-indicator-target)) / 2);
+  content: '';
+}
+
+.remove > svg {
+  width: var(--opor-size-icon-xs);
+  height: var(--opor-size-icon-xs);
+  stroke-width: var(--opor-icon-stroke-strong);
+}
+
+@media (hover: hover) {
+  .remove:hover {
+    background: var(--opor-color-chip-remove-hover-bg);
+    color: var(--opor-color-text);
+  }
+}
+
+.remove:focus-visible {
+  @include a11y.focus-ring;
+}
+
+@media (forced-colors: active) {
+  :host(.opor-chip-tag) {
+    border: var(--opor-border-width) solid CanvasText;
+  }
+
+  .remove {
+    color: ButtonText;
+  }
+}

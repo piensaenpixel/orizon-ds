@@ -4,18 +4,14 @@
 // medium weight, never a bar on its start side. The list is rendered in the overlay but keeps this component's
 // encapsulation attribute, so these rules reach it.
 @use '../../internal/scss/a11y';
+@use '../../internal/scss/field';
+@use '../../internal/scss/overlay';
 @use '../../internal/scss/reset';
 
 :host(.opor-select) {
   @include reset.native-control;
-
-  // Size md (the default). Mono values step down one font size from each size
-  --_height: var(--opor-size-field-md);
-  --_pad: var(--opor-space-2-5);
-  --_font: var(--opor-font-size-md);
-  --_font-mono: var(--opor-font-size-sm);
-  --_icon: var(--opor-size-icon-md);
-  --_edge: inset 0 0 0 var(--opor-border-width) var(--opor-color-border-heavy);
+  @include field.size;
+  @include field.edge;
 
   display: inline-flex;
   align-items: center;
@@ -24,32 +20,21 @@
   min-width: 0;
   height: var(--_height);
   padding: 0 var(--_pad);
-  border-radius: var(--opor-radius);
-  background: var(--opor-color-surface);
-  box-shadow: var(--_edge);
-  color: var(--opor-color-text);
   font-size: var(--_font);
   font-weight: var(--opor-font-weight-regular);
   line-height: var(--opor-font-line-height-tight);
   text-align: start;
   vertical-align: middle;
   cursor: pointer;
-  transition: box-shadow var(--opor-motion-duration-fast) ease;
 }
 
-// Keyboard focus: the same 2px edge and halo as Input. The transparent outline is for forced colours (Windows
-// contrast themes), which drop box-shadow but paint the outline, so keyboard focus stays visible there
+// Keyboard focus: the edge and halo of every field
 :host(.opor-select:focus-visible) {
-  outline: var(--opor-focus-ring-width) solid transparent;
-  outline-offset: 0;
-  box-shadow:
-    inset 0 0 0 var(--opor-border-width) var(--opor-color-focus-ring),
-    0 0 0 var(--opor-border-width) var(--opor-color-focus-ring),
-    0 0 0 calc(var(--opor-border-width) + var(--opor-focus-halo-width)) var(--opor-color-focus-halo);
+  @include field.focus;
 }
 
 :host(.opor-select[aria-invalid='true']:not(:focus-visible)) {
-  --_edge: inset 0 0 0 var(--opor-border-width-selected) var(--opor-color-error);
+  @include field.invalid;
 }
 
 // Disabled by its input or by the form (the host is not always a native button, so not :disabled)
@@ -63,32 +48,7 @@
   font-size: var(--_font-mono);
 }
 
-// Sizes
-:host(.opor-select[data-size='xs']) {
-  --_height: var(--opor-size-field-xs);
-  --_pad: var(--opor-space-2);
-  --_font: var(--opor-font-size-sm);
-  --_font-mono: var(--opor-font-size-xs);
-  --_icon: var(--opor-size-icon-xs);
-
-  border-radius: var(--opor-radius-item);
-}
-
-:host(.opor-select[data-size='sm']) {
-  --_height: var(--opor-size-field-sm);
-  --_pad: var(--opor-space-2);
-  --_font: var(--opor-font-size-sm);
-  --_font-mono: var(--opor-font-size-xs);
-  --_icon: var(--opor-size-icon-sm);
-}
-
-:host(.opor-select[data-size='lg']) {
-  --_height: var(--opor-size-field-lg);
-  --_pad: var(--opor-space-3);
-  --_font: var(--opor-font-size-base);
-  --_font-mono: var(--opor-font-size-md);
-  --_icon: var(--opor-size-icon-lg);
-}
+@include field.sizes('.opor-select');
 
 // Inline: a value inside a sentence, on a light teal wash, in the text's own size
 :host(.opor-select[data-variant='inline']) {
@@ -153,39 +113,13 @@
   color: var(--opor-color-text);
 }
 
-// The list, in the overlay
+// The list, in the overlay: the surface and motion of every anchored layer
+@include overlay.layer('.list');
+
 .list {
   display: flex;
   flex-direction: column;
-  box-sizing: border-box;
-  padding: var(--opor-space-1);
   overflow-y: auto;
-  border-radius: var(--opor-radius-pop);
-  background: var(--opor-color-surface-raised);
-  box-shadow: var(--opor-shadow-pop);
-  color: var(--opor-color-text-secondary);
-  font-family: var(--opor-font-family-sans);
-  font-size: var(--opor-font-size-md);
-  outline: 0;
-  opacity: 1;
-  transform: none;
-  transition:
-    opacity var(--opor-motion-duration-base) var(--opor-motion-easing-enter),
-    transform var(--opor-motion-duration-base) var(--opor-motion-easing-enter);
-
-  @starting-style {
-    opacity: 0;
-    transform: scale(var(--opor-motion-press-scale));
-  }
-}
-
-// Leaving: shorter, and it takes no clicks (inert)
-.list[data-opor-leaving] {
-  opacity: 0;
-  transform: scale(var(--opor-motion-press-scale));
-  transition-duration: var(--opor-motion-duration-exit);
-  transition-timing-function: var(--opor-motion-easing-exit);
-  pointer-events: none;
 }
 
 .list[data-mono] .option-label {
@@ -193,41 +127,12 @@
   font-size: var(--opor-font-size-sm);
 }
 
-.option {
-  display: flex;
-  flex: none;
-  align-items: center;
-  gap: var(--opor-space-2);
-  min-height: var(--opor-size-control-md);
-  padding: 0 var(--opor-space-2);
-  border-radius: var(--opor-radius-item);
-  white-space: nowrap;
-  cursor: pointer;
-  user-select: none;
-}
+// A row: filled when highlighted, faded when disabled
+@include overlay.row('.option');
 
 .option[data-selected] {
   color: var(--opor-color-text);
   font-weight: var(--opor-font-weight-medium);
-}
-
-.option[data-active] {
-  background: var(--opor-color-surface-hover);
-  color: var(--opor-color-text);
-
-  // Forced colours paint a transparent outline: the highlighted option keeps a visible edge there
-  outline: var(--opor-focus-ring-width) solid transparent;
-  outline-offset: calc(-1 * var(--opor-focus-ring-width));
-}
-
-// The keyboard moves the highlight: the ring of a focused row
-.list[data-keyboard] .option[data-active] {
-  @include a11y.focus-ring-inset;
-}
-
-.option[data-disabled] {
-  cursor: default;
-  opacity: var(--opor-opacity-disabled-control);
 }
 
 .check {
@@ -255,16 +160,3 @@
   color: var(--opor-color-text-faint);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  :host(.opor-select),
-  .list,
-  .list[data-opor-leaving] {
-    transition: none;
-  }
-}
-
-@media (forced-colors: active) {
-  .list {
-    border: var(--opor-border-width) solid transparent;
-  }
-}

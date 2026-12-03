@@ -53,7 +53,7 @@ export const WithoutText: Story = {
   parameters: { docs: { description: { story: 'The box alone, named by `label`; its target still reaches 24px.' } } },
   render: () => ({
     props: { selected: false },
-    template: `<button opor-checkbox label="Select PROD_RSI_01" [(isChecked)]="selected"></button>`,
+    template: `<button opor-checkbox label="Select PROD_ACME_01" [(isChecked)]="selected"></button>`,
   }),
 };
 

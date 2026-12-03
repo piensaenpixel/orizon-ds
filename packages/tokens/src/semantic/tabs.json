@@ -1,0 +1,35 @@
+{
+  "color": {
+    "tabs": {
+      "divider": {
+        "$value": "{color.border.subtle}",
+        "$type": "color",
+        "$description": "Tabs: the hairline under the row"
+      },
+      "text": {
+        "$value": "{color.text.muted}",
+        "$type": "color",
+        "$description": "Tabs: a tab that is not selected"
+      },
+      "text-selected": {
+        "$value": "{color.text.default}",
+        "$type": "color",
+        "$description": "Tabs: the selected tab (with medium weight)"
+      },
+      "line": {
+        "$value": "{color.text.default}",
+        "$type": "color",
+        "$description": "Tabs: the line under the selected tab"
+      }
+    }
+  },
+  "size": {
+    "tabs": {
+      "tab": {
+        "$value": "{size.control.lg}",
+        "$type": "dimension",
+        "$description": "Tabs: the height of a tab, 36px"
+      }
+    }
+  }
+}

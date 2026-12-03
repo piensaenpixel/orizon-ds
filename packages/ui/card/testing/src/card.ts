@@ -21,10 +21,10 @@ export class OporCardHarness extends ComponentHarness {
     );
   }
 
-  /** The heading's text, or an empty string when the card has no title. */
-  async getTitle(): Promise<string> {
+  /** The heading's text, or null when the card has no title. */
+  async getTitle(): Promise<string | null> {
     const el = await this.heading();
-    return el ? (await el.text()).trim() : '';
+    return (el && (await el.text()).trim()) || null;
   }
 
   /** The heading level (2 to 6), or null without a title. */

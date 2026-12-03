@@ -1,0 +1,30 @@
+{
+  "color": {
+    "empty-state": {
+      "frame": {
+        "$value": "{color.border.default}",
+        "$type": "color",
+        "$description": "EmptyState isFramed: the dashed frame"
+      }
+    }
+  },
+  "size": {
+    "empty-state": {
+      "icon": {
+        "$value": "{primitive.dimension.9}",
+        "$type": "dimension",
+        "$description": "EmptyState: the tinted square behind the icon, 36px"
+      },
+      "glyph": {
+        "$value": "{primitive.dimension.5}",
+        "$type": "dimension",
+        "$description": "EmptyState: the icon inside it, 20px"
+      },
+      "text": {
+        "$value": "{primitive.dimension.80}",
+        "$type": "dimension",
+        "$description": "EmptyState md: the longest line of its text, 320px"
+      }
+    }
+  }
+}

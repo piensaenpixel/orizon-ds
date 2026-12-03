@@ -1,29 +1,20 @@
 // Input on a native <input> or <textarea>. Semantic tokens only; sizes go through private properties (--_name).
 // Host rules are written as :host(.opor-input…) so they outrank a global reset (Bootstrap's Reboot on input, textarea).
+@use '../../internal/scss/field';
 @use '../../internal/scss/reset';
 
 :host(.opor-input) {
   @include reset.native-control;
-
-  // Size md (the default)
-  --_height: var(--opor-size-field-md);
-  --_pad: var(--opor-space-2-5);
-  --_font: var(--opor-font-size-md);
-  --_font-mono: var(--opor-font-size-sm);
-  --_edge: inset 0 0 0 var(--opor-border-width) var(--opor-color-border-heavy);
+  @include field.size;
+  @include field.edge;
 
   display: block;
   width: 100%;
   min-width: 0;
   height: var(--_height);
   padding: 0 var(--_pad);
-  border-radius: var(--opor-radius);
-  background: var(--opor-color-surface);
-  box-shadow: var(--_edge);
-  color: var(--opor-color-text);
   font-size: var(--_font);
   line-height: var(--opor-font-line-height-tight);
-  transition: box-shadow var(--opor-motion-duration-fast) ease;
 }
 
 :host(.opor-input)::placeholder {
@@ -31,21 +22,14 @@
   opacity: 1;
 }
 
-// Focus: a 2px edge in the focus colour (half inside, half outside) and the soft halo beyond it. A text field shows
-// focus for the mouse too (the caret is there). The transparent outline is for forced colours (Windows contrast
-// themes), which drop box-shadow but paint the outline, so focus stays visible there
+// Focus (field.focus): a text field shows it for the mouse too (the caret is there)
 :host(.opor-input:focus) {
-  outline: var(--opor-focus-ring-width) solid transparent;
-  outline-offset: 0;
-  box-shadow:
-    inset 0 0 0 var(--opor-border-width) var(--opor-color-focus-ring),
-    0 0 0 var(--opor-border-width) var(--opor-color-focus-ring),
-    0 0 0 calc(var(--opor-border-width) + var(--opor-focus-halo-width)) var(--opor-color-focus-halo);
+  @include field.focus;
 }
 
 // Invalid (aria-invalid, from the Field's error or isInvalid): a thicker red edge, until it has focus
 :host(.opor-input[aria-invalid='true']:not(:focus)) {
-  --_edge: inset 0 0 0 var(--opor-border-width-selected) var(--opor-color-error);
+  @include field.invalid;
 }
 
 :host(.opor-input:disabled) {
@@ -62,28 +46,25 @@
   font-size: var(--_font-mono);
 }
 
-// Sizes
-:host(.opor-input[data-size='xs']) {
-  --_height: var(--opor-size-field-xs);
-  --_pad: var(--opor-space-2);
-  --_font: var(--opor-font-size-sm);
-  --_font-mono: var(--opor-font-size-xs);
+@include field.sizes('.opor-input');
 
+// Inline: a short value inside a sentence, as tall as an inline Select, on its wash, centred
+:host(.opor-input[data-variant='inline']) {
+  display: inline-block;
+  width: auto;
+  height: var(--opor-size-field-xs);
+  margin: 0 var(--opor-space-0-5);
+  padding: 0 var(--opor-space-1);
   border-radius: var(--opor-radius-item);
+  background: var(--opor-color-info-bg-subtle);
+  font-size: var(--opor-font-size-md);
+  text-align: center;
 }
 
-:host(.opor-input[data-size='sm']) {
-  --_height: var(--opor-size-field-sm);
-  --_pad: var(--opor-space-2);
-  --_font: var(--opor-font-size-sm);
-  --_font-mono: var(--opor-font-size-xs);
-}
-
-:host(.opor-input[data-size='lg']) {
-  --_height: var(--opor-size-field-lg);
-  --_pad: var(--opor-space-3);
-  --_font: var(--opor-font-size-base);
-  --_font-mono: var(--opor-font-size-md);
+// A tight ring on the wash, as an inline Select: no halo that would push into the words around it
+:host(.opor-input[data-variant='inline']:focus) {
+  outline: var(--opor-border-width-selected) solid var(--opor-color-focus-ring);
+  box-shadow: var(--_edge);
 }
 
 // Several lines: the height follows rows, the padding goes all round
@@ -93,10 +74,4 @@
   padding: var(--opor-space-2-5) var(--_pad);
   line-height: var(--opor-font-line-height);
   resize: vertical;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  :host(.opor-input) {
-    transition: none;
-  }
 }

@@ -1,0 +1,52 @@
+// UserItem: an avatar, the name and the email under it. Long text is cut with an ellipsis. Semantic tokens only.
+:host(.opor-user-item) {
+  display: flex;
+  align-items: center;
+  gap: var(--opor-space-2-5);
+  box-sizing: border-box;
+  min-width: 0;
+  padding: var(--opor-space-1) var(--opor-space-2);
+  color: var(--opor-color-text);
+  font-family: var(--opor-font-family-sans);
+  font-size: var(--opor-font-size-sm);
+  line-height: var(--opor-font-line-height-snug);
+}
+
+:host(.opor-user-item[data-bare]) {
+  padding: 0;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.line {
+  display: flex;
+  align-items: center;
+  gap: var(--opor-space-1-5);
+  min-width: 0;
+}
+
+// The badge keeps its size; the name gives way (its rule comes after, so it wins)
+.line ::ng-deep > * {
+  flex: none;
+}
+
+.name,
+.email {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.name {
+  flex: 0 1 auto;
+  font-weight: var(--opor-font-weight-medium);
+}
+
+.email {
+  color: var(--opor-color-text-muted);
+}

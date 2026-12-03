@@ -1,0 +1,22 @@
+// PresetSelect: an opor-select (the presets and "Custom…") and, while a custom value is shown, a free field (an
+// opor-input): under the list in a field, beside it inside a sentence (Input's inline variant, on the wash of an
+// inline Select). Semantic tokens only.
+
+:host(.opor-preset-select) {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--opor-space-1-5);
+  max-width: 100%;
+  min-width: 0;
+}
+
+:host(.opor-preset-select[data-variant='inline']) {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--opor-space-0-5);
+  vertical-align: middle;
+}
+
+.free-box {
+  display: contents;
+}

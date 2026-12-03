@@ -11,7 +11,7 @@ import { OporCheckbox } from './checkbox';
   imports: [OporCheckbox, OporField, ReactiveFormsModule],
   template: `
     <button opor-checkbox [disabled]="disabled()" [isDisabledInteractive]="interactive()" [(isChecked)]="dwh">Include DWH</button>
-    <button opor-checkbox label="Select PROD_RSI_01"></button>
+    <button opor-checkbox label="Select PROD_ACME_01"></button>
     <opor-field label="Sources" hint="Pick at least one">
       <button opor-checkbox [formControl]="awr">AWR</button>
     </opor-field>
@@ -41,7 +41,7 @@ describe('OporCheckbox', () => {
   it('finds a checkbox by its text or its label, and ticks it', async () => {
     const { loader, host } = await setup();
     const dwh = await loader.getHarness(OporCheckboxHarness.with({ text: 'Include DWH' }));
-    const row = await loader.getHarness(OporCheckboxHarness.with({ label: 'Select PROD_RSI_01' }));
+    const row = await loader.getHarness(OporCheckboxHarness.with({ label: 'Select PROD_ACME_01' }));
     expect(await dwh.getLabel()).toBeNull();
     expect(await row.getText()).toBe('');
     await dwh.check();

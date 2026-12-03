@@ -1,0 +1,16 @@
+{
+  "size": {
+    "search-trigger": {
+      "sm": {
+        "$value": "{primitive.dimension.11}",
+        "$type": "dimension",
+        "$description": "SearchTrigger size sm: in a page header (44px). Not a field size: SearchTrigger is a big button that looks like a search box"
+      },
+      "md": {
+        "$value": "{primitive.dimension.12}",
+        "$type": "dimension",
+        "$description": "SearchTrigger size md, the default: the search box of a home (48px)"
+      }
+    }
+  }
+}

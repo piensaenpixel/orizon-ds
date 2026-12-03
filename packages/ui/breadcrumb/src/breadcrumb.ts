@@ -13,7 +13,7 @@ import { OporBreadcrumbItemPrimitive, OporBreadcrumbPrimitive } from '@opor/prim
  * <opor-breadcrumb>
  *   <opor-breadcrumb-item><a routerLink="/databases">Databases</a></opor-breadcrumb-item>
  *   <opor-breadcrumb-item><svg slot="icon-start" lucideFolder></svg>Team</opor-breadcrumb-item>
- *   <opor-breadcrumb-item isCurrent isMono>PROD_RSI_01</opor-breadcrumb-item>
+ *   <opor-breadcrumb-item isCurrent isMono>PROD_ACME_01</opor-breadcrumb-item>
  * </opor-breadcrumb>
  * ```
  */

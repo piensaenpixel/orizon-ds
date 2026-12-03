@@ -1,0 +1,79 @@
+// Tab: muted text; selected it takes the text colour and medium weight (the line under it is drawn by opor-tabs).
+// Host rules are :host(.opor-tab…), so they outrank a global reset on <button>.
+@use '../../internal/scss/a11y';
+@use '../../internal/scss/reset';
+
+:host(.opor-tab) {
+  @include reset.native-control;
+
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--opor-space-1-5);
+  height: var(--opor-size-tabs-tab);
+  padding: 0;
+  background: transparent;
+  color: var(--opor-color-tabs-text);
+  font-size: var(--opor-font-size-md);
+  font-weight: var(--opor-font-weight-regular);
+  line-height: var(--opor-font-line-height-snug);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  :host(.opor-tab:not([data-disabled]):hover) {
+    color: var(--opor-color-tabs-text-selected);
+  }
+}
+
+:host(.opor-tab[data-selected]) {
+  color: var(--opor-color-tabs-text-selected);
+  font-weight: var(--opor-font-weight-medium);
+}
+
+:host(.opor-tab:focus-visible) {
+  @include a11y.focus-ring-inset;
+
+  border-radius: var(--opor-radius-sm);
+}
+
+:host(.opor-tab[data-disabled]) {
+  cursor: default;
+  opacity: var(--opor-opacity-disabled-control);
+}
+
+:host(.opor-tab[data-disabled]:focus-visible) {
+  opacity: 1;
+}
+
+.slot {
+  display: inline-flex;
+  flex: none;
+  width: var(--opor-size-icon-md);
+  height: var(--opor-size-icon-md);
+}
+
+.slot:empty {
+  display: none;
+}
+
+.slot ::ng-deep > * {
+  width: 100%;
+  height: 100%;
+}
+
+.slot ::ng-deep > svg {
+  stroke-width: var(--opor-icon-stroke);
+}
+
+@media (forced-colors: active) {
+  :host(.opor-tab) {
+    border: 0;
+  }
+
+  :host(.opor-tab[data-selected]) {
+    text-decoration: underline;
+    text-underline-offset: var(--opor-space-1-5);
+  }
+}

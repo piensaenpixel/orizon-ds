@@ -75,7 +75,7 @@ class Host {
   closedCount = 0;
 
   openSelect<T>(...selects: OporSelectPrimitive<T>[]): OporSelectPrimitive<T> {
-    return selects.find((s) => s.isOpen()) ?? selects[0];
+    return selects.find((s) => s.isShown()) ?? selects[0];
   }
 }
 

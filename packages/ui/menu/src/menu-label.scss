@@ -1,0 +1,7 @@
+// MenuLabel: a small muted note at the top of a menu (hidden from screen readers)
+:host(.opor-menu-label) {
+  display: block;
+  padding: var(--opor-space-2) var(--opor-space-2) var(--opor-space-1);
+  color: var(--opor-color-text-muted);
+  font-size: var(--opor-font-size-xs);
+}

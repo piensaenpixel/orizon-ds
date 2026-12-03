@@ -1,0 +1,91 @@
+// SearchInput: a field box (the host) with a magnifier, the input and, while there is text, the button that empties
+// it. Semantic tokens only; it matches Input: the same edge, focus edge and halo, invalid edge and sizes.
+@use '../../internal/scss/field';
+@use '../../internal/scss/reset';
+
+:host(.opor-search-input) {
+  @include field.size;
+  @include field.edge;
+
+  display: flex;
+  align-items: center;
+  gap: var(--opor-space-1-5);
+  width: 100%;
+  min-width: 0;
+  height: var(--_height);
+  padding-inline: var(--_pad) var(--opor-space-1);
+  box-sizing: border-box;
+}
+
+// Focus in the input: the edge and halo of every field (the clear button draws its own ring)
+:host(.opor-search-input:has(.input:focus)) {
+  @include field.focus;
+}
+
+:host(.opor-search-input[data-invalid]:not(:has(.input:focus))) {
+  @include field.invalid;
+}
+
+:host(.opor-search-input[data-disabled]) {
+  opacity: var(--opor-opacity-disabled-control);
+}
+
+@include field.sizes('.opor-search-input');
+
+// Without the clear button the end padding matches the start
+:host(.opor-search-input[data-empty]),
+:host(.opor-search-input[data-disabled]) {
+  padding-inline-end: var(--_pad);
+}
+
+.icon {
+  width: var(--_icon);
+  height: var(--_icon);
+  color: var(--opor-color-text-faint);
+  stroke-width: var(--opor-icon-stroke-strong);
+}
+
+.input {
+  @include reset.native-control;
+
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font-size: var(--_font);
+  line-height: var(--opor-font-line-height-tight);
+  outline: 0;
+
+  // The host draws the edge: the input needs no border of its own, even in forced colours
+  @media (forced-colors: active) {
+    border: 0;
+  }
+}
+
+.input::placeholder {
+  color: var(--opor-color-text-faint);
+  opacity: 1;
+}
+
+// The clear button is ours: the browser's own one in a search field is hidden
+.input::-webkit-search-cancel-button,
+.input::-webkit-search-decoration {
+  appearance: none;
+}
+
+.input:disabled {
+  cursor: default;
+}
+
+// Forced colours drop box-shadow: the host gets a border, and focus in the input an outline
+@media (forced-colors: active) {
+  :host(.opor-search-input) {
+    border: var(--opor-border-width) solid CanvasText;
+  }
+
+  :host(.opor-search-input:has(.input:focus)) {
+    outline: var(--opor-focus-ring-width) solid Highlight;
+  }
+}

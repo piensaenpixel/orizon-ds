@@ -1,0 +1,20 @@
+// Toggletip: an Info button inline with the text it explains, and the text of its popover (projected into the
+// popover, so it keeps this component's encapsulation attribute). The text takes focus so it is read; the open
+// popover already shows where focus is, forced colours get an outline.
+:host(.opor-toggletip) {
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+.text {
+  font-size: var(--opor-font-size-sm);
+  line-height: var(--opor-font-line-height-relaxed);
+  outline: 0;
+}
+
+@media (forced-colors: active) {
+  .text:focus {
+    outline: var(--opor-focus-ring-width) solid Highlight;
+    outline-offset: var(--opor-focus-ring-offset);
+  }
+}

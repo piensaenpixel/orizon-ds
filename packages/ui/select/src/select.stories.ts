@@ -66,7 +66,7 @@ export const Placeholder: Story = {
 export const WithError: Story = {
   name: 'Error (Field error)',
   render: () => ({
-    template: `<opor-field label="Database" error="Choose a database to continue."><opor-select placeholder="Choose a database…" value="" [options]="['PROD_RSI_01', 'PROD_RSI_02']" /></opor-field>`,
+    template: `<opor-field label="Database" error="Choose a database to continue."><opor-select placeholder="Choose a database…" value="" [options]="['PROD_ACME_01', 'PROD_ACME_02']" /></opor-field>`,
   }),
 };
 export const Disabled: Story = {
@@ -84,7 +84,7 @@ export const LongList: Story = {
 };
 export const Sizes: Story = {
   render: () => ({
-    props: { v: 'PROD_RSI_01', sizes: ['xs', 'sm', 'md', 'lg'], dbs: ['PROD_RSI_01', 'PROD_RSI_02', { value: 'All', label: 'All databases' }] },
+    props: { v: 'PROD_ACME_01', sizes: ['xs', 'sm', 'md', 'lg'], dbs: ['PROD_ACME_01', 'PROD_ACME_02', { value: 'All', label: 'All databases' }] },
     template: `<div class="sb-row">
       @for (size of sizes; track size) {
         <opor-select [size]="size" [label]="'Database, ' + size" [options]="dbs" [(value)]="v" />

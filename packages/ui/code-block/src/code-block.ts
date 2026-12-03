@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, ViewEncapsulation, computed, inject, input, numberAttribute } from '@angular/core';
+import { oporClampLevel } from '@opor/primitives/core';
 import { OporCodeBlockPrimitive } from '@opor/primitives/code-block';
 import { OporButton } from '@opor/ui/button';
 import { type OporCodeLanguage, oporCssLength, oporHighlight, OporIcon } from '@opor/ui/internal';
@@ -31,7 +32,14 @@ export type OporCodeBlockLevel = 2 | 3 | 4 | 5 | 6;
   hostDirectives: [{ directive: OporCodeBlockPrimitive, inputs: ['title', 'code', 'filename'], outputs: ['copied'] }],
   template: `
     <div class="head" data-opor-own>
-      <span class="title" [id]="block.titleId" [attr.role]="level() ? 'heading' : null" [attr.aria-level]="level()">{{ block.title() }}</span>
+      @switch (level()) {
+        @case (2) { <h2 class="title" [id]="block.titleId">{{ block.title() }}</h2> }
+        @case (3) { <h3 class="title" [id]="block.titleId">{{ block.title() }}</h3> }
+        @case (4) { <h4 class="title" [id]="block.titleId">{{ block.title() }}</h4> }
+        @case (5) { <h5 class="title" [id]="block.titleId">{{ block.title() }}</h5> }
+        @case (6) { <h6 class="title" [id]="block.titleId">{{ block.title() }}</h6> }
+        @default { <span class="title" [id]="block.titleId">{{ block.title() }}</span> }
+      }
       <span class="actions">
         <button opor-button variant="ghost" size="sm" surface="inverse" class="copy" [class.is-copied]="block.isCopied()" [attr.lang]="block.langAttribute()" [attr.aria-describedby]="block.titleId" (click)="block.copy()">
           <span slot="icon-start" class="swap" [class.is-on]="block.isCopied()">
@@ -72,7 +80,7 @@ export class OporCodeBlock {
     transform: (value: unknown) =>
       value === null || value === undefined || value === ''
         ? null
-        : (Math.min(6, Math.max(2, Math.round(numberAttribute(value, 3)))) as OporCodeBlockLevel),
+        : (oporClampLevel(numberAttribute(value, 3)) as OporCodeBlockLevel),
   });
 
   protected readonly block = inject(OporCodeBlockPrimitive);

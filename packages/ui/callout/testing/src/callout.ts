@@ -29,10 +29,10 @@ export class OporCalloutHarness extends ComponentHarness {
     return el ? el.text({ exclude: '[data-opor-own], .opor-visually-hidden' }) : '';
   }
 
-  /** The bold first line, or an empty string. */
-  async getTitle(): Promise<string> {
+  /** The bold first line, or null. */
+  async getTitle(): Promise<string | null> {
     const el = await this.titleEl();
-    return el ? (await el.text()).trim() : '';
+    return (el && (await el.text()).trim()) || null;
   }
 
   /** The text of `[slot=actions]`, or an empty string. */

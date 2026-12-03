@@ -1,0 +1,109 @@
+// CollapsibleSection: a header button that folds what is under it. One chevron that turns, pointing along the reading
+// direction while folded. Semantic tokens only; host rules are :host(.opor-collapsible-section…).
+@use '../../internal/scss/a11y';
+@use '../../internal/scss/reset';
+
+:host(.opor-collapsible-section) {
+  display: block;
+  color: var(--opor-color-text);
+  font-family: var(--opor-font-family-sans);
+  font-size: var(--opor-font-size-md);
+}
+
+.heading {
+  margin: 0;
+  font: inherit;
+}
+
+.trigger {
+  @include reset.native-control;
+
+  display: flex;
+  align-items: center;
+  gap: var(--opor-space-1-5);
+  width: 100%;
+  min-height: var(--opor-size-control-sm);
+  padding: 0 var(--opor-space-1-5);
+  border-radius: var(--opor-radius-item);
+  background: transparent;
+  color: var(--opor-color-text-secondary);
+  font-size: var(--opor-font-size-sm);
+  font-weight: var(--opor-font-weight-medium);
+  line-height: var(--opor-font-line-height-snug);
+  text-align: start;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .trigger:not([aria-disabled='true']):hover {
+    background: var(--opor-color-surface-hover);
+  }
+}
+
+.trigger:focus-visible {
+  @include a11y.focus-ring-inset;
+}
+
+// Forced open: it cannot fold, so it does not look pressable
+.trigger[aria-disabled='true'] {
+  cursor: default;
+}
+
+.chevron {
+  display: inline-flex;
+  flex: none;
+  width: var(--opor-size-icon-md);
+  height: var(--opor-size-icon-md);
+  color: var(--opor-color-text-muted);
+  transition: transform var(--opor-motion-duration-base) var(--opor-motion-easing-enter);
+}
+
+.chevron > svg {
+  width: 100%;
+  height: 100%;
+  stroke-width: var(--opor-icon-stroke);
+}
+
+.trigger[aria-expanded='true'] > .chevron {
+  transform: rotate(90deg);
+}
+
+// Folded, the chevron points along the reading direction
+.trigger[aria-expanded='false'] > .chevron:dir(rtl) {
+  transform: scaleX(-1);
+}
+
+.title {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.extra {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--opor-space-1);
+  margin-inline-start: auto;
+  color: var(--opor-color-text-muted);
+  font-weight: var(--opor-font-weight-regular);
+}
+
+.extra:empty {
+  display: none;
+}
+
+.content[hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chevron {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .chevron {
+    color: ButtonText;
+  }
+}

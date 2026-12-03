@@ -1,0 +1,6 @@
+// MenuGrid: the menu's items in --_columns equal columns (set from the menu's `columns`)
+:host(.opor-menu-grid) {
+  display: grid;
+  grid-template-columns: repeat(var(--_columns), minmax(0, 1fr));
+  gap: var(--opor-space-1-5);
+}

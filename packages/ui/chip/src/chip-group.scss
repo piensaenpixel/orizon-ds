@@ -1,0 +1,14 @@
+// ChipGroup: a wrapping row of chips, with an optional visible label before them.
+:host(.opor-chip-group) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--opor-space-1-5);
+  font-family: var(--opor-font-family-sans);
+}
+
+.label {
+  margin-inline-end: var(--opor-space-1);
+  color: var(--opor-color-text-muted);
+  font-size: var(--opor-font-size-sm);
+}

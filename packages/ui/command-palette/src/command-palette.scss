@@ -1,0 +1,181 @@
+// CommandPalette: a field, the results in groups and a foot with the keys. The surface renders in the CDK overlay (it
+// is this component's template, so these rules reach it). The active result is filled (overlay.row with
+// data-active), never marked with a bar on its side. Anchored over its search field it takes the field's width and an
+// accent ring, over a clear backdrop. Semantic tokens only.
+@use '../../internal/scss/overlay';
+
+// The backdrop (the lighter one), the CDK pane, the surface's entrance and exit, and the rows
+@include overlay.scrim('default');
+@include overlay.dialog-pane;
+@include overlay.dialog-surface('.surface');
+@include overlay.row('.result', '[data-active]');
+
+:host(.opor-command-palette) {
+  display: none;
+}
+
+.surface {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: var(--opor-size-command-palette-width);
+  max-width: calc(var(--opor-size-overlay-screen-width) - 2 * var(--opor-space-4));
+  max-height: var(--opor-size-command-palette-max-height);
+  overflow: hidden;
+  color: var(--opor-color-text-secondary);
+  font-family: var(--opor-font-family-sans);
+  font-size: var(--opor-font-size-md);
+  line-height: var(--opor-font-line-height);
+  transform-origin: top center;
+}
+
+.surface[data-anchored] {
+  max-width: none;
+  max-height: min(var(--opor-size-command-palette-list), calc(var(--opor-size-overlay-screen-height) - var(--opor-space-10)));
+  box-shadow:
+    0 0 0 var(--opor-border-width-selected) var(--opor-color-command-palette-anchored-edge),
+    var(--opor-overlay-shadow-layer);
+}
+
+.field {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--opor-space-2-5);
+  height: var(--opor-size-command-palette-field);
+  padding: 0 var(--opor-space-3-5);
+  border-bottom: var(--opor-border-width) solid var(--opor-color-overlay-divider);
+}
+
+.search {
+  flex: none;
+  width: var(--opor-size-icon-lg);
+  height: var(--opor-size-icon-lg);
+  color: var(--opor-color-text-muted);
+  stroke-width: var(--opor-icon-stroke);
+}
+
+// The input draws no box of its own: the palette is the field. Bootstrap and the browser style inputs; every property
+// it sets is set here
+.input {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--opor-color-text);
+  font-family: inherit;
+  font-size: var(--opor-font-size-base);
+  line-height: inherit;
+  appearance: none;
+}
+
+.input::placeholder {
+  color: var(--opor-color-text-muted);
+  opacity: 1;
+}
+
+.esc {
+  flex: none;
+}
+
+.list {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: var(--opor-space-1-5);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.list:empty {
+  display: none;
+}
+
+.group-title {
+  padding: var(--opor-space-2) var(--opor-space-2) var(--opor-space-1);
+  color: var(--opor-color-text-muted);
+  font-size: var(--opor-font-size-xs);
+}
+
+.icon {
+  display: flex;
+  flex: none;
+  width: var(--opor-size-icon-md);
+  height: var(--opor-size-icon-md);
+  color: var(--opor-color-text-muted);
+}
+
+.icon ::ng-deep svg {
+  width: 100%;
+  height: 100%;
+  stroke-width: var(--opor-icon-stroke);
+}
+
+.label {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--opor-color-text);
+  text-overflow: ellipsis;
+}
+
+.meta {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--opor-color-text-muted);
+  font-size: var(--opor-font-size-sm);
+  text-overflow: ellipsis;
+}
+
+.go {
+  flex: none;
+  width: var(--opor-size-icon-md);
+  height: var(--opor-size-icon-md);
+  margin-inline-start: auto;
+  color: var(--opor-color-text-muted);
+  stroke-width: var(--opor-icon-stroke);
+}
+
+:host-context([dir='rtl']) .go {
+  transform: scaleX(-1);
+}
+
+.empty {
+  margin: 0;
+  padding: var(--opor-space-4) var(--opor-space-3-5);
+  color: var(--opor-color-text-muted);
+  font-size: var(--opor-font-size-sm);
+}
+
+.foot {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--opor-space-1-5) var(--opor-space-4);
+  padding: var(--opor-space-2) var(--opor-space-3-5);
+  border-top: var(--opor-border-width) solid var(--opor-color-overlay-divider);
+  background: var(--opor-color-command-palette-foot);
+  color: var(--opor-color-text-muted);
+  font-size: var(--opor-font-size-xs);
+}
+
+.hint {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--opor-space-1);
+}
+
+// Forced colours: the active result keeps an outline, and the field's row shows where focus is
+@media (forced-colors: active) {
+  .result[data-active] {
+    outline: var(--opor-focus-ring-width) solid Highlight;
+  }
+
+  .field:has(.input:focus-visible) {
+    outline: var(--opor-focus-ring-width) solid Highlight;
+    outline-offset: calc(-1 * var(--opor-focus-ring-width));
+  }
+}

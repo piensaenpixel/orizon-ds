@@ -1,0 +1,117 @@
+{
+  "color": {
+    "chip": {
+      "$description": "Chip, ChipCheck, ChipTag: their fills, rings and text",
+      "bg": {
+        "$value": "{color.surface.default}",
+        "$type": "color",
+        "$description": "a filter or check chip at rest"
+      },
+      "edge": {
+        "$value": "{color.border.heavy}",
+        "$type": "color",
+        "$description": "the ring of a filter or check chip at rest (3:1 against the surface)"
+      },
+      "edge-selected": {
+        "$value": "{color.text.default}",
+        "$type": "color",
+        "$description": "the ring of a selected filter or a ticked check (with the text colour and medium weight)"
+      },
+      "text": {
+        "$value": "{color.text.muted}",
+        "$type": "color",
+        "$description": "a filter chip at rest"
+      },
+      "text-selected": {
+        "$value": "{color.text.default}",
+        "$type": "color",
+        "$description": "a selected filter, a check chip, an action"
+      },
+      "count": {
+        "$value": "{color.text.muted}",
+        "$type": "color",
+        "$description": "the count after a filter's label"
+      },
+      "action-bg": {
+        "$value": "color-mix(in srgb, {color.accent.default} 8%, transparent)",
+        "$type": "color",
+        "$description": "an action chip: a light accent tint"
+      },
+      "action-bg-hover": {
+        "$value": "color-mix(in srgb, {color.accent.default} 14%, transparent)",
+        "$type": "color"
+      },
+      "action-bg-floating": {
+        "$value": "color-mix(in srgb, {color.accent.default} 8%, {color.surface.default})",
+        "$type": "color",
+        "$description": "an action chip over a canvas: the same tint, opaque"
+      },
+      "action-bg-floating-hover": {
+        "$value": "color-mix(in srgb, {color.accent.default} 14%, {color.surface.default})",
+        "$type": "color"
+      },
+      "tag-bg": {
+        "$value": "{color.surface.hover}",
+        "$type": "color",
+        "$description": "a tag chip"
+      },
+      "tag-bg-floating": {
+        "$value": "color-mix(in srgb, {color.text.default} 5%, {color.surface.default})",
+        "$type": "color",
+        "$description": "a tag chip over a canvas, opaque"
+      },
+      "tag-text": {
+        "$value": "{color.text.secondary}",
+        "$type": "color"
+      },
+      "remove": {
+        "$value": "{color.text.muted}",
+        "$type": "color",
+        "$description": "the X of a tag chip"
+      },
+      "remove-hover-bg": {
+        "$value": "{color.surface.selected}",
+        "$type": "color"
+      },
+      "floating-ring": {
+        "$value": "{color.border.subtle}",
+        "$type": "color",
+        "$description": "the 1px ring of an action or tag chip over a canvas"
+      },
+      "check-box": {
+        "$value": "{color.checkbox.box-on}",
+        "$type": "color",
+        "$description": "the filled box of a ticked check chip"
+      },
+      "check": {
+        "$value": "{color.checkbox.check}",
+        "$type": "color",
+        "$description": "the check inside it"
+      }
+    }
+  },
+  "size": {
+    "chip": {
+      "height": {
+        "$value": "{size.control.sm}",
+        "$type": "dimension",
+        "$description": "a filter, action or check chip, 28px"
+      },
+      "tag": {
+        "$value": "{size.control.xs}",
+        "$type": "dimension",
+        "$description": "a tag chip, 24px"
+      },
+      "remove": {
+        "$value": "{primitive.dimension.4}",
+        "$type": "dimension",
+        "$description": "the remove button of a tag chip, 16px (its target reaches 24px)"
+      },
+      "box": {
+        "$value": "{size.icon.md}",
+        "$type": "dimension",
+        "$description": "the check box of a check chip, 14px"
+      }
+    }
+  }
+}

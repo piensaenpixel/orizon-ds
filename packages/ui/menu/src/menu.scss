@@ -1,0 +1,16 @@
+// Menu: the host takes no room (the panel renders in a CDK overlay pane, with this component's encapsulation
+// attribute, so these rules reach it). The panel is an anchored layer: its surface and motion come from overlay.layer.
+@use '../../internal/scss/overlay';
+
+:host(.opor-menu) {
+  display: none;
+}
+
+@include overlay.layer('.panel');
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  min-width: var(--opor-size-menu-min-width);
+  max-width: 100%;
+}

@@ -16,6 +16,7 @@ export type OporSelectVariant = 'default' | 'inline';
  *   for technical values.
  * - Name it: inside a Field the label names it (aria-labelledby; a click on the label focuses it); elsewhere `label`
  *   (aria-label) or `labelledBy` (the ids of what names it; it may change).
+ * - `[(isOpen)]` is the state of the list (`closed` still emits, deprecated).
  * - It is as wide as its longest option, like a native select; give it a width to change that.
  * - `isMono` steps the font down one size from each size.
  *
@@ -30,8 +31,8 @@ export type OporSelectVariant = 'default' | 'inline';
   hostDirectives: [
     {
       directive: OporSelectPrimitive,
-      inputs: ['options', 'value', 'compareWith', 'disabled', 'label', 'labelledBy', 'isRequired', 'isInvalid', 'id', 'describedBy'],
-      outputs: ['valueChange', 'closed'],
+      inputs: ['options', 'value', 'compareWith', 'disabled', 'label', 'labelledBy', 'isRequired', 'isInvalid', 'id', 'describedBy', 'isOpen'],
+      outputs: ['valueChange', 'isOpenChange', 'closed'],
     },
   ],
   template: `

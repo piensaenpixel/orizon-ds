@@ -52,13 +52,13 @@ describe('OporToaster', () => {
   });
 
   it('an action runs once and closes the toast; the hint and Dismiss are there', async () => {
-    const { service, toaster, stable, fixture } = await setup();
+    const { service, toaster, stable } = await setup();
     const run = jest.fn();
     service.show('Workflow deleted', { action: { label: 'Undo', run } });
     await stable();
     expect(await toaster.getActionLabel()).toBe('Undo');
     expect(await toaster.isPersistent()).toBe(true);
-    const root = fixture.nativeElement as HTMLElement;
+    const root = document.body;
     await wait(150);
     await stable();
     // The live region reads the message and the hint, never the buttons' names
@@ -71,7 +71,7 @@ describe('OporToaster', () => {
     expect(await toaster.isShown()).toBe(false);
   });
 
-  it('an open modal dialog owns the region (aria-owns), which stays in the Toaster', async () => {
+  it('an open modal dialog owns the region (aria-owns), which lives at the end of body', async () => {
     const { service, toaster, stable } = await setup();
     const modal = document.createElement('div');
     modal.setAttribute('role', 'dialog');
@@ -82,7 +82,7 @@ describe('OporToaster', () => {
     service.show('Saved');
     await stable();
     expect(await toaster.isInModal()).toBe(true);
-    expect(modal.getAttribute('aria-owns')).toBe(document.querySelector('opor-toaster .region')?.id);
+    expect(modal.getAttribute('aria-owns')).toBe(document.querySelector('body > .region')?.id);
     modal.remove();
     await wait(0);
     await stable();
@@ -90,9 +90,9 @@ describe('OporToaster', () => {
   });
 
   it('has no axe violations with a toast that has an action', async () => {
-    const { service, stable, fixture } = await setup();
+    const { service, stable } = await setup();
     service.show('Workflow deleted', { action: { label: 'Undo', run: () => undefined } });
     await stable();
-    await expect(fixture.nativeElement as HTMLElement).toHaveNoAxeViolations();
+    await expect(document.querySelector('body > .region')).toHaveNoAxeViolations();
   });
 });

@@ -34,10 +34,10 @@ export interface OporTooltipTriggerConfig {
 /** The state of one tooltip trigger: what a renderer (the `[oporTooltip]` directive of @opor/ui) draws. */
 export interface OporTooltipTrigger {
   /** It should be on screen. */
-  readonly isOpen: Signal<boolean>;
+  readonly isShown: Signal<boolean>;
   /** It opened while another tooltip was showing, or just after: show it at once, without the entrance. */
   readonly isInstant: Signal<boolean>;
-  /** It closed at once (another tooltip took its place, its text went away): skip the exit. Read when `isOpen` turns false. */
+  /** It closed at once (another tooltip took its place, its text went away): skip the exit. Read when `isShown` turns false. */
   readonly isClosedAtOnce: Signal<boolean>;
   /** The host wraps a disabled control that cannot take focus (`data-opor-tooltip-wrapper` on the host). */
   readonly wrapsDisabled: Signal<boolean>;
@@ -264,7 +264,7 @@ export function oporTooltipTrigger(host: HTMLElement, config: OporTooltipTrigger
   });
 
   return {
-    isOpen: isOpen.asReadonly(),
+    isShown: isOpen.asReadonly(),
     isInstant: isInstant.asReadonly(),
     isClosedAtOnce: isClosedAtOnce.asReadonly(),
     wrapsDisabled: wrapsDisabled.asReadonly(),
@@ -277,18 +277,18 @@ export function oporTooltipTrigger(host: HTMLElement, config: OporTooltipTrigger
 
 /**
  * Headless tooltip trigger: the behaviour of `oporTooltipTrigger` on any element, with its state on the host
- * (`data-tooltip-open`) and in `trigger`. It draws nothing: render the tip yourself from `trigger.isOpen()`, or use the
+ * (`data-tooltip-open`) and in `trigger`. It draws nothing: render the tip yourself from `trigger.isShown()`, or use the
  * `[oporTooltip]` directive of @opor/ui, which does.
  *
  * ```html
  * <button oporTooltipPrimitive="Runs every night at 06:00" #tip="oporTooltipPrimitive">Schedule</button>
- * @if (tip.trigger.isOpen()) { … }
+ * @if (tip.trigger.isShown()) { … }
  * ```
  */
 @Directive({
   selector: '[oporTooltipPrimitive]',
   exportAs: 'oporTooltipPrimitive',
-  host: { '[attr.data-tooltip-open]': 'trigger.isOpen() ? "" : null' },
+  host: { '[attr.data-tooltip-open]': 'trigger.isShown() ? "" : null' },
 })
 export class OporTooltipPrimitive {
   /** The text. Empty: no tooltip. */

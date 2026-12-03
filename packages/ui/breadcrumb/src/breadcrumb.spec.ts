@@ -12,7 +12,7 @@ import { OporBreadcrumb, OporBreadcrumbItem } from './breadcrumb';
       <opor-breadcrumb-item><button type="button" (click)="picked = 'databases'">Databases</button></opor-breadcrumb-item>
       <opor-breadcrumb-item><a href="#docs">Docs</a></opor-breadcrumb-item>
       <opor-breadcrumb-item><svg slot="icon-start" viewBox="0 0 24 24"><path d="M3 7h18v13H3z" /></svg>Team</opor-breadcrumb-item>
-      <opor-breadcrumb-item isCurrent isMono>PROD_RSI_01 <span class="badge">Read-only</span></opor-breadcrumb-item>
+      <opor-breadcrumb-item isCurrent isMono>PROD_ACME_01 <span class="badge">Read-only</span></opor-breadcrumb-item>
     </opor-breadcrumb>
   `,
 })
@@ -32,7 +32,7 @@ describe('OporBreadcrumb', () => {
     const { crumbs, fixture } = await setup();
     expect(await crumbs.getLabel()).toBe('Breadcrumb');
     const items = await crumbs.getItems();
-    expect(await Promise.all(items.map((i) => i.getText()))).toEqual(['Databases', 'Docs', 'Team', 'PROD_RSI_01 Read-only']);
+    expect(await Promise.all(items.map((i) => i.getText()))).toEqual(['Databases', 'Docs', 'Team', 'PROD_ACME_01 Read-only']);
     const el = fixture.nativeElement as HTMLElement;
     expect(el.querySelector('opor-breadcrumb')?.getAttribute('role')).toBe('navigation');
     expect(el.querySelector('[role="list"]')?.children.length).toBe(4);
@@ -41,7 +41,7 @@ describe('OporBreadcrumb', () => {
   it('the last item is the current page, with its own content', async () => {
     const { crumbs } = await setup();
     const current = await crumbs.getCurrent();
-    expect(await current?.getText()).toBe('PROD_RSI_01 Read-only');
+    expect(await current?.getText()).toBe('PROD_ACME_01 Read-only');
     expect((await crumbs.getItems({ isCurrent: true })).length).toBe(1);
   });
 

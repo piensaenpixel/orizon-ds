@@ -1,0 +1,76 @@
+// SearchTrigger: a native button drawn as the search box of a home (48px, sm 40px): a magnifier, the text in the
+// faint colour of a placeholder and the shortcut keys at the end (plain text in small key caps). Semantic tokens only.
+@use '../../internal/scss/a11y';
+@use '../../internal/scss/reset';
+
+:host(.opor-search-trigger) {
+  @include reset.native-control;
+
+  --_height: var(--opor-size-search-trigger-md);
+  --_edge: 0 0 0 var(--opor-border-width) var(--opor-color-border-heavy);
+
+  display: flex;
+  align-items: center;
+  gap: var(--opor-space-2-5);
+  width: 100%;
+  min-width: 0;
+  height: var(--_height);
+  padding-inline: var(--opor-space-3-5) var(--opor-space-3);
+  border-radius: var(--opor-radius-lg);
+  background: var(--opor-color-surface);
+  box-shadow: var(--_edge);
+  color: var(--opor-color-text);
+  font-size: var(--opor-font-size-md);
+  line-height: var(--opor-font-line-height-tight);
+  text-align: start;
+  cursor: text;
+  transition: box-shadow var(--opor-motion-duration-fast) ease;
+}
+
+:host(.opor-search-trigger[data-size='sm']) {
+  --_height: var(--opor-size-search-trigger-sm);
+}
+
+@media (hover: hover) {
+  :host(.opor-search-trigger:hover) {
+    --_edge: 0 0 0 var(--opor-border-width) var(--opor-color-border-strong);
+  }
+}
+
+:host(.opor-search-trigger:focus-visible) {
+  @include a11y.focus-ring;
+}
+
+:host(.opor-search-trigger:disabled) {
+  cursor: default;
+  opacity: var(--opor-opacity-disabled-control);
+}
+
+.icon {
+  width: var(--opor-size-icon-lg);
+  height: var(--opor-size-icon-lg);
+  color: var(--opor-color-text-muted);
+  stroke-width: var(--opor-icon-stroke-strong);
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--opor-color-text-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.keys {
+  display: inline-flex;
+  flex: none;
+  gap: var(--opor-space-1);
+  margin-inline-start: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host(.opor-search-trigger) {
+    transition: none;
+  }
+}

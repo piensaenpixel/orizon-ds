@@ -1,0 +1,88 @@
+{
+  "color": {
+    "progress": {
+      "$description": "ProgressBar and Meter. Every fill passes 3:1 on the track, and the track ends in a 3:1 mark",
+      "track": {
+        "$value": "{color.surface.hover}",
+        "$type": "color",
+        "$description": "the empty part of the bar"
+      },
+      "end": {
+        "$value": "{color.border.strong}",
+        "$type": "color",
+        "$description": "the mark at the end of the track (3:1), so you can see where it ends; also the edge of an empty segment"
+      },
+      "segment": {
+        "$value": "{color.surface.default}",
+        "$type": "color",
+        "$description": "an empty segment (stage of an initiative)"
+      },
+      "mark": {
+        "$value": "{color.chart.benchmark}",
+        "$type": "color",
+        "$description": "a reference value drawn across the track (the peers' average)"
+      },
+      "fill": {
+        "neutral": {
+          "$value": "{color.text.default}",
+          "$type": "color",
+          "$description": "the fill, neutral tone (ink)"
+        },
+        "green": {
+          "$value": "{color.success.default}",
+          "$type": "color",
+          "$description": "the fill, green tone"
+        },
+        "amber": {
+          "$value": "{color.warning.text}",
+          "$type": "color",
+          "$description": "the fill, amber tone (the text shade: the base amber is under 3:1 on the track)"
+        },
+        "red": {
+          "$value": "{color.error.default}",
+          "$type": "color",
+          "$description": "the fill, red tone"
+        },
+        "violet": {
+          "$value": "{color.ai.default}",
+          "$type": "color",
+          "$description": "the fill, violet tone (the agent)"
+        },
+        "blue": {
+          "$value": "{color.info.default}",
+          "$type": "color",
+          "$description": "the fill, blue tone (detections and data)"
+        }
+      }
+    }
+  },
+  "size": {
+    "progress": {
+      "md": {
+        "$value": "{primitive.dimension.1-5}",
+        "$type": "dimension",
+        "$description": "the height of an md bar, the default (6px)"
+      },
+      "sm": {
+        "$value": "{primitive.dimension.1}",
+        "$type": "dimension",
+        "$description": "the height of an sm bar (4px)"
+      },
+      "segment": {
+        "$value": "{primitive.dimension.3-5}",
+        "$type": "dimension",
+        "$description": "the width of one segment (14px)"
+      },
+      "end": {
+        "$value": "{primitive.dimension.0-5}",
+        "$type": "dimension",
+        "$description": "the width of the end mark and of a reference mark (2px)"
+      },
+      "value": {
+        "$value": "{primitive.dimension.9}",
+        "$type": "dimension",
+        "$description": "the smallest width of the value in an inline bar, so the bars of a list line up (36px)"
+      }
+    }
+  }
+}

@@ -1,0 +1,40 @@
+// Avatar: initials in a circle (or a rounded square). Semantic tokens only.
+:host(.opor-avatar) {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  box-sizing: border-box;
+  width: var(--opor-size-avatar-md);
+  height: var(--opor-size-avatar-md);
+  overflow: hidden;
+  border-radius: var(--opor-radius-pill);
+  background: var(--opor-color-avatar-bg);
+  color: var(--opor-color-avatar-text);
+  font-family: var(--opor-font-family-sans);
+  font-size: var(--opor-font-size-xs);
+  font-weight: var(--opor-font-weight-semibold);
+  line-height: 1;
+  letter-spacing: var(--opor-font-letter-spacing-initials);
+  white-space: nowrap;
+  user-select: none;
+}
+
+:host(.opor-avatar[data-size='sm']) {
+  width: var(--opor-size-avatar-sm);
+  height: var(--opor-size-avatar-sm);
+  font-size: var(--opor-font-size-2xs);
+}
+
+:host(.opor-avatar[data-shape='square']) {
+  border-radius: var(--opor-radius);
+}
+
+:host(.opor-avatar[data-shape='square'][data-size='sm']) {
+  border-radius: var(--opor-radius-sm);
+}
+
+@media (forced-colors: active) {
+  :host(.opor-avatar) {
+    border: var(--opor-border-width) solid CanvasText;
+  }
+}

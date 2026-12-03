@@ -1,0 +1,21 @@
+{
+  "size": {
+    "popover": {
+      "sm": {
+        "$value": "{primitive.dimension.50}",
+        "$type": "dimension",
+        "$description": "Popover size sm: a short note (200px)"
+      },
+      "md": {
+        "$value": "{primitive.dimension.80}",
+        "$type": "dimension",
+        "$description": "Popover size md, the default (320px)"
+      },
+      "toggletip": {
+        "$value": "{primitive.dimension.70}",
+        "$type": "dimension",
+        "$description": "a Toggletip (280px)"
+      }
+    }
+  }
+}

@@ -1,0 +1,185 @@
+// Table: a plain data table, in a Card. Cells stay on one line; a column with `wrap` wraps instead (never cut).
+// Dense tightens the rows; a clickable row tints under the pointer; a selected row is tinted (never an edge).
+// The scroll box fades out on a side with more columns (a mask, so it works on any surface). Semantic tokens only.
+@use '../../internal/scss/a11y';
+
+:host(.opor-table) {
+  --_fade-start: 0%;
+  --_fade-end: 0%;
+  --_pad-y: var(--opor-space-3-5);
+  --_pad-x: var(--opor-space-5);
+
+  display: block;
+  max-width: 100%;
+  color: var(--opor-color-text);
+  font-family: var(--opor-font-family-sans);
+  font-size: var(--opor-font-size-md);
+  line-height: var(--opor-font-line-height-snug);
+}
+
+:host(.opor-table[data-dense]) {
+  --_pad-y: var(--opor-space-1-5);
+}
+
+:host(.opor-table[data-fade-start]) {
+  --_fade-start: var(--opor-size-table-fade);
+}
+
+:host(.opor-table[data-fade-end]) {
+  --_fade-end: var(--opor-size-table-fade);
+}
+
+.scroll {
+  position: relative;
+  max-width: 100%;
+  overflow-x: auto;
+  border-radius: inherit;
+  scroll-padding-inline: var(--opor-size-table-fade);
+}
+
+:host(.opor-table[data-fade-start]) .scroll,
+:host(.opor-table[data-fade-end]) .scroll {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    var(--opor-color-table-fade-mask) var(--_fade-start),
+    var(--opor-color-table-fade-mask) calc(100% - var(--_fade-end)),
+    transparent
+  );
+}
+
+:host(.opor-table[data-fade-start]) .scroll:dir(rtl),
+:host(.opor-table[data-fade-end]) .scroll:dir(rtl) {
+  mask-image: linear-gradient(
+    to left,
+    transparent,
+    var(--opor-color-table-fade-mask) var(--_fade-start),
+    var(--opor-color-table-fade-mask) calc(100% - var(--_fade-end)),
+    transparent
+  );
+}
+
+// The fades step aside while anything inside shows a focus ring
+:host(.opor-table) .scroll:has(:focus-visible),
+:host(.opor-table) .scroll:focus-visible {
+  mask-image: none;
+}
+
+.scroll:focus-visible {
+  @include a11y.focus-ring-inset;
+}
+
+// Not `.table`: Bootstrap 5 styles that class (background, colour, cell padding).
+.sheet {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  border-spacing: 0;
+  color: inherit;
+  font: inherit;
+}
+
+th,
+td {
+  padding: var(--_pad-y) var(--_pad-x);
+  border: 0;
+  border-bottom: var(--opor-border-width) solid var(--opor-color-table-divider);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+thead th {
+  padding-block: var(--opor-space-2-5);
+  border-bottom-color: var(--opor-color-table-head-divider);
+  color: var(--opor-color-table-head);
+  font-size: var(--opor-font-size-sm);
+  font-weight: var(--opor-font-weight-regular);
+}
+
+tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+[data-align='end'] {
+  text-align: end;
+}
+
+[data-align='center'] {
+  text-align: center;
+}
+
+[data-wrap] {
+  min-width: var(--opor-size-table-wrap-min-width);
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+[data-mono] {
+  font-family: var(--opor-font-family-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+tr[data-clickable] {
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  tr[data-clickable]:hover > * {
+    background: var(--opor-color-table-row-hover);
+  }
+}
+
+tr[data-clickable]:focus-within > * {
+  background: var(--opor-color-table-row-hover);
+}
+
+// Selected: the tint and medium weight, so it does not rest on the colour alone (aria-current says it)
+tr[data-selected] > * {
+  background: var(--opor-color-table-row-selected);
+  color: var(--opor-color-text);
+  font-weight: var(--opor-font-weight-medium);
+}
+
+// The primary cell's link flows like text (td and th lift it above the TextLink's own display)
+td > .open,
+th > .open {
+  display: inline;
+}
+
+.sub {
+  margin-top: var(--opor-space-0-5);
+  color: var(--opor-color-text-muted);
+  font-size: var(--opor-font-size-sm);
+  white-space: normal;
+}
+
+.empty > td {
+  padding: 0;
+  white-space: normal;
+}
+
+.opor-visually-hidden {
+  @include a11y.visually-hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  tr[data-clickable] > * {
+    transition: background-color var(--opor-motion-duration-fast) ease;
+  }
+}
+
+@media (forced-colors: active) {
+  th,
+  td {
+    border-bottom-color: CanvasText;
+  }
+
+  tr[data-selected] > * {
+    background: Highlight;
+    color: HighlightText;
+  }
+}

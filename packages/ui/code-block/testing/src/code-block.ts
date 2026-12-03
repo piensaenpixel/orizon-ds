@@ -20,8 +20,8 @@ export class OporCodeBlockHarness extends ComponentHarness {
     );
   }
 
-  async getTitle(): Promise<string> {
-    return (await (await this.titleEl()).text()).trim();
+  async getTitle(): Promise<string | null> {
+    return (await (await this.titleEl()).text()).trim() || null;
   }
 
   /** The code as text (the colours are spans around the same characters). */
@@ -44,8 +44,9 @@ export class OporCodeBlockHarness extends ComponentHarness {
 
   /** The heading level of the title, or null when it is plain text. */
   async getLevel(): Promise<number | null> {
-    const level = await (await this.titleEl()).getAttribute('aria-level');
-    return level === null ? null : Number(level);
+    const tag = await (await this.titleEl()).getProperty<string>('tagName');
+    const m = /^H([2-6])$/.exec(tag);
+    return m ? Number(m[1]) : null;
   }
 
   async hasDownload(): Promise<boolean> {

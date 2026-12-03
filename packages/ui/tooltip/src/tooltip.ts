@@ -170,7 +170,7 @@ export function oporTooltip(host: HTMLElement, config: OporTooltipConfig): OporT
   };
 
   effect(() => {
-    const open = trigger.isOpen();
+    const open = trigger.isShown();
     untracked(() => {
       if (open) {
         if (!panel) return attach();
@@ -225,7 +225,7 @@ export function oporTooltip(host: HTMLElement, config: OporTooltipConfig): OporT
 @Directive({
   selector: '[oporTooltip]',
   exportAs: 'oporTooltip',
-  host: { 'data-opor-tooltip': '', '[attr.data-tooltip-open]': 'trigger.isOpen() ? "" : null' },
+  host: { 'data-opor-tooltip': '', '[attr.data-tooltip-open]': 'trigger.isShown() ? "" : null' },
 })
 export class OporTooltip {
   /** The text. Empty, null or undefined: no tooltip. */
@@ -235,7 +235,7 @@ export class OporTooltip {
   /** Hover delay in ms (`OPOR_TOOLTIP_DELAY_MS`). 0 for chart marks. Keyboard focus always shows it at once. */
   readonly oporTooltipDelay = input(OPOR_TOOLTIP_DELAY_MS, { transform: numberAttribute });
 
-  /** Its state: `isOpen()`, `wrapsDisabled()`. */
+  /** Its state: `isShown()`, `wrapsDisabled()`. */
   readonly trigger = oporTooltip(inject<ElementRef<HTMLElement>>(ElementRef).nativeElement, {
     content: this.oporTooltip,
     variant: this.oporTooltipVariant,

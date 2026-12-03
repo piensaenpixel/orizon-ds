@@ -9,7 +9,7 @@ import { OporCallout, type OporCalloutTone } from './callout';
   imports: [OporCallout],
   template: `
     <opor-callout [tone]="tone()" title="Last load failed" isDismissible (dismiss)="dismissed = dismissed + 1">
-      ORA-01017 on PROD_RSI_01.
+      ORA-01017 on PROD_ACME_01.
       <button slot="actions" type="button">Retry</button>
     </opor-callout>
     <opor-callout size="sm">Detections run every night.</opor-callout>
@@ -42,7 +42,7 @@ describe('OporCallout', () => {
     const { danger, info, el } = await setup();
     expect(await danger.getTone()).toBe('danger');
     expect(await danger.getTitle()).toBe('Last load failed');
-    expect(await danger.getText()).toBe('ORA-01017 on PROD_RSI_01.');
+    expect(await danger.getText()).toBe('ORA-01017 on PROD_ACME_01.');
     expect(await danger.getActionsText()).toBe('Retry');
     expect(await danger.getLive()).toBe('off');
     expect(await info.getTone()).toBe('info');

@@ -19,7 +19,7 @@ import { oporHasContent, OporIcon } from '@opor/ui/internal';
  *
  * ```html
  * <button opor-checkbox [(isChecked)]="dwh">Include DWH</button>
- * <button opor-checkbox label="Select PROD_RSI_01" [(isChecked)]="row.selected"></button>
+ * <button opor-checkbox label="Select PROD_ACME_01" [(isChecked)]="row.selected"></button>
  * ```
  */
 @Component({

@@ -1,0 +1,11 @@
+{
+  "size": {
+    "menu": {
+      "min-width": {
+        "$value": "{primitive.dimension.50}",
+        "$type": "dimension",
+        "$description": "Menu: the narrowest a menu gets (200px); it grows with its longest item"
+      }
+    }
+  }
+}

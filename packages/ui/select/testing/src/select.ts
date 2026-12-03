@@ -1,5 +1,5 @@
 import { ComponentHarness, HarnessPredicate, TestKey, type BaseHarnessFilters } from '@angular/cdk/testing';
-import { oporDescribeFilters } from '@opor/ui/internal';
+import { oporDescribeFilters, oporHarnessLabel } from '@opor/ui/internal';
 import type { OporSelectSize, OporSelectVariant } from '@opor/ui/select';
 
 export interface OporSelectOptionHarnessFilters extends BaseHarnessFilters {
@@ -92,6 +92,17 @@ export class OporSelectHarness extends ComponentHarness {
   /** Closes the list with Escape, without changing the value. */
   async close(): Promise<void> {
     if (await this.isOpen()) await (await this.host()).sendKeys(TestKey.ESCAPE);
+  }
+
+  /** The combobox has focus (it keeps it while the list is open). */
+  async isTriggerFocused(): Promise<boolean> {
+    return (await this.host()).isFocused();
+  }
+
+  /** The name of the open listbox (its aria-label, else the text it is labelled by), or null while it is closed. */
+  async getPanelLabel(): Promise<string | null> {
+    const list = await (await this.host()).getAttribute('aria-controls');
+    return oporHarnessLabel(this.documentRoot, list ? await this.documentRoot.locatorForOptional(`#${list}`)() : null);
   }
 
   async click(): Promise<void> {

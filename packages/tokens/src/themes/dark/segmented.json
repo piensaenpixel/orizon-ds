@@ -1,0 +1,11 @@
+{
+  "color": {
+    "segmented": {
+      "pill": {
+        "$value": "{color.surface.raised}",
+        "$type": "color",
+        "$description": "dark: the surface is darker than the track, so the pill rises to the raised layer"
+      }
+    }
+  }
+}

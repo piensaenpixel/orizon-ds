@@ -1,0 +1,44 @@
+// Global styles of the Storybook only (not part of the packages). The tokens come from dist/packages/tokens/tokens.css
+// (see the storybook targets); the components carry their own styles. Story layout helpers use semantic tokens.
+// html[data-opor-theme] body outranks Bootstrap's body rule, so the page follows the theme with the reset on too
+html[data-opor-theme] body {
+  background: var(--opor-color-background-page);
+  font-family: var(--opor-font-family-sans);
+  font-size: var(--opor-font-size-md);
+  color: var(--opor-color-text);
+}
+
+.sb-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--opor-space-2);
+}
+
+.sb-stack {
+  display: grid;
+  gap: var(--opor-space-3);
+}
+
+// A bar in the brand tint, to show surface="tint"
+.sb-tint {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--opor-space-2);
+  padding: var(--opor-space-2) var(--opor-space-3);
+  border-radius: var(--opor-radius-md);
+  background: var(--opor-color-accent-tint);
+}
+
+// A capsule dark in both themes (the toast's), to show surface="inverse"
+.sb-inverse {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--opor-space-2);
+  padding: var(--opor-space-2) var(--opor-space-3);
+  border-radius: var(--opor-radius-md);
+  background: var(--opor-color-toast-bg);
+  color: var(--opor-color-toast-text);
+}

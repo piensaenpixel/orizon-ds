@@ -1,0 +1,26 @@
+{
+  "size": {
+    "segmented": {
+      "xs": {
+        "$value": "{primitive.dimension.5}",
+        "$type": "dimension",
+        "$description": "an option of an xs Segmented, 20px (dense toolbars)"
+      },
+      "sm": {
+        "$value": "{size.control.xs}",
+        "$type": "dimension",
+        "$description": "an option of an sm Segmented, 24px"
+      },
+      "md": {
+        "$value": "{size.control.sm}",
+        "$type": "dimension",
+        "$description": "an option of an md Segmented, the default, 28px"
+      },
+      "lg": {
+        "$value": "{size.control.md}",
+        "$type": "dimension",
+        "$description": "an option of an lg Segmented, 32px"
+      }
+    }
+  }
+}

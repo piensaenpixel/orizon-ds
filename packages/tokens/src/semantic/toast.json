@@ -1,0 +1,10 @@
+{
+  "toast": {
+    "$description": "Toast placement",
+    "offset": {
+      "$value": "{space.6}",
+      "$type": "dimension",
+      "$description": "how far the toast sits from the bottom of the window; a page with a bar pinned at the bottom raises it"
+    }
+  }
+}

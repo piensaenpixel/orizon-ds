@@ -1,0 +1,10 @@
+{
+  "z-index": {
+    "$description": "Semantic z-index tokens (light, the default theme). Components use only this layer.",
+    "toast": {
+      "$value": "{primitive.z-index.1100}",
+      "$type": "number",
+      "$description": "toast region: above CDK overlays (1000), so a toast shows over an open dialog"
+    }
+  }
+}

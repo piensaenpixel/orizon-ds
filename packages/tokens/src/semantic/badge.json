@@ -1,0 +1,36 @@
+{
+  "size": {
+    "badge": {
+      "height": {
+        "$value": "{primitive.dimension.5}",
+        "$type": "dimension",
+        "$description": "Badge: one height, 20px"
+      }
+    }
+  },
+  "color": {
+    "badge": {
+      "$description": "Badge: the ring of a floating badge, in its tone (the text colour at 32%); neutral takes --opor-color-border-subtle",
+      "ring-green": {
+        "$value": "color-mix(in srgb, {color.success.text} 32%, transparent)",
+        "$type": "color"
+      },
+      "ring-amber": {
+        "$value": "color-mix(in srgb, {color.warning.text} 32%, transparent)",
+        "$type": "color"
+      },
+      "ring-red": {
+        "$value": "color-mix(in srgb, {color.error.text} 32%, transparent)",
+        "$type": "color"
+      },
+      "ring-violet": {
+        "$value": "color-mix(in srgb, {color.ai.text} 32%, transparent)",
+        "$type": "color"
+      },
+      "ring-blue": {
+        "$value": "color-mix(in srgb, {color.info.text} 32%, transparent)",
+        "$type": "color"
+      }
+    }
+  }
+}

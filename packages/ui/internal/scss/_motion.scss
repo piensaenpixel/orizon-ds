@@ -1,0 +1,60 @@
+// Motion mixins shared by the @opor/ui components. Semantic tokens only. Include them at the root of a component's
+// .scss: each one writes its rules and, where it has one, its keyframes (emulated encapsulation scopes keyframe names
+// per component, so each component carries its own copy).
+
+// A spinner: one turn per --opor-motion-duration-spin, slower with reduced motion (it still says something is running)
+@mixin spinner($selector: '.spinner') {
+  #{$selector} {
+    animation: opor-spin var(--opor-motion-duration-spin) linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #{$selector} {
+      animation-duration: var(--opor-motion-duration-spin-reduced);
+    }
+  }
+
+  @keyframes opor-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}
+
+// Two icons in one cell (`.from` and `.to` inside $selector): with `.is-on` on $selector the one not shown fades out,
+// shrinks and blurs while the other comes in. No transition with reduced motion
+@mixin icon-swap($selector: '.swap') {
+  #{$selector} {
+    display: inline-grid;
+    place-items: center;
+  }
+
+  #{$selector} > svg {
+    grid-area: 1 / 1;
+    width: 100%;
+    height: 100%;
+    transition:
+      opacity var(--opor-motion-duration-slow) var(--opor-motion-easing-swap),
+      transform var(--opor-motion-duration-slow) var(--opor-motion-easing-swap),
+      filter var(--opor-motion-duration-slow) var(--opor-motion-easing-swap);
+  }
+
+  #{$selector} > .to,
+  #{$selector}.is-on > .from {
+    opacity: 0;
+    transform: scale(var(--opor-motion-swap-scale));
+    filter: blur(var(--opor-space-1));
+  }
+
+  #{$selector}.is-on > .to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #{$selector} > svg {
+      transition: none;
+    }
+  }
+}

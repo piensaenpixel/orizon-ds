@@ -1,0 +1,96 @@
+// Sidebar: the side menu. Logo and collapse button on top, the workspace selector, the groups (they scroll) and a
+// footer pinned at the bottom. Collapsed: as wide as an icon-only NavItem plus its padding. The current item is marked
+// by NavItem (a fill and weight), never by a bar on the start side. No background and no side rule: it takes the
+// page's, and the layout draws any edge. Semantic tokens only.
+@use '../../internal/scss/a11y';
+
+:host(.opor-sidebar) {
+  --_width: var(--opor-size-sidebar-width);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--opor-space-2);
+  box-sizing: border-box;
+  inline-size: var(--_width);
+  block-size: 100%;
+  min-block-size: 0;
+  padding: var(--opor-space-4) var(--opor-space-3);
+  color: var(--opor-color-text);
+  font-family: var(--opor-font-family-sans);
+  transition: inline-size var(--opor-motion-duration-base) var(--opor-motion-easing-enter);
+}
+
+:host(.opor-sidebar[data-collapsed]) {
+  inline-size: calc(var(--opor-size-control-md) + 2 * var(--opor-space-3));
+  align-items: center;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--opor-space-2);
+  min-block-size: var(--opor-size-control-md);
+  padding-inline: var(--opor-space-2) 0;
+}
+
+:host(.opor-sidebar[data-collapsed]) .top {
+  flex-direction: column;
+  padding-inline: 0;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.logo:empty {
+  display: none;
+}
+
+.workspace {
+  padding-inline: var(--opor-space-0-5);
+}
+
+.workspace .opor-select {
+  width: 100%;
+}
+
+.groups,
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--opor-space-0-5);
+  min-width: 0;
+}
+
+.groups {
+  flex: 1 1 auto;
+  min-block-size: 0;
+  overflow-y: auto;
+}
+
+.footer {
+  padding-block-start: var(--opor-space-3);
+  border-block-start: var(--opor-border-width) solid var(--opor-color-border-subtle);
+}
+
+.footer:empty {
+  display: none;
+}
+
+:host(.opor-sidebar[data-collapsed]) .groups,
+:host(.opor-sidebar[data-collapsed]) .footer {
+  align-items: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host(.opor-sidebar) {
+    transition: none;
+  }
+}
+
+.opor-visually-hidden {
+  @include a11y.visually-hidden;
+}

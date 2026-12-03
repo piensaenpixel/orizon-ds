@@ -1,0 +1,204 @@
+// Callout: the one banner. Each tone sets --_base (the tint and the ring) and --_icon (the icon colour). The background
+// is the tone mixed into the surface (callout.mix.tint), the edge a ring in the tone (callout.mix.edge): never a bar on
+// the start side. The text is --opor-color-text in every tone. Semantic tokens only.
+@use '../../internal/scss/a11y';
+
+:host(.opor-callout) {
+  --_base: var(--opor-color-callout-info);
+  --_icon: var(--opor-color-callout-info-icon);
+  --_float-bg: var(--opor-color-callout-info-floating-bg);
+  --_row: 1lh;
+  --_icon-size: var(--opor-size-icon-lg);
+
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--opor-space-2-5);
+  align-items: start;
+  box-sizing: border-box;
+  padding: var(--opor-space-3) var(--opor-space-3-5);
+  border-radius: var(--opor-radius);
+  background: color-mix(in srgb, var(--_base) var(--opor-callout-mix-tint), var(--opor-color-surface));
+  box-shadow: inset 0 0 0 var(--opor-border-width) color-mix(in srgb, var(--_base) var(--opor-callout-mix-edge), transparent);
+  color: var(--opor-color-text);
+  font-family: var(--opor-font-family-sans);
+  font-size: var(--opor-font-size-md);
+  line-height: var(--opor-font-line-height);
+  text-wrap: pretty;
+}
+
+:host(.opor-callout[data-tone='warning']) {
+  --_base: var(--opor-color-warning);
+  --_icon: var(--opor-color-warning-text);
+}
+
+:host(.opor-callout[data-tone='success']) {
+  --_base: var(--opor-color-success);
+  --_icon: var(--opor-color-success-text);
+}
+
+:host(.opor-callout[data-tone='danger']) {
+  --_base: var(--opor-color-error);
+  --_icon: var(--opor-color-error-text);
+}
+
+// Info has its own floating fill; the other tones mix a little more of the tone into the surface
+:host(.opor-callout[data-tone='warning']),
+:host(.opor-callout[data-tone='success']),
+:host(.opor-callout[data-tone='danger']) {
+  --_float-bg: color-mix(in srgb, var(--_base) var(--opor-callout-mix-tint-floating), var(--opor-color-surface));
+}
+
+// With an action or a dismiss button the first row grows to the height of a small control, and the icon and the first
+// line stay centred on it
+:host(.opor-callout[data-has-actions]),
+:host(.opor-callout[data-dismissible]) {
+  --_row: max(1lh, var(--opor-size-control-sm));
+}
+
+:host(.opor-callout[data-dismissible]) {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+
+:host(.opor-callout[data-size='sm']) {
+  --_icon-size: var(--opor-size-icon-md);
+
+  padding: var(--opor-space-2) var(--opor-space-3);
+  column-gap: var(--opor-space-2);
+  font-size: var(--opor-font-size-sm);
+}
+
+:host(.opor-callout[data-size='sm'][data-has-actions]),
+:host(.opor-callout[data-size='sm'][data-dismissible]) {
+  --_row: max(1lh, var(--opor-size-control-xs));
+}
+
+// Floating: over a canvas. Opaque, lifted with a shadow, as wide as its text. The page places it
+:host(.opor-callout[data-floating]) {
+  --_icon-size: var(--opor-size-icon-md);
+
+  width: fit-content;
+  max-width: 100%;
+  padding: var(--opor-space-1-5) var(--opor-space-3);
+  column-gap: var(--opor-space-2);
+  background: var(--_float-bg);
+  box-shadow:
+    inset 0 0 0 var(--opor-border-width) color-mix(in srgb, var(--_base) var(--opor-callout-mix-edge), transparent),
+    var(--opor-shadow-sm);
+  font-size: var(--opor-font-size-sm);
+}
+
+// Hidden (isVisible false): only the live region stays, and it takes no room
+:host(.opor-callout[data-hidden]) {
+  display: contents;
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  height: var(--_row);
+  color: var(--_icon);
+}
+
+.tone-icon,
+.slot {
+  display: block;
+  flex: none;
+  width: var(--_icon-size);
+  height: var(--_icon-size);
+}
+
+.slot:empty {
+  display: none;
+}
+
+.slot ::ng-deep > * {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.slot ::ng-deep > svg,
+.tone-icon {
+  stroke-width: var(--opor-icon-stroke);
+}
+
+// Text and action share a wrapping row: the action sits beside the text while the text keeps about 15 characters' room,
+// and wraps under it when the callout itself is narrower. Long unbroken words break instead of spilling out
+.main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--opor-space-2) var(--opor-space-3);
+  min-width: 0;
+}
+
+.body {
+  flex: 1 1 15ch;
+  min-width: 0;
+  padding-top: calc((var(--_row) - 1lh) / 2);
+  overflow-wrap: anywhere;
+}
+
+:host([data-floating]) .body {
+  flex-basis: auto;
+}
+
+.title {
+  display: block;
+  font-weight: var(--opor-font-weight-medium);
+}
+
+.title + .text {
+  margin-top: var(--opor-space-0-5);
+  color: var(--opor-color-text-secondary);
+}
+
+.text:empty {
+  display: none;
+}
+
+// Links in the text take the text colour (4.5:1 on every tint) and keep their underline
+.text ::ng-deep a {
+  color: var(--opor-color-text);
+}
+
+// So does inline code: a global style (Bootstrap's pink) would drop below 4.5:1 on the tints
+.text ::ng-deep code {
+  color: var(--opor-color-text);
+}
+
+.actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--opor-space-2);
+  min-height: var(--_row);
+  white-space: nowrap;
+}
+
+.actions:empty {
+  display: none;
+}
+
+// The dismiss X has its own last column: top end at any width
+.close {
+  display: flex;
+  align-items: center;
+  height: var(--_row);
+  margin-inline-start: var(--opor-space-2);
+}
+
+.opor-visually-hidden {
+  @include a11y.visually-hidden;
+}
+
+// Forced colours drop the tint and the ring: a border keeps the callout's edge
+@media (forced-colors: active) {
+  :host(.opor-callout) {
+    border: var(--opor-border-width) solid CanvasText;
+  }
+
+  :host(.opor-callout[data-hidden]) {
+    border: 0;
+  }
+}

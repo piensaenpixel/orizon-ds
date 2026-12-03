@@ -1,0 +1,11 @@
+{
+  "color": {
+    "code": {
+      "edge": {
+        "$value": "{color.code.line}",
+        "$type": "color",
+        "$description": "CodeBlock: the hairline around the block"
+      }
+    }
+  }
+}

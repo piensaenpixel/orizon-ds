@@ -1,0 +1,146 @@
+// Checkbox: a 16px box on a native <button role="checkbox">, with its text beside it when it has some. Semantic tokens
+// only. Ticked is the ink box with a check (shape, not colour alone). Host rules are :host(.opor-checkbox…) so they
+// outrank a global reset on <button>.
+@use '../../internal/scss/a11y';
+@use '../../internal/scss/reset';
+
+:host(.opor-checkbox) {
+  @include reset.native-control;
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--opor-space-2);
+  max-width: 100%;
+  padding: 0;
+  background: transparent;
+  color: var(--opor-color-text);
+  font-size: var(--opor-font-size-md);
+  font-weight: var(--opor-font-weight-regular);
+  line-height: var(--opor-font-line-height-snug);
+  text-align: start;
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+// With text the row is the target: at least 24px tall
+:host(.opor-checkbox[data-has-text]) {
+  min-height: var(--opor-size-indicator-target);
+}
+
+// The box alone: an invisible margin takes the target to 24px
+:host(.opor-checkbox:not([data-has-text]))::after {
+  position: absolute;
+  inset: calc((var(--opor-size-checkbox-box) - var(--opor-size-indicator-target)) / 2);
+  content: '';
+}
+
+.box {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--opor-size-checkbox-box);
+  height: var(--opor-size-checkbox-box);
+  border-radius: var(--opor-radius-sm);
+  background: var(--opor-color-checkbox-box);
+  box-shadow: inset 0 0 0 var(--opor-border-width) var(--opor-color-checkbox-edge);
+  color: var(--opor-color-checkbox-check);
+  transition:
+    background-color var(--opor-motion-duration-fast) ease,
+    box-shadow var(--opor-motion-duration-fast) ease;
+}
+
+.check,
+.dash {
+  grid-area: 1 / 1;
+  width: var(--opor-size-checkbox-check);
+  height: var(--opor-size-checkbox-check);
+  stroke-width: var(--opor-icon-stroke-strong);
+  opacity: 0;
+  transform: scale(0.5);
+  transition:
+    opacity var(--opor-motion-duration-fast) ease,
+    transform var(--opor-motion-duration-fast) var(--opor-motion-easing-enter);
+}
+
+:host(.opor-checkbox[data-checked]) .box,
+:host(.opor-checkbox[data-mixed]) .box {
+  background: var(--opor-color-checkbox-box-on);
+  box-shadow: none;
+}
+
+:host(.opor-checkbox[data-checked]) .check,
+:host(.opor-checkbox[data-mixed]) .dash {
+  opacity: 1;
+  transform: none;
+}
+
+.text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.text:empty {
+  display: none;
+}
+
+@media (hover: hover) {
+  :host(.opor-checkbox:not([data-disabled]):not([data-checked]):hover) .box {
+    box-shadow: inset 0 0 0 var(--opor-border-width) var(--opor-color-text-muted);
+  }
+}
+
+// Invalid (isInvalid or the Field's error): a thicker red edge while unticked
+:host(.opor-checkbox[aria-invalid='true']:not([data-checked])) .box {
+  box-shadow: inset 0 0 0 var(--opor-border-width-selected) var(--opor-color-error);
+}
+
+// The ring goes round the box, not the whole row
+:host(.opor-checkbox:focus-visible) {
+  outline: 0;
+}
+
+:host(.opor-checkbox:focus-visible) .box {
+  @include a11y.focus-ring;
+}
+
+// Disabled: the whole control fades, box and text together, like the other form controls
+:host(.opor-checkbox[data-disabled]) {
+  cursor: default;
+  opacity: var(--opor-opacity-disabled-control);
+}
+
+// Disabled but focusable ("Coming soon"): keyboard focus shows it at full strength, so the ring is not faded
+:host(.opor-checkbox[data-disabled]:focus-visible) {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .box,
+  .check,
+  .dash {
+    transition: none;
+  }
+}
+
+// Forced colours drop box-shadow and backgrounds: the box gets a border, ticked it is the highlight colour
+@media (forced-colors: active) {
+  :host(.opor-checkbox) {
+    border: 0;
+  }
+
+  .box {
+    border: var(--opor-border-width) solid ButtonText;
+  }
+
+  :host(.opor-checkbox[data-checked]) .box,
+  :host(.opor-checkbox[data-mixed]) .box {
+    border-color: Highlight;
+    background: Highlight;
+    color: HighlightText;
+  }
+
+  :host(.opor-checkbox:focus-visible) {
+    @include a11y.focus-ring;
+  }
+}

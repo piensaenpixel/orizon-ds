@@ -1,0 +1,32 @@
+{
+  "color": {
+    "nav-group": {
+      "label": {
+        "$value": "{color.text.muted}",
+        "$type": "color",
+        "$description": "NavGroup: the heading (\"Management\") and its count. Muted, a step stronger than the faint grey of the first designs: it is text and needs 4.5:1"
+      },
+      "separator": {
+        "$value": "{color.border.subtle}",
+        "$type": "color",
+        "$description": "NavGroup: the short line that stands for the heading while the menu is collapsed (decoration: the heading is still read)"
+      }
+    }
+  },
+  "size": {
+    "sidebar": {
+      "width": {
+        "$value": "{primitive.dimension.50}",
+        "$type": "dimension",
+        "$description": "Sidebar: its width when expanded (200px); collapsed it is as wide as an icon-only NavItem plus its padding"
+      }
+    },
+    "nav-group": {
+      "separator": {
+        "$value": "{space.5}",
+        "$type": "dimension",
+        "$description": "NavGroup: the width of that line"
+      }
+    }
+  }
+}

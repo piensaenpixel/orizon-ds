@@ -1,0 +1,20 @@
+{
+  "callout": {
+    "$description": "Dark theme: the callout tokens that change, on [data-opor-theme=\"dark\"].",
+    "mix": {
+      "tint": {
+        "$value": "{primitive.percentage.16}",
+        "$type": "number",
+        "$description": "at 8% the tones read grey or brown on slate; --opor-color-text 5.8:1+ (floating included), icons 4.4:1+"
+      },
+      "tint-floating": {
+        "$value": "{primitive.percentage.22}",
+        "$type": "number"
+      },
+      "edge": {
+        "$value": "{primitive.percentage.45}",
+        "$type": "number"
+      }
+    }
+  }
+}

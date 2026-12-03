@@ -1,0 +1,73 @@
+// Tooltip panel: the tip in a CDK overlay pane, placed by the CDK next to its trigger. It fades in and slides a little
+// away from the trigger (data-state entering; not when it follows another tooltip, instant) and fades out faster
+// (leaving). Reduced motion turns both off. Semantic tokens only.
+
+:host(.opor-tooltip-panel) {
+  // Where it slides from: towards the trigger (top side by default)
+  --_x: 0;
+  --_y: var(--opor-space-1);
+
+  box-sizing: border-box;
+  display: block;
+  width: max-content;
+  max-width: var(--opor-tooltip-max-width);
+  padding: var(--opor-tooltip-padding);
+  border-radius: var(--opor-radius-item);
+  background: var(--opor-color-tooltip-bg);
+  box-shadow: var(--opor-shadow-tooltip);
+  color: var(--opor-color-tooltip-text);
+  font-family: var(--opor-font-family-sans);
+  font-size: var(--opor-font-size-sm);
+  font-weight: var(--opor-font-weight-regular);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--opor-font-line-height-snug);
+  text-align: start;
+  overflow-wrap: anywhere;
+  transition:
+    opacity var(--opor-motion-duration-fast) var(--opor-motion-easing-enter),
+    transform var(--opor-motion-duration-fast) var(--opor-motion-easing-enter);
+}
+
+:host(.opor-tooltip-panel[data-side='bottom']) {
+  --_y: calc(-1 * var(--opor-space-1));
+}
+
+:host(.opor-tooltip-panel[data-side='right']) {
+  --_x: calc(-1 * var(--opor-space-1));
+  --_y: 0;
+}
+
+:host(.opor-tooltip-panel[data-side='left']) {
+  --_x: var(--opor-space-1);
+  --_y: 0;
+}
+
+// Mounted hidden and offset while the CDK places it; it enters from there
+:host(.opor-tooltip-panel[data-state='measuring']) {
+  opacity: 0;
+  transform: translate(var(--_x), var(--_y));
+}
+
+// After another tooltip: it just appears
+:host(.opor-tooltip-panel[data-state='instant']) {
+  transition: none;
+}
+
+:host(.opor-tooltip-panel[data-state='leaving']) {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--opor-motion-duration-exit) var(--opor-motion-easing-exit);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host(.opor-tooltip-panel) {
+    transition: none;
+  }
+}
+
+// Forced colours drop the background and the shadow: a transparent border takes the system colour
+@media (forced-colors: active) {
+  :host(.opor-tooltip-panel) {
+    border: var(--opor-border-width) solid transparent;
+  }
+}

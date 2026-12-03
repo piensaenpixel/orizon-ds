@@ -1,0 +1,76 @@
+{
+  "shadow": {
+    "$description": "Dark theme: the shadow tokens that change, on [data-opor-theme=\"dark\"].",
+    "highlight": {
+      "$value": "{primitive.shadow.dark-highlight}",
+      "$type": "shadow"
+    },
+    "xs": {
+      "$value": "{primitive.shadow.dark-xs}",
+      "$type": "shadow"
+    },
+    "sm": {
+      "$value": "{primitive.shadow.dark-sm}",
+      "$type": "shadow"
+    },
+    "drop": {
+      "$value": "{primitive.shadow.dark-drop}",
+      "$type": "shadow",
+      "$description": "the drop of floating layers, without the highlight"
+    },
+    "md": {
+      "$value": [
+        "{shadow.highlight}",
+        "{shadow.drop}"
+      ],
+      "$type": "shadow"
+    },
+    "tooltip": {
+      "$value": "{shadow.drop}",
+      "$type": "shadow",
+      "$description": "tooltips and toasts: no top highlight"
+    },
+    "lg": {
+      "$value": "{primitive.shadow.dark-lg}",
+      "$type": "shadow"
+    },
+    "panel": {
+      "$value": [
+        "{primitive.shadow.dark-ring-subtle}",
+        "{primitive.shadow.dark-lg}"
+      ],
+      "$type": "shadow"
+    },
+    "ai-sm": {
+      "$value": "{primitive.shadow.dark-ai-sm}",
+      "$type": "shadow"
+    },
+    "ai": {
+      "$value": "{primitive.shadow.dark-ai}",
+      "$type": "shadow"
+    },
+    "card": {
+      "$value": "{primitive.shadow.dark-border}",
+      "$type": "shadow"
+    },
+    "card-hover": {
+      "$value": "{primitive.shadow.dark-border-hover}",
+      "$type": "shadow"
+    },
+    "card-interactive": {
+      "$value": "{primitive.shadow.dark-border-interactive}",
+      "$type": "shadow"
+    },
+    "card-interactive-hover": {
+      "$value": "{primitive.shadow.dark-border-interactive-hover}",
+      "$type": "shadow"
+    },
+    "pop": {
+      "$value": [
+        "{shadow.md}",
+        "{primitive.shadow.dark-ring-subtle}"
+      ],
+      "$type": "shadow"
+    }
+  }
+}

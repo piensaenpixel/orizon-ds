@@ -1,0 +1,34 @@
+{
+  "color": {
+    "inverse": {
+      "$description": "Controls on a surface that is dark in both themes (a toast, a code block): surface=\"inverse\" on Button and IconButton",
+      "text": {
+        "$value": "{color.tooltip.text}",
+        "$type": "color",
+        "$description": "hover and pressed text: 11:1 or more on the toast and code surfaces"
+      },
+      "text-muted": {
+        "$value": "{color.tooltip.text-muted}",
+        "$type": "color",
+        "$description": "text at rest: 7:1 or more on the toast and code surfaces"
+      },
+      "control-hover": {
+        "$value": "color-mix(in srgb, {color.inverse.text} 14%, transparent)",
+        "$type": "color",
+        "$description": "the wash behind a ghost control on hover"
+      },
+      "control-active": {
+        "$value": "color-mix(in srgb, {color.inverse.text} 24%, transparent)",
+        "$type": "color",
+        "$description": "the wash while pressed, and the resting fill of a secondary control"
+      }
+    },
+    "focus": {
+      "ring-inverse": {
+        "$value": "{primitive.color.indigo.200}",
+        "$type": "color",
+        "$description": "the focus outline on a dark surface (toast, code block), where the brand ring would not show: 8.9:1 or more"
+      }
+    }
+  }
+}

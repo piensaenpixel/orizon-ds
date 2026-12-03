@@ -1,0 +1,87 @@
+// HealthLight: three lamps in a capsule, red on top, amber, green at the bottom; only the lit one has colour and a halo.
+// The verdict is always in words too (an image name or the label). Semantic tokens only.
+:host(.opor-health-light) {
+  --_lamp: var(--opor-size-health-light-lamp);
+  --_pad: var(--opor-space-2);
+  --_gap: var(--opor-space-1-5);
+
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--opor-space-2-5);
+  font-family: var(--opor-font-family-sans);
+  vertical-align: middle;
+}
+
+:host(.opor-health-light[data-size='sm']) {
+  --_lamp: var(--opor-size-health-light-lamp-sm);
+  --_pad: var(--opor-space-1-5);
+  --_gap: var(--opor-space-1);
+}
+
+.lamps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--_gap);
+  padding: var(--_pad);
+  border-radius: var(--opor-radius-pill);
+  background: var(--opor-color-health-light-track);
+  box-shadow: inset 0 0 0 var(--opor-border-width) var(--opor-color-health-light-edge);
+}
+
+.lamp {
+  width: var(--_lamp);
+  height: var(--_lamp);
+  border-radius: var(--opor-radius-pill);
+  background: var(--opor-color-health-light-off);
+}
+
+.lamp[data-lamp='critical'][data-on] {
+  background: var(--opor-color-status-error);
+  box-shadow: 0 0 0 var(--opor-size-health-light-halo) var(--opor-color-health-light-halo-error);
+}
+
+.lamp[data-lamp='warning'][data-on] {
+  background: var(--opor-color-status-warn);
+  box-shadow: 0 0 0 var(--opor-size-health-light-halo) var(--opor-color-health-light-halo-warn);
+}
+
+.lamp[data-lamp='ok'][data-on] {
+  background: var(--opor-color-status-ok);
+  box-shadow: 0 0 0 var(--opor-size-health-light-halo) var(--opor-color-health-light-halo-ok);
+}
+
+.label {
+  color: var(--opor-color-neutral-text);
+  font-weight: var(--opor-font-weight-medium);
+}
+
+:host([data-state='ok']) .label {
+  color: var(--opor-color-success-text);
+}
+
+:host([data-state='warning']) .label {
+  color: var(--opor-color-warning-text);
+}
+
+:host([data-state='critical']) .label {
+  color: var(--opor-color-error-text);
+}
+
+// Forced colours drop the fills: unlit lamps are rings, the lit one is filled with the text colour
+@media (forced-colors: active) {
+  .lamps {
+    border: var(--opor-border-width) solid CanvasText;
+  }
+
+  .lamp {
+    box-sizing: border-box;
+    border: var(--opor-border-width) solid CanvasText;
+    background: Canvas;
+    forced-color-adjust: none;
+  }
+
+  .lamp[data-on] {
+    background: CanvasText;
+  }
+}

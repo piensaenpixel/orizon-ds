@@ -1,0 +1,276 @@
+// Button. Semantic tokens only; every value a variant changes goes through a private property (--_name).
+// Host rules are written as :host(.opor-button…) so they outrank a global reset on <a> and <button> (Bootstrap's
+// `a:hover` is 0-1-1; these start at 0-2-0).
+@use '../../internal/scss/a11y';
+@use '../../internal/scss/reset';
+@use '../../internal/scss/motion';
+
+:host(.opor-button) {
+  @include reset.native-control;
+
+  // Size md (the default)
+  --_height: var(--opor-size-control-md);
+  --_pad: var(--opor-space-3);
+  --_font: var(--opor-font-size-md);
+  --_icon: var(--opor-size-icon-md);
+
+  // Variant secondary (the default)
+  --_bg: var(--opor-color-surface);
+  --_fg: var(--opor-color-text-secondary);
+  --_ring: inset 0 0 0 var(--opor-border-width) var(--opor-color-border);
+  --_bg-hover: var(--_bg);
+  --_fg-hover: var(--opor-color-text);
+  --_ring-hover: inset 0 0 0 var(--opor-border-width) var(--opor-color-border-medium);
+  --_bg-active: var(--_bg-hover);
+  --_disabled-opacity: var(--opor-opacity-disabled);
+  --_focus: var(--opor-color-focus-ring);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--opor-space-1-5);
+  height: var(--_height);
+  padding: 0 var(--_pad);
+  border-radius: var(--opor-radius);
+  background: var(--_bg);
+  box-shadow: var(--_ring);
+  color: var(--_fg);
+  font-size: var(--_font);
+  font-weight: var(--opor-font-weight-medium);
+  line-height: var(--opor-font-line-height-tight);
+  white-space: nowrap;
+  vertical-align: middle;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color var(--opor-motion-duration-fast) ease,
+    color var(--opor-motion-duration-fast) ease,
+    box-shadow var(--opor-motion-duration-fast) ease,
+    opacity var(--opor-motion-duration-fast) ease,
+    transform var(--opor-motion-duration-fast) var(--opor-motion-easing-enter);
+}
+
+// Hover and press only while it acts on clicks; hover only where there is a pointer that hovers (a tap would leave it)
+@media (hover: hover) {
+  :host(.opor-button:hover:not(:disabled):not([aria-disabled='true'])) {
+    background: var(--_bg-hover);
+    box-shadow: var(--_ring-hover);
+    color: var(--_fg-hover);
+  }
+}
+
+:host(.opor-button:active:not(:disabled):not([aria-disabled='true'])) {
+  background: var(--_bg-active);
+  transform: scale(var(--opor-motion-press-scale));
+}
+
+:host(.opor-button[data-static]:active:not(:disabled):not([aria-disabled='true'])) {
+  transform: none;
+}
+
+:host(.opor-button:focus-visible) {
+  @include a11y.focus-ring;
+
+  outline-color: var(--_focus);
+}
+
+// A reset may drop the outline of a mouse focus (Bootstrap: button:focus:not(:focus-visible)); keyboard focus keeps it
+:host(.opor-button:focus:not(:focus-visible)) {
+  outline: 0;
+}
+
+:host(.opor-button:disabled),
+:host(.opor-button[data-disabled]:not([data-loading])) {
+  cursor: default;
+  opacity: var(--_disabled-opacity);
+}
+
+// Disabled but focusable (isDisabledInteractive, "Coming soon"): opacity would fade the focus ring too,
+// so keyboard focus shows the control at full strength; aria-disabled and the tooltip still say it is unavailable
+:host(.opor-button[data-disabled]:not([data-loading]):focus-visible) {
+  opacity: 1;
+}
+
+// Loading: a spinner instead of the start icon and a progress cursor; full contrast, because it stays focusable
+:host(.opor-button[data-loading]) {
+  cursor: progress;
+}
+
+// Sizes
+:host(.opor-button[data-size='xs']) {
+  --_height: var(--opor-size-control-xs);
+  --_pad: var(--opor-space-2);
+  --_font: var(--opor-font-size-sm);
+  --_icon: var(--opor-size-icon-xs);
+
+  gap: var(--opor-space-1);
+  border-radius: var(--opor-radius-item);
+}
+
+:host(.opor-button[data-size='sm']) {
+  --_height: var(--opor-size-control-sm);
+  --_pad: var(--opor-space-2-5);
+  --_font: var(--opor-font-size-sm);
+  --_icon: var(--opor-size-icon-sm);
+}
+
+:host(.opor-button[data-size='lg']) {
+  --_height: var(--opor-size-control-lg);
+  --_pad: var(--opor-space-4);
+  --_font: var(--opor-font-size-base);
+  --_icon: var(--opor-size-icon-lg);
+}
+
+// Variants
+:host(.opor-button[data-variant='primary']) {
+  --_bg: var(--opor-color-accent);
+  --_fg: var(--opor-color-text-on-accent);
+  --_ring: none;
+  --_bg-hover: var(--opor-color-accent-hover);
+  --_fg-hover: var(--_fg);
+  --_ring-hover: none;
+  --_bg-active: var(--opor-color-accent-active);
+}
+
+:host(.opor-button[data-variant='ghost']) {
+  --_bg: transparent;
+  --_fg: var(--opor-color-text-muted);
+  --_ring: none;
+  --_bg-hover: var(--opor-color-surface-hover);
+  --_ring-hover: none;
+}
+
+:host(.opor-button[data-variant='ai']) {
+  --_bg: var(--opor-color-ai-bg);
+  --_fg: var(--opor-color-ai);
+  --_ring: none;
+  --_bg-hover: var(--opor-color-ai-bg-hover);
+  --_fg-hover: var(--_fg);
+  --_ring-hover: none;
+}
+
+:host(.opor-button[data-variant='ai-cta']) {
+  --_bg: linear-gradient(180deg, var(--opor-color-ai-cta-from), var(--opor-color-ai-cta-to));
+  --_fg: var(--opor-color-ai);
+  --_ring: inset 0 0 0 var(--opor-border-width) var(--opor-color-ai-bg-hover), var(--opor-shadow-xs);
+  --_fg-hover: var(--_fg);
+  --_ring-hover: inset 0 0 0 var(--opor-border-width) var(--opor-color-ai-edge-strong), var(--opor-shadow-ai-sm);
+}
+
+:host(.opor-button[data-variant='danger']) {
+  --_bg: var(--opor-color-destructive-strong);
+  --_fg: var(--opor-color-text-on-accent);
+  --_ring: none;
+  --_bg-hover: var(--opor-color-destructive-hover);
+  --_fg-hover: var(--_fg);
+  --_ring-hover: none;
+  --_disabled-opacity: var(--opor-opacity-disabled-control);
+}
+
+// isDanger on ghost or secondary: destructive text, a light red wash on hover and keyboard focus
+:host(.opor-button[data-danger]) {
+  --_fg: var(--opor-color-destructive);
+  --_fg-hover: var(--opor-color-destructive);
+  --_bg-hover: var(--opor-color-destructive-bg);
+}
+
+:host(.opor-button[data-danger]:focus-visible) {
+  background: var(--opor-color-destructive-bg);
+}
+
+// surface="tint": glass instead of the card fill on secondary and ghost; primary takes the on-tint accent
+:host(.opor-button[data-surface='tint'][data-variant='secondary']),
+:host(.opor-button[data-surface='tint'][data-variant='ghost']) {
+  --_bg: var(--opor-color-glass);
+  --_fg: var(--opor-color-text);
+  --_ring: inset 0 0 0 var(--opor-border-width) var(--opor-color-glass-edge);
+  --_bg-hover: var(--opor-color-glass-hover);
+  --_ring-hover: var(--_ring);
+}
+
+:host(.opor-button[data-surface='tint'][data-danger]) {
+  --_fg: var(--opor-color-destructive-on-glass);
+  --_fg-hover: var(--_fg);
+}
+
+:host(.opor-button[data-surface='tint'][data-variant='primary']) {
+  --_bg: var(--opor-color-accent-on-tint);
+  --_fg: var(--opor-color-text-on-accent-tint);
+  --_bg-hover: var(--opor-color-accent-on-tint-hover);
+  --_bg-active: var(--_bg);
+}
+
+// surface="inverse": on a surface dark in both themes (a toast, a code block). Ghost is transparent until hover;
+// secondary rests on a light wash. Every variant takes the inverse focus ring
+:host(.opor-button[data-surface='inverse']) {
+  --_focus: var(--opor-color-focus-ring-inverse);
+}
+
+:host(.opor-button[data-surface='inverse'][data-variant='ghost']),
+:host(.opor-button[data-surface='inverse'][data-variant='secondary']) {
+  --_bg: transparent;
+  --_fg: var(--opor-color-inverse-text-muted);
+  --_ring: none;
+  --_bg-hover: var(--opor-color-inverse-control-hover);
+  --_fg-hover: var(--opor-color-inverse-text);
+  --_ring-hover: none;
+  --_bg-active: var(--opor-color-inverse-control-active);
+}
+
+:host(.opor-button[data-surface='inverse'][data-variant='secondary']) {
+  --_bg: var(--opor-color-inverse-control-hover);
+  --_fg: var(--opor-color-inverse-text);
+  --_bg-hover: var(--opor-color-inverse-control-active);
+}
+
+// Icon slots: the projected icon takes the size of the button; an empty slot takes no room
+.slot {
+  display: inline-flex;
+  flex: none;
+  width: var(--_icon);
+  height: var(--_icon);
+}
+
+.slot:empty {
+  display: none;
+}
+
+// Beside a label, the icon side gets a little less padding (the icon has its own room). Without text the icon stays
+// centred, so the margin only applies when the button has text (data-has-text, from oporHasContent).
+:host([data-has-text]) .slot-start,
+:host([data-has-text]) .spinner {
+  margin-inline-start: calc(-1 * var(--opor-space-0-5));
+}
+
+:host([data-has-text]) .slot-end {
+  margin-inline-end: calc(-1 * var(--opor-space-0-5));
+}
+
+// Icons draw with the stronger stroke at button sizes
+.slot ::ng-deep > svg {
+  stroke-width: var(--opor-icon-stroke-strong);
+}
+
+// Projected content cannot carry this component's attribute: ::ng-deep, always under the slot
+.slot ::ng-deep > * {
+  width: 100%;
+  height: 100%;
+}
+
+:host([data-loading]) .slot-start {
+  display: none;
+}
+
+.spinner {
+  flex: none;
+  width: var(--_icon);
+  height: var(--_icon);
+}
+
+@include motion.spinner;
+
+@media (prefers-reduced-motion: reduce) {
+  :host(.opor-button) {
+    transition: none;
+  }
+}

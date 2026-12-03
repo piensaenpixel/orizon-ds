@@ -1,0 +1,632 @@
+{
+  "color": {
+    "$description": "Semantic color tokens (light, the default theme). Components use only this layer.",
+    "text": {
+      "default": {
+        "$value": "{primitive.color.neutral.950}",
+        "$type": "color"
+      },
+      "secondary": {
+        "$value": "{primitive.color.neutral-alpha.85}",
+        "$type": "color"
+      },
+      "muted": {
+        "$value": "{primitive.color.neutral-alpha.62}",
+        "$type": "color",
+        "$description": "secondary text: 5.0:1 on --opor-color-background-page, 5.2:1 on white"
+      },
+      "faint": {
+        "$value": "{color.text.muted}",
+        "$type": "color",
+        "$description": "an alias of color.text.muted (the same value today); the name keeps the intent"
+      },
+      "on-accent-tint": {
+        "$value": "{color.text.on-accent}",
+        "$type": "color"
+      },
+      "on-inverse": {
+        "$value": "{primitive.color.neutral.0}",
+        "$type": "color",
+        "$description": "text or icon on an --opor-color-text fill (ticked checkbox, toggle on, step number, send)"
+      },
+      "on-accent": {
+        "$value": "{primitive.color.neutral.0}",
+        "$type": "color",
+        "$description": "text on --opor-color-accent and --opor-color-destructive-strong fills"
+      },
+      "on-brand": {
+        "$value": "{primitive.color.neutral.0}",
+        "$type": "color",
+        "$description": "text and icons on a third-party brand mark (GitHub, Jira, Teams, PagerDuty…): the brand's own colour stays in both themes, so its white does too"
+      }
+    },
+    "border": {
+      "default": {
+        "$value": "{primitive.color.neutral-alpha.12}",
+        "$type": "color"
+      },
+      "subtle": {
+        "$value": "{primitive.color.neutral-alpha.8}",
+        "$type": "color"
+      },
+      "card": {
+        "$value": "{primitive.color.neutral.100}",
+        "$type": "color"
+      },
+      "medium": {
+        "$value": "{primitive.color.neutral-alpha.40}",
+        "$type": "color",
+        "$description": "medium edge (40%): hover of a secondary control"
+      },
+      "strong": {
+        "$value": "{primitive.color.neutral-alpha.48}",
+        "$type": "color",
+        "$description": "strong edge (48%): a line or mark that must be seen on white, 3:1"
+      },
+      "heavy": {
+        "$value": "{primitive.color.neutral-alpha.50}",
+        "$type": "color",
+        "$description": "heavy edge (50%): a control you type in or toggle (input, checkbox, toggle off, radio): 3.5:1 on white"
+      }
+    },
+    "surface": {
+      "hover": {
+        "$value": "{primitive.color.neutral-alpha.5}",
+        "$type": "color"
+      },
+      "subtle": {
+        "$value": "{primitive.color.neutral-alpha.3}",
+        "$type": "color"
+      },
+      "default": {
+        "$value": "{primitive.color.neutral.0}",
+        "$type": "color"
+      },
+      "raised": {
+        "$value": "{color.surface.default}",
+        "$type": "color",
+        "$description": "a raised item on a surface: hover row, selected pill"
+      },
+      "selected": {
+        "$value": "{primitive.color.neutral-alpha.8}",
+        "$type": "color",
+        "$description": "the current item of a navigation (NavItem)"
+      }
+    },
+    "background": {
+      "page": {
+        "$value": "{primitive.color.neutral.50}",
+        "$type": "color"
+      }
+    },
+    "ai": {
+      "default": {
+        "$value": "{primitive.color.indigo.600}",
+        "$type": "color"
+      },
+      "bg-hover": {
+        "$value": "{primitive.color.indigo-alpha.14}",
+        "$type": "color"
+      },
+      "bg": {
+        "$value": "{primitive.color.indigo-alpha.6}",
+        "$type": "color"
+      },
+      "cta-from": {
+        "$value": "{color.surface.default}",
+        "$type": "color",
+        "$description": "AI call to action: top of its gradient"
+      },
+      "cta-to": {
+        "$value": "color-mix(in srgb, {color.ai.default} 4%, {color.surface.default})",
+        "$type": "color",
+        "$description": "AI call to action: bottom of its gradient"
+      },
+      "edge-strong": {
+        "$value": "color-mix(in srgb, {color.ai.default} 40%, transparent)",
+        "$type": "color",
+        "$description": "ring of an AI control on hover"
+      },
+      "text": {
+        "$value": "{color.ai.default}",
+        "$type": "color",
+        "$description": "the agent or AI as text: Badge, Status (on ai.bg)"
+      }
+    },
+    "info": {
+      "default": {
+        "$value": "{primitive.color.teal.600}",
+        "$type": "color"
+      },
+      "text": {
+        "$value": "{primitive.color.teal.700}",
+        "$type": "color"
+      },
+      "bg-subtle": {
+        "$value": "color-mix(in srgb, {color.info.default} 9%, transparent)",
+        "$type": "color",
+        "$description": "a light teal wash: an inline value inside a sentence (Select inline)"
+      },
+      "bg-tint": {
+        "$value": "color-mix(in srgb, {color.info.default} 10%, transparent)",
+        "$type": "color",
+        "$description": "a light wash of the tone: Badge (info.text on it)"
+      }
+    },
+    "success": {
+      "default": {
+        "$value": "{primitive.color.green.600}",
+        "$type": "color"
+      },
+      "text": {
+        "$value": "{primitive.color.green.700}",
+        "$type": "color"
+      },
+      "bg": {
+        "$value": "color-mix(in srgb, {color.success.default} 14%, transparent)",
+        "$type": "color",
+        "$description": "a light green wash behind a success mark (a done step's check)"
+      },
+      "bg-tint": {
+        "$value": "color-mix(in srgb, {color.success.default} 11%, transparent)",
+        "$type": "color",
+        "$description": "a light wash of the tone: Badge (success.text on it)"
+      }
+    },
+    "warning": {
+      "default": {
+        "$value": "{primitive.color.amber.600}",
+        "$type": "color"
+      },
+      "text": {
+        "$value": "{primitive.color.amber.800}",
+        "$type": "color"
+      },
+      "bg": {
+        "$value": "{primitive.color.amber.100}",
+        "$type": "color"
+      },
+      "bg-subtle": {
+        "$value": "{primitive.color.amber.50}",
+        "$type": "color"
+      },
+      "bg-tint": {
+        "$value": "color-mix(in srgb, {color.warning.default} 12%, transparent)",
+        "$type": "color",
+        "$description": "a light wash of the tone: Badge (warning.text on it)"
+      }
+    },
+    "brand": {
+      "oracle": {
+        "$value": "{primitive.color.oracle.600}",
+        "$type": "color"
+      },
+      "oracle-text": {
+        "$value": "{color.brand.oracle}",
+        "$type": "color",
+        "$description": "the Oracle tag as text: 4.9:1 on white"
+      }
+    },
+    "accent": {
+      "default": {
+        "$value": "{primitive.color.indigo.600}",
+        "$type": "color",
+        "$description": "Brand accent: the fill of Button variant=\"primary\". White text on it is 7.4:1 (6.9:1 on the page)"
+      },
+      "hover": {
+        "$value": "color-mix(in srgb, {color.accent.default} 86%, {primitive.color.black})",
+        "$type": "color",
+        "$description": "white text 8.9:1"
+      },
+      "active": {
+        "$value": "color-mix(in srgb, {color.accent.default} 76%, {primitive.color.black})",
+        "$type": "color"
+      },
+      "tint": {
+        "$value": "color-mix(in srgb, {color.accent.default} 12%, {color.surface.default})",
+        "$type": "color",
+        "$description": "a surface in the brand tint (a selection bar); its controls take surface=\"tint\""
+      },
+      "on-tint": {
+        "$value": "{color.accent.default}",
+        "$type": "color",
+        "$description": "6.1:1 against the light accent tint"
+      },
+      "on-tint-hover": {
+        "$value": "{color.accent.hover}",
+        "$type": "color"
+      },
+      "text": {
+        "$value": "{primitive.color.indigo.600}",
+        "$type": "color",
+        "$description": "the accent as text or an icon on a surface"
+      }
+    },
+    "status": {
+      "ok": {
+        "$value": "{color.success.default}",
+        "$type": "color",
+        "$description": "3.6:1 on white, 3.4:1 on --opor-color-background-page"
+      },
+      "warn": {
+        "$value": "{primitive.color.amber.650}",
+        "$type": "color",
+        "$description": "3.9:1 on white, 3.6:1 on --opor-color-background-page"
+      },
+      "idle": {
+        "$value": "{color.border.strong}",
+        "$type": "color",
+        "$description": "the neutral dot: 3.3:1 on white, 3.2:1 on --opor-color-background-page"
+      },
+      "error": {
+        "$value": "{color.error.default}",
+        "$type": "color",
+        "$description": "the dot of a broken state (Status, HealthLight)"
+      },
+      "info": {
+        "$value": "{color.info.default}",
+        "$type": "color",
+        "$description": "the dot of an informative state (Status)"
+      },
+      "ai": {
+        "$value": "{color.ai.default}",
+        "$type": "color",
+        "$description": "the dot of the agent or AI (Status)"
+      }
+    },
+    "destructive": {
+      "default": {
+        "$value": "{color.error.text}",
+        "$type": "color",
+        "$description": "text and icon: 5.4:1 on white, 5.1:1 on --opor-color-background-page, 4.9:1 / 4.6:1 on --opor-color-destructive-bg"
+      },
+      "on-glass": {
+        "$value": "{primitive.color.red.800}",
+        "$type": "color",
+        "$description": "5.1:1 on glass over the 12% accent tint"
+      },
+      "bg": {
+        "$value": "color-mix(in srgb, {color.error.default} 8%, transparent)",
+        "$type": "color",
+        "$description": "hover, focus and active item"
+      },
+      "strong": {
+        "$value": "{color.error.text}",
+        "$type": "color",
+        "$description": "fill of variant=\"danger\", white text 5.4:1"
+      },
+      "hover": {
+        "$value": "color-mix(in srgb, {color.destructive.strong} 88%, {primitive.color.black})",
+        "$type": "color",
+        "$description": "hover of the destructive fill"
+      }
+    },
+    "glass": {
+      "default": {
+        "$value": "color-mix(in srgb, {color.text.default} 10%, transparent)",
+        "$type": "color"
+      },
+      "hover": {
+        "$value": "color-mix(in srgb, {color.text.default} 16%, transparent)",
+        "$type": "color"
+      },
+      "edge": {
+        "$value": "color-mix(in srgb, {color.text.default} 28%, transparent)",
+        "$type": "color"
+      }
+    },
+    "callout": {
+      "info-floating-bg": {
+        "$value": "color-mix(in srgb, {color.callout.info} 18%, {color.surface.default})",
+        "$type": "color",
+        "$description": "floating info: a clear blue over the canvas grid; --opor-color-text 14:1, icon 5.6:1"
+      },
+      "info": {
+        "$value": "{color.accent.default}",
+        "$type": "color"
+      },
+      "info-icon": {
+        "$value": "{primitive.color.indigo.600}",
+        "$type": "color",
+        "$description": "icon 6.5:1 on its tint; every tone: --opor-color-text 15:1+, icons 4.8:1+"
+      }
+    },
+    "chart": {
+      "neutral": {
+        "$value": "{primitive.color.slate.200}",
+        "$type": "color",
+        "$description": "context only (1.4:1): bars behind the highlighted value, whose numbers are also in text"
+      },
+      "neutral-strong": {
+        "$value": "{primitive.color.slate.400}",
+        "$type": "color",
+        "$description": "a neutral series that must be told apart on its own: 3.3:1 on white, 3.1:1 on --opor-color-background-page"
+      },
+      "current": {
+        "$value": "{color.text.default}",
+        "$type": "color",
+        "$description": "the highlighted bar (the current period) among --opor-color-chart-neutral context bars"
+      },
+      "benchmark": {
+        "$value": "{primitive.color.amber.650}",
+        "$type": "color",
+        "$description": "peers' average: the dashed reference line and ticks. Amber, 3.9:1 on white, 3.6:1 on --opor-color-background-page; over bars and lines it runs on a 1px halo of the surface"
+      },
+      "benchmark-text": {
+        "$value": "{color.text.muted}",
+        "$type": "color",
+        "$description": "its label and key (\"Peers avg 42 ms\"): neutral, so only a \"worse\" verdict is amber. 5.2:1 on white; 5.6:1 on the dark surface"
+      },
+      "neutral-deep": {
+        "$value": "{primitive.color.slate.900}",
+        "$type": "color",
+        "$description": "the second neutral series when two are compared (stacked bars, two lines): 12.4:1 on white, 3.8:1 against --opor-color-chart-neutral-strong. Stacked segments also leave a 2px gap between them"
+      }
+    },
+    "code": {
+      "bg": {
+        "$value": "{primitive.color.code.bg}",
+        "$type": "color",
+        "$description": "Code surfaces (CodeBlock, SqlEditor): dark in both themes. Every text colour passes 4.5:1 on --opor-color-code-bg"
+      },
+      "text": {
+        "$value": "{primitive.color.code.text}",
+        "$type": "color",
+        "$description": "14.2:1"
+      },
+      "muted": {
+        "$value": "{primitive.color.code.muted}",
+        "$type": "color",
+        "$description": "header text: 6.5:1"
+      },
+      "comment": {
+        "$value": "{primitive.color.code.comment}",
+        "$type": "color",
+        "$description": "comments and placeholder: 5.7:1"
+      },
+      "keyword": {
+        "$value": "{primitive.color.code.keyword}",
+        "$type": "color",
+        "$description": "8.7:1"
+      },
+      "string": {
+        "$value": "{primitive.color.code.string}",
+        "$type": "color",
+        "$description": "11.2:1"
+      },
+      "number": {
+        "$value": "{primitive.color.code.number}",
+        "$type": "color",
+        "$description": "numbers and shell variables: 11.0:1"
+      },
+      "function": {
+        "$value": "{primitive.color.code.function}",
+        "$type": "color",
+        "$description": "functions and shell flags: 9.0:1"
+      },
+      "line": {
+        "$value": "{primitive.color.code.line}",
+        "$type": "color"
+      },
+      "selection": {
+        "$value": "{primitive.color.code.selection}",
+        "$type": "color"
+      }
+    },
+    "control": {
+      "knob": {
+        "$value": "{primitive.color.neutral.0}",
+        "$type": "color",
+        "$description": "the thumb of a toggle that is off"
+      }
+    },
+    "tooltip": {
+      "bg": {
+        "$value": "{color.text.default}",
+        "$type": "color",
+        "$description": "tooltip and toast"
+      },
+      "text": {
+        "$value": "{color.text.on-inverse}",
+        "$type": "color"
+      },
+      "text-muted": {
+        "$value": "color-mix(in srgb, {color.tooltip.text} 72%, transparent)",
+        "$type": "color",
+        "$description": "the secondary line of a tooltip"
+      }
+    },
+    "scrim": {
+      "default": {
+        "$value": "{primitive.color.scrim.light}",
+        "$type": "color",
+        "$description": "behind the command palette"
+      },
+      "strong": {
+        "$value": "{primitive.color.scrim.light-strong}",
+        "$type": "color",
+        "$description": "behind modals"
+      }
+    },
+    "focus": {
+      "ring": {
+        "$value": "{primitive.color.indigo.600}",
+        "$type": "color",
+        "$description": "the focus outline"
+      },
+      "halo": {
+        "$value": "{primitive.color.indigo-alpha.14}",
+        "$type": "color",
+        "$description": "the soft band around a focused text field"
+      }
+    },
+    "error": {
+      "default": {
+        "$value": "{primitive.color.red.500}",
+        "$type": "color"
+      },
+      "text": {
+        "$value": "{primitive.color.red.600}",
+        "$type": "color"
+      },
+      "bg-tint": {
+        "$value": "color-mix(in srgb, {color.error.default} 10%, transparent)",
+        "$type": "color",
+        "$description": "a light wash of the tone: Badge (error.text on it)"
+      }
+    },
+    "neutral": {
+      "$description": "No tone: a Badge or Status that carries no meaning",
+      "text": {
+        "$value": "{color.text.secondary}",
+        "$type": "color"
+      },
+      "bg-tint": {
+        "$value": "{color.surface.hover}",
+        "$type": "color"
+      },
+      "dot": {
+        "$value": "{color.status.idle}",
+        "$type": "color"
+      }
+    },
+    "health-light": {
+      "$description": "HealthLight: three lamps in a capsule; only the lit one has colour",
+      "track": {
+        "$value": "{color.surface.subtle}",
+        "$type": "color",
+        "$description": "the capsule"
+      },
+      "edge": {
+        "$value": "{color.border.heavy}",
+        "$type": "color",
+        "$description": "the capsule ring: 3.4:1 or more against the page or a card, in both themes"
+      },
+      "off": {
+        "$value": "{color.border.heavy}",
+        "$type": "color",
+        "$description": "an unlit lamp: 3.3:1 or more against the capsule, in both themes"
+      },
+      "halo-ok": {
+        "$value": "color-mix(in srgb, {color.status.ok} 20%, transparent)",
+        "$type": "color"
+      },
+      "halo-warn": {
+        "$value": "color-mix(in srgb, {color.status.warn} 20%, transparent)",
+        "$type": "color"
+      },
+      "halo-error": {
+        "$value": "color-mix(in srgb, {color.status.error} 18%, transparent)",
+        "$type": "color"
+      }
+    },
+    "toast": {
+      "$description": "Toast: the same dark capsule as the tooltip",
+      "bg": {
+        "$value": "{color.tooltip.bg}",
+        "$type": "color"
+      },
+      "text": {
+        "$value": "{color.tooltip.text}",
+        "$type": "color"
+      },
+      "icon-green": {
+        "$value": "{color.status.ok}",
+        "$type": "color"
+      },
+      "icon-amber": {
+        "$value": "{color.status.warn}",
+        "$type": "color"
+      },
+      "icon-red": {
+        "$value": "color-mix(in srgb, {color.error.default} 70%, {color.toast.text})",
+        "$type": "color",
+        "$description": "red lifted towards the text, readable on the dark capsule"
+      },
+      "icon-neutral": {
+        "$value": "{color.toast.text}",
+        "$type": "color"
+      }
+    },
+    "toggle": {
+      "$description": "Toggle (switch): the track and the knob",
+      "track": {
+        "$value": "{color.surface.hover}",
+        "$type": "color",
+        "$description": "off"
+      },
+      "track-edge": {
+        "$value": "{color.border.heavy}",
+        "$type": "color",
+        "$description": "off: the ring"
+      },
+      "track-on": {
+        "$value": "{color.text.default}",
+        "$type": "color"
+      },
+      "knob": {
+        "$value": "{color.control.knob}",
+        "$type": "color"
+      },
+      "knob-on": {
+        "$value": "{color.text.on-inverse}",
+        "$type": "color"
+      }
+    },
+    "checkbox": {
+      "$description": "Checkbox: the box and its check",
+      "box": {
+        "$value": "{color.surface.default}",
+        "$type": "color"
+      },
+      "edge": {
+        "$value": "{color.border.heavy}",
+        "$type": "color"
+      },
+      "box-on": {
+        "$value": "{color.text.default}",
+        "$type": "color"
+      },
+      "check": {
+        "$value": "{color.text.on-inverse}",
+        "$type": "color"
+      }
+    },
+    "segmented": {
+      "$description": "Segmented: the track and the sliding pill of the selected option",
+      "track": {
+        "$value": "{color.surface.hover}",
+        "$type": "color"
+      },
+      "pill": {
+        "$value": "{color.surface.default}",
+        "$type": "color"
+      },
+      "pill-edge": {
+        "$value": "{primitive.color.neutral-alpha.62}",
+        "$type": "color",
+        "$description": "the edge of the selected pill: 4.3:1 or more against the track, on the page or a card"
+      },
+      "text": {
+        "$value": "{color.text.muted}",
+        "$type": "color"
+      },
+      "text-selected": {
+        "$value": "{color.text.default}",
+        "$type": "color"
+      }
+    },
+    "card": {
+      "$description": "Card: the surface; its edge is shadow.card, its radius radius.card",
+      "bg": {
+        "$value": "{color.surface.default}",
+        "$type": "color"
+      },
+      "divider": {
+        "$value": "{color.border.subtle}",
+        "$type": "color",
+        "$description": "the line under a card head"
+      }
+    }
+  }
+}

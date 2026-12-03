@@ -1,0 +1,3 @@
+#!/bin/sh
+# Checks the message against commitlint.config.mjs. Installed by `pnpm install` (prepare: git config core.hooksPath).
+exec pnpm exec commitlint --edit "$1"

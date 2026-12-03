@@ -1,0 +1,18 @@
+// The only global rules of the library, loaded once by [oporTooltip]: the wrapper around a disabled third-party or
+// native control (data-opor-tooltip-wrapper, set while it holds one). It is a focusable group, so it needs its own
+// box and focus ring; the disabled control inside lets the pointer through, so hovering it reaches the wrapper in
+// every browser. Semantic tokens only.
+@use '../../internal/scss/a11y';
+
+[data-opor-tooltip-wrapper] {
+  display: inline-block;
+  border-radius: var(--opor-radius);
+}
+
+[data-opor-tooltip-wrapper]:focus-visible {
+  @include a11y.focus-ring;
+}
+
+[data-opor-tooltip] > :disabled {
+  pointer-events: none;
+}

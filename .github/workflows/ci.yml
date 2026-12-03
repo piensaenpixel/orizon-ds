@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+      - opor
+  pull_request:
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  opor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          filter: tree:0
+          fetch-depth: 0
+
+      # pnpm version from "packageManager" in package.json
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      # Conventional Commits on every commit of a pull request (nx release reads them)
+      - if: github.event_name == 'pull_request'
+        run: pnpm exec commitlint --from ${{ github.event.pull_request.base.sha }} --to ${{ github.event.pull_request.head.sha }}
+
+      - run: pnpm exec nx run-many -t lint stylelint typecheck test build -p tokens primitives ui
+
+      # The catalogue builds, and axe passes on every story in light and dark, with and without Bootstrap 5
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm exec nx run ui:a11y-storybook

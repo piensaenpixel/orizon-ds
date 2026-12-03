@@ -1,0 +1,237 @@
+// IconButton: a square button with only an icon. Semantic tokens only; every value a size or variant changes goes
+// through a private property (--_name). Host rules are :host(.opor-icon-button…) so they outrank a global reset.
+@use '../../internal/scss/a11y';
+@use '../../internal/scss/reset';
+@use '../../internal/scss/motion';
+
+:host(.opor-icon-button) {
+  @include reset.native-control;
+
+  // Size md (the default)
+  --_size: var(--opor-size-icon-button-md);
+  --_icon: var(--opor-size-icon-button-icon-md);
+  --_radius: var(--opor-radius-item);
+
+  // Quiet by default: no fill until hover
+  --_bg: transparent;
+  --_fg: var(--opor-color-text-muted);
+  --_ring: none;
+  --_bg-hover: var(--opor-color-surface-hover);
+  --_fg-hover: var(--opor-color-text);
+  --_disabled-opacity: var(--opor-opacity-disabled);
+  --_focus: var(--opor-color-focus-ring);
+
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: var(--_size);
+  height: var(--_size);
+  padding: 0;
+  border-radius: var(--_radius);
+  background: var(--_bg);
+  box-shadow: var(--_ring);
+  color: var(--_fg);
+  font-size: var(--opor-font-size-md);
+  line-height: 1;
+  vertical-align: middle;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color var(--opor-motion-duration-fast) ease,
+    color var(--opor-motion-duration-fast) ease,
+    box-shadow var(--opor-motion-duration-fast) ease,
+    opacity var(--opor-motion-duration-fast) ease,
+    transform var(--opor-motion-duration-fast) var(--opor-motion-easing-enter);
+}
+
+// Hover only where there is a pointer (on touch it stuck after a tap), and only while it acts on clicks
+@media (hover: hover) {
+  :host(.opor-icon-button:hover:not(:disabled):not([aria-disabled='true'])) {
+    background: var(--_bg-hover);
+    color: var(--_fg-hover);
+  }
+}
+
+:host(.opor-icon-button:active:not(:disabled):not([aria-disabled='true'])) {
+  transform: scale(var(--opor-motion-press-scale));
+}
+
+:host(.opor-icon-button[data-static]:active:not(:disabled):not([aria-disabled='true'])) {
+  transform: none;
+}
+
+:host(.opor-icon-button:focus-visible) {
+  @include a11y.focus-ring;
+
+  outline-color: var(--_focus);
+}
+
+:host(.opor-icon-button:focus:not(:focus-visible)) {
+  outline: 0;
+}
+
+:host(.opor-icon-button:disabled),
+:host(.opor-icon-button[data-disabled]:not([data-loading])) {
+  cursor: default;
+  opacity: var(--_disabled-opacity);
+}
+
+// Disabled but focusable (isDisabledInteractive, "Coming soon"): opacity would fade the focus ring too,
+// so keyboard focus shows the control at full strength; aria-disabled and the tooltip still say it is unavailable
+:host(.opor-icon-button[data-disabled]:not([data-loading]):focus-visible) {
+  opacity: 1;
+}
+
+:host(.opor-icon-button[data-loading]) {
+  cursor: progress;
+}
+
+// Sizes
+:host(.opor-icon-button[data-size='xs']) {
+  --_size: var(--opor-size-icon-button-xs);
+  --_icon: var(--opor-size-icon-button-icon-xs);
+  --_radius: var(--opor-radius-sm);
+}
+
+:host(.opor-icon-button[data-size='sm']) {
+  --_size: var(--opor-size-icon-button-sm);
+  --_icon: var(--opor-size-icon-button-icon-sm);
+}
+
+:host(.opor-icon-button[data-size='lg']) {
+  --_size: var(--opor-size-icon-button-lg);
+  --_icon: var(--opor-size-icon-button-icon-lg);
+}
+
+// xs and sm: an invisible margin takes the hit area past the 24px minimum without changing the look
+:host(.opor-icon-button[data-size='xs'])::after,
+:host(.opor-icon-button[data-size='sm'])::after {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--opor-space-1));
+  border-radius: var(--opor-radius-item);
+}
+
+// Side by side, neighbours never share a click: the invisible margin stops at the edge they share
+:host-context(.opor-icon-button + .opor-icon-button)[data-size='xs']::after,
+:host-context(.opor-icon-button + .opor-icon-button)[data-size='sm']::after {
+  inset-inline-start: 0;
+}
+
+:host(.opor-icon-button[data-size='xs']:has(+ .opor-icon-button))::after,
+:host(.opor-icon-button[data-size='sm']:has(+ .opor-icon-button))::after {
+  inset-inline-end: 0;
+}
+
+// Boxed: the surface colour and a hairline edge, beside a field or on a busy background
+:host(.opor-icon-button[data-variant='boxed']) {
+  --_bg: var(--opor-color-surface);
+  --_ring: inset 0 0 0 var(--opor-border-width) var(--opor-color-border);
+}
+
+// Destructive: icon in the destructive colour, a red wash on hover and keyboard focus. Never for Close or Cancel
+:host(.opor-icon-button[data-danger]) {
+  --_fg: var(--opor-color-destructive);
+  --_fg-hover: var(--opor-color-destructive);
+  --_bg-hover: var(--opor-color-destructive-bg);
+  --_disabled-opacity: var(--opor-opacity-disabled-control);
+}
+
+:host(.opor-icon-button[data-danger]:focus-visible),
+:host(.opor-icon-button[data-danger][aria-expanded='true']) {
+  background: var(--opor-color-destructive-bg);
+}
+
+// surface="tint": glass on a tinted surface
+:host(.opor-icon-button[data-surface='tint']) {
+  --_bg: var(--opor-color-glass);
+  --_fg: var(--opor-color-text);
+  --_ring: inset 0 0 0 var(--opor-border-width) var(--opor-color-glass-edge);
+  --_bg-hover: var(--opor-color-glass-hover);
+  --_fg-hover: var(--opor-color-text);
+}
+
+:host(.opor-icon-button[data-surface='tint'][data-danger]) {
+  --_fg: var(--opor-color-destructive-on-glass);
+  --_fg-hover: var(--_fg);
+}
+
+:host(.opor-icon-button[data-surface='tint'][data-danger]:focus-visible) {
+  background: var(--opor-color-glass-hover);
+}
+
+// surface="inverse": on a surface dark in both themes (a toast, a code block)
+:host(.opor-icon-button[data-surface='inverse']) {
+  --_fg: var(--opor-color-inverse-text-muted);
+  --_fg-hover: var(--opor-color-inverse-text);
+  --_bg-hover: var(--opor-color-inverse-control-hover);
+  --_focus: var(--opor-color-focus-ring-inverse);
+}
+
+:host(.opor-icon-button[data-surface='inverse'][data-variant='boxed']) {
+  --_bg: var(--opor-color-inverse-control-hover);
+  --_ring: none;
+  --_bg-hover: var(--opor-color-inverse-control-active);
+}
+
+// Touch screens: a centred 44 x 44 hit area (32 + 12) without changing the look. Side by side they shrink, so
+// neighbours never share a tap
+@media (pointer: coarse) {
+  :host(.opor-icon-button)::after {
+    --_target: calc(var(--opor-size-control-md) + var(--opor-space-3));
+
+    content: '';
+    position: absolute;
+    inset: auto;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    width: var(--_target);
+    height: var(--_target);
+    margin: 0;
+    margin-block-start: calc(var(--_target) / -2);
+    margin-inline-start: calc(var(--_target) / -2);
+    border-radius: var(--opor-radius-item);
+  }
+
+  // :host-context(a + b) compiles to `a + b[host]`: the host right after another icon button
+  :host-context(.opor-icon-button + .opor-icon-button)::after,
+  :host(.opor-icon-button:has(+ .opor-icon-button))::after {
+    width: calc(100% + var(--opor-space-1));
+    margin-inline-start: calc(-50% - var(--opor-space-0-5));
+  }
+}
+
+// The icon takes the size of the button; projected content cannot carry this component's attribute: ::ng-deep, always
+// under the slot
+.slot {
+  display: inline-flex;
+  width: var(--_icon);
+  height: var(--_icon);
+}
+
+.slot ::ng-deep > * {
+  width: 100%;
+  height: 100%;
+}
+
+.slot ::ng-deep > svg {
+  stroke-width: var(--opor-icon-stroke);
+}
+
+:host([data-loading]) .slot {
+  display: none;
+}
+
+.spinner {
+  width: var(--_icon);
+  height: var(--_icon);
+}
+
+@include motion.spinner;
+
+@media (prefers-reduced-motion: reduce) {
+  :host(.opor-icon-button) {
+    transition: none;
+  }
+}

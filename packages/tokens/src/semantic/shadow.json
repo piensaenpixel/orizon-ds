@@ -1,0 +1,81 @@
+{
+  "shadow": {
+    "$description": "Semantic shadow tokens (light, the default theme). Components use only this layer.",
+    "pop": {
+      "$value": [
+        "{shadow.md}",
+        "{primitive.shadow.ring-subtle}"
+      ],
+      "$type": "shadow"
+    },
+    "card": {
+      "$value": "{primitive.shadow.border}",
+      "$type": "shadow"
+    },
+    "card-hover": {
+      "$value": "{primitive.shadow.border-hover}",
+      "$type": "shadow"
+    },
+    "card-interactive": {
+      "$value": "{primitive.shadow.border-interactive}",
+      "$type": "shadow",
+      "$description": "A card you click (TemplateCard, a workflow node): a clearer ring, so its edge holds inside a white surface"
+    },
+    "card-interactive-hover": {
+      "$value": "{primitive.shadow.border-interactive-hover}",
+      "$type": "shadow"
+    },
+    "panel": {
+      "$value": [
+        "{primitive.shadow.ring-subtle}",
+        "{primitive.shadow.panel-drop}"
+      ],
+      "$type": "shadow"
+    },
+    "xs": {
+      "$value": "{primitive.shadow.xs}",
+      "$type": "shadow",
+      "$description": "a raised item on a gray surface (selected step, segmented pill)"
+    },
+    "sm": {
+      "$value": "{primitive.shadow.sm}",
+      "$type": "shadow",
+      "$description": "a card that lifts on hover"
+    },
+    "md": {
+      "$value": "{primitive.shadow.md}",
+      "$type": "shadow",
+      "$description": "floating surfaces (also inside --opor-shadow-pop)"
+    },
+    "tooltip": {
+      "$value": "{shadow.md}",
+      "$type": "shadow",
+      "$description": "tooltips: no top highlight, they are already a solid dark chip"
+    },
+    "lg": {
+      "$value": "{primitive.shadow.lg}",
+      "$type": "shadow",
+      "$description": "large overlays"
+    },
+    "ai-sm": {
+      "$value": "{primitive.shadow.ai-sm}",
+      "$type": "shadow",
+      "$description": "violet lift of an AI control"
+    },
+    "ai": {
+      "$value": "{primitive.shadow.ai}",
+      "$type": "shadow",
+      "$description": "the glow of the AI prompt"
+    },
+    "highlight": {
+      "$value": "{primitive.shadow.none}",
+      "$type": "shadow",
+      "$description": "A 1px top highlight on floating layers: none in light, inset white in dark"
+    },
+    "drop": {
+      "$value": "{primitive.shadow.md}",
+      "$type": "shadow",
+      "$description": "the drop of floating layers (dark adds a highlight on top in --opor-shadow-md)"
+    }
+  }
+}

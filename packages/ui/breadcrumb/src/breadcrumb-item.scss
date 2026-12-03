@@ -1,0 +1,102 @@
+// Breadcrumb item: a slash before every item but the first, then the step (a link, a button or text). The current
+// page takes the text colour and medium weight. Links and buttons get a 24px+ hit area. Semantic tokens only.
+@use '../../internal/scss/a11y';
+@use '../../internal/scss/reset';
+
+:host(.opor-breadcrumb-item) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--opor-space-2);
+  min-width: 0;
+}
+
+:host(.opor-breadcrumb-item:first-child) .separator {
+  display: none;
+}
+
+.separator {
+  color: var(--opor-color-text-faint);
+}
+
+.crumb {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--opor-space-1-5);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+:host([data-current]) .crumb {
+  color: var(--opor-color-text);
+  font-weight: var(--opor-font-weight-medium);
+}
+
+:host([data-mono]) .crumb {
+  font-family: var(--opor-font-family-mono);
+}
+
+.slot {
+  display: inline-flex;
+  flex: none;
+  width: var(--opor-size-icon-md);
+  height: var(--opor-size-icon-md);
+}
+
+.slot:empty {
+  display: none;
+}
+
+.slot ::ng-deep > * {
+  width: 100%;
+  height: 100%;
+}
+
+.slot ::ng-deep > svg {
+  stroke-width: var(--opor-icon-stroke);
+}
+
+// The step's link or button, projected: styled under .crumb so it cannot leak, and so it outranks a global reset
+.crumb ::ng-deep > :is(a, button) {
+  @include reset.native-control;
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--opor-space-1-5);
+  min-width: 0;
+  padding: 0;
+  border-radius: var(--opor-radius-sm);
+  background: none;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.crumb ::ng-deep > :is(a, button):hover {
+  color: var(--opor-color-text);
+  text-decoration: underline;
+  text-underline-offset: var(--opor-space-0-5);
+}
+
+.crumb ::ng-deep > :is(a, button):focus-visible {
+  @include a11y.focus-ring;
+}
+
+// A hit area of at least 24px high without changing the look
+.crumb ::ng-deep > :is(a, button)::after {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--opor-space-1)) calc(-1 * var(--opor-space-0-5));
+}
+
+// Forced colours keep the weight, which marks the current page (an underline would read as a link there). The links
+// are text: no edge, so the reset's transparent border comes off
+@media (forced-colors: active) {
+  .crumb ::ng-deep > :is(a, button) {
+    border: 0;
+  }
+}

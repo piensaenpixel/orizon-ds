@@ -1,0 +1,12 @@
+// StepList: a column of steps. Semantic tokens only; the steps style themselves (step-list-item.scss).
+:host(.opor-step-list) {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  color: var(--opor-color-text);
+  font-family: var(--opor-font-family-sans);
+  font-size: var(--opor-font-size-md);
+  line-height: var(--opor-font-line-height-row);
+}

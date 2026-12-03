@@ -1,0 +1,228 @@
+{
+  "size": {
+    "$description": "Semantic size tokens (light, the default theme). Components use only this layer.",
+    "control": {
+      "xs": {
+        "$value": "{primitive.dimension.6}",
+        "$type": "dimension",
+        "$description": "height of an xs control (24px)"
+      },
+      "sm": {
+        "$value": "{primitive.dimension.7}",
+        "$type": "dimension",
+        "$description": "height of an sm control (28px)"
+      },
+      "md": {
+        "$value": "{primitive.dimension.8}",
+        "$type": "dimension",
+        "$description": "height of an md control, the default (32px)"
+      },
+      "lg": {
+        "$value": "{primitive.dimension.9}",
+        "$type": "dimension",
+        "$description": "height of an lg control (36px)"
+      }
+    },
+    "icon": {
+      "xs": {
+        "$value": "{primitive.dimension.3}",
+        "$type": "dimension",
+        "$description": "icon inside an xs control"
+      },
+      "sm": {
+        "$value": "{primitive.dimension.3}",
+        "$type": "dimension",
+        "$description": "icon inside an sm control"
+      },
+      "md": {
+        "$value": "{primitive.dimension.3-5}",
+        "$type": "dimension",
+        "$description": "icon inside an md control"
+      },
+      "lg": {
+        "$value": "{primitive.dimension.4}",
+        "$type": "dimension",
+        "$description": "icon inside an lg control"
+      }
+    },
+    "indicator": {
+      "box": {
+        "$value": "{primitive.dimension.4}",
+        "$type": "dimension",
+        "$description": "checkbox and radio box (16px)"
+      },
+      "radio-dot": {
+        "$value": "{primitive.dimension.1-25}",
+        "$type": "dimension",
+        "$description": "the inset ring of a checked radio (5px)"
+      },
+      "target": {
+        "$value": "{primitive.dimension.6}",
+        "$type": "dimension",
+        "$description": "the minimum pointer target of a small control (24px)"
+      }
+    },
+    "dot": {
+      "md": {
+        "$value": "{primitive.dimension.1-75}",
+        "$type": "dimension",
+        "$description": "a status dot (7px)"
+      },
+      "sm": {
+        "$value": "{primitive.dimension.1-5}",
+        "$type": "dimension",
+        "$description": "a small status dot (6px)"
+      }
+    },
+    "stepper": {
+      "marker": {
+        "$value": "{primitive.dimension.4-5}",
+        "$type": "dimension",
+        "$description": "the number circle of a horizontal step (18px)"
+      },
+      "marker-vertical": {
+        "$value": "{primitive.dimension.5}",
+        "$type": "dimension",
+        "$description": "the number circle of a vertical step (20px)"
+      },
+      "step": {
+        "$value": "{primitive.dimension.7}",
+        "$type": "dimension",
+        "$description": "height of a horizontal step (28px)"
+      },
+      "step-vertical": {
+        "$value": "{primitive.dimension.8-5}",
+        "$type": "dimension",
+        "$description": "height of a vertical step (34px)"
+      },
+      "icon": {
+        "$value": "{primitive.dimension.3}",
+        "$type": "dimension",
+        "$description": "the check inside a done step (12px)"
+      }
+    },
+    "icon-button": {
+      "xs": {
+        "$value": "{primitive.dimension.4-5}",
+        "$type": "dimension",
+        "$description": "a square IconButton"
+      },
+      "icon-xs": {
+        "$value": "{primitive.dimension.3}",
+        "$type": "dimension"
+      },
+      "sm": {
+        "$value": "{primitive.dimension.6}",
+        "$type": "dimension",
+        "$description": "a square IconButton"
+      },
+      "icon-sm": {
+        "$value": "{primitive.dimension.3-5}",
+        "$type": "dimension"
+      },
+      "md": {
+        "$value": "{primitive.dimension.7}",
+        "$type": "dimension",
+        "$description": "a square IconButton"
+      },
+      "icon-md": {
+        "$value": "{primitive.dimension.4}",
+        "$type": "dimension"
+      },
+      "lg": {
+        "$value": "{primitive.dimension.8}",
+        "$type": "dimension",
+        "$description": "a square IconButton"
+      },
+      "icon-lg": {
+        "$value": "{primitive.dimension.4-5}",
+        "$type": "dimension"
+      }
+    },
+    "field": {
+      "xs": {
+        "$value": "{size.control.xs}",
+        "$type": "dimension",
+        "$description": "height of an xs Input or Select (24px), for dense toolbars"
+      },
+      "sm": {
+        "$value": "{size.control.sm}",
+        "$type": "dimension",
+        "$description": "height of an sm Input or Select (28px)"
+      },
+      "md": {
+        "$value": "{size.control.md}",
+        "$type": "dimension",
+        "$description": "height of an Input or Select (32px), aligned with Button md"
+      },
+      "lg": {
+        "$value": "{size.control.lg}",
+        "$type": "dimension",
+        "$description": "height of an lg Input or Select (36px)"
+      }
+    },
+    "nav-item": {
+      "indent": {
+        "$value": "{primitive.dimension.4-5}",
+        "$type": "dimension",
+        "$description": "the indent of one tree level of NavItem (18px)"
+      },
+      "count": {
+        "$value": "{primitive.dimension.3-5}",
+        "$type": "dimension",
+        "$description": "the count on the corner of a collapsed NavItem (14px)"
+      }
+    },
+    "toggle": {
+      "width": {
+        "$value": "{primitive.dimension.8}",
+        "$type": "dimension",
+        "$description": "32px"
+      },
+      "height": {
+        "$value": "{primitive.dimension.5}",
+        "$type": "dimension",
+        "$description": "20px"
+      },
+      "knob": {
+        "$value": "{primitive.dimension.4}",
+        "$type": "dimension",
+        "$description": "16px"
+      },
+      "travel": {
+        "$value": "{primitive.dimension.3}",
+        "$type": "dimension",
+        "$description": "how far the knob moves: width - height"
+      }
+    },
+    "checkbox": {
+      "box": {
+        "$value": "{size.indicator.box}",
+        "$type": "dimension",
+        "$description": "16px, like the radio"
+      },
+      "check": {
+        "$value": "{size.icon.xs}",
+        "$type": "dimension",
+        "$description": "the check icon, 12px"
+      }
+    },
+    "health-light": {
+      "lamp": {
+        "$value": "{primitive.dimension.4-5}",
+        "$type": "dimension",
+        "$description": "18px"
+      },
+      "lamp-sm": {
+        "$value": "{primitive.dimension.3-5}",
+        "$type": "dimension",
+        "$description": "14px"
+      },
+      "halo": {
+        "$value": "{primitive.dimension.1}",
+        "$type": "dimension",
+        "$description": "the glow around the lit lamp"
+      }
+    }
+  }
+}

@@ -1,0 +1,101 @@
+// Segment: one option of a Segmented, on a native <button>. Semantic tokens only. It sits over the group's pill, so it
+// has no background of its own; the selected one has darker, medium text. Height and font come from the group
+// (--_seg-height, --_seg-font, --_seg-pad).
+@use '../../internal/scss/a11y';
+@use '../../internal/scss/reset';
+
+:host(.opor-segment) {
+  @include reset.native-control;
+
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--opor-space-1-5);
+  height: var(--_seg-height, var(--opor-size-segmented-md));
+  padding: 0 var(--_seg-pad, var(--opor-space-3));
+  border-radius: var(--opor-radius-item);
+  background: transparent;
+  color: var(--opor-color-segmented-text);
+  font-size: var(--_seg-font, var(--opor-font-size-md));
+  font-weight: var(--opor-font-weight-regular);
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color var(--opor-motion-duration-fast) ease,
+    transform var(--opor-motion-duration-fast) var(--opor-motion-easing-enter);
+}
+
+:host(.opor-segment[data-icon-only]) {
+  aspect-ratio: 1;
+  padding: 0;
+}
+
+@media (hover: hover) {
+  :host(.opor-segment:hover:not(:disabled)) {
+    color: var(--opor-color-segmented-text-selected);
+  }
+}
+
+:host(.opor-segment:active:not(:disabled)) {
+  transform: scale(var(--opor-motion-press-scale));
+}
+
+:host(.opor-segment[data-selected]) {
+  color: var(--opor-color-segmented-text-selected);
+  font-weight: var(--opor-font-weight-medium);
+}
+
+// The track may scroll: the ring goes inside, so its edge never clips it
+:host(.opor-segment:focus-visible) {
+  @include a11y.focus-ring-inset;
+}
+
+:host(.opor-segment:focus:not(:focus-visible)) {
+  outline: 0;
+}
+
+:host(.opor-segment:disabled) {
+  cursor: default;
+  opacity: var(--opor-opacity-disabled-control);
+}
+
+.text:empty,
+.slot:empty {
+  display: none;
+}
+
+.slot {
+  display: inline-flex;
+  flex: none;
+  width: var(--opor-size-icon-md);
+  height: var(--opor-size-icon-md);
+}
+
+.slot ::ng-deep > * {
+  width: 100%;
+  height: 100%;
+}
+
+.slot ::ng-deep > svg {
+  stroke-width: var(--opor-icon-stroke);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host(.opor-segment) {
+    transition: none;
+  }
+
+  :host(.opor-segment:active:not(:disabled)) {
+    transform: none;
+  }
+}
+
+@media (forced-colors: active) {
+  :host(.opor-segment[data-selected]) {
+    background: Highlight;
+    color: HighlightText;
+  }
+}

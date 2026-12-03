@@ -1,0 +1,41 @@
+{
+  "radius": {
+    "$description": "Semantic radius tokens (light, the default theme). Components use only this layer.",
+    "card": {
+      "$value": "{primitive.dimension.3}",
+      "$type": "dimension",
+      "$description": "Cards: one radius and one edge for every card surface. The edge is a shadow, not a border: a 1px ring plus soft layers in light, a light 1px ring in dark. Structural lines (card heads, table rows, inputs) stay borders"
+    },
+    "sm": {
+      "$value": "{primitive.dimension.1}",
+      "$type": "dimension"
+    },
+    "item": {
+      "$value": "{primitive.dimension.1-5}",
+      "$type": "dimension",
+      "$description": "rows, menu items, small buttons"
+    },
+    "default": {
+      "$value": "{primitive.dimension.2}",
+      "$type": "dimension"
+    },
+    "md": {
+      "$value": "{primitive.dimension.2-5}",
+      "$type": "dimension",
+      "$description": "popovers, menus, prompt boxes"
+    },
+    "lg": {
+      "$value": "{primitive.dimension.3}",
+      "$type": "dimension"
+    },
+    "pill": {
+      "$value": "{primitive.dimension.pill}",
+      "$type": "dimension"
+    },
+    "pop": {
+      "$value": "{radius.md}",
+      "$type": "dimension",
+      "$description": "menus and popovers"
+    }
+  }
+}

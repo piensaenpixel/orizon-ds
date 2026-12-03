@@ -1,0 +1,104 @@
+// CodeBlock: a titled block of code on the dark code surface, in both themes (color.code.*). A head with the title,
+// Copy and Download (ghost Buttons, re-coloured for the dark surface), and the code, coloured by oporHighlight's spans:
+// .k keyword, .f function, .s string, .v number, .c comment. Semantic tokens only.
+@use '../../internal/scss/a11y';
+@use '../../internal/scss/motion';
+
+:host(.opor-code-block) {
+  position: relative;
+  display: block;
+  min-width: 0;
+  border-radius: var(--opor-radius);
+  background: var(--opor-color-code-bg);
+  box-shadow: 0 0 0 var(--opor-border-width) var(--opor-color-code-edge);
+  color: var(--opor-color-code-text);
+  color-scheme: dark;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--opor-space-2);
+  min-height: var(--opor-size-control-lg);
+  padding-inline: var(--opor-space-3) var(--opor-space-1-5);
+  border-bottom: var(--opor-border-width) solid var(--opor-color-code-line);
+  color: var(--opor-color-code-muted);
+  font-family: var(--opor-font-family-sans);
+  font-size: var(--opor-font-size-sm);
+  line-height: var(--opor-font-line-height-tight);
+}
+
+.title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--opor-space-0-5);
+}
+
+.code {
+  margin: 0;
+  padding: var(--opor-space-3) var(--opor-space-3-5);
+  overflow: auto;
+  background: transparent;
+  color: var(--opor-color-code-text);
+  font-family: var(--opor-font-family-mono);
+  font-size: var(--opor-font-size-sm);
+  line-height: var(--opor-font-line-height-relaxed);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 2;
+}
+
+.code[data-scroll] {
+  white-space: pre;
+  overflow-wrap: normal;
+}
+
+.code:focus-visible {
+  @include a11y.focus-ring-inset;
+
+  outline-color: var(--opor-color-focus-ring-inverse);
+  border-radius: var(--opor-radius);
+}
+
+// The spans come from [innerHTML]: they do not carry this component's attribute
+.code ::ng-deep .k {
+  color: var(--opor-color-code-keyword);
+}
+
+.code ::ng-deep .f {
+  color: var(--opor-color-code-function);
+}
+
+.code ::ng-deep .s {
+  color: var(--opor-color-code-string);
+}
+
+.code ::ng-deep .v {
+  color: var(--opor-color-code-number);
+}
+
+.code ::ng-deep .c {
+  color: var(--opor-color-code-comment);
+}
+
+@media (forced-colors: active) {
+  :host(.opor-code-block) {
+    outline: var(--opor-border-width) solid CanvasText;
+  }
+}
+
+// Copy's icon swaps to a check once the copy worked
+@include motion.icon-swap;
+
+.swap > svg {
+  stroke-width: var(--opor-icon-stroke-strong);
+}

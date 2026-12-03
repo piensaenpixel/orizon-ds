@@ -1,0 +1,109 @@
+// Card: the base surface. Its edge is a shadow (shadow.card), its radius radius.card. The header and the footer are
+// separated by a hairline (color.card.divider). Semantic tokens only.
+:host(.opor-card) {
+  display: block;
+  box-sizing: border-box;
+  border-radius: var(--opor-radius-card);
+  background: var(--opor-color-card-bg);
+  box-shadow: var(--opor-shadow-card);
+  color: var(--opor-color-text);
+  font-family: var(--opor-font-family-sans);
+  font-size: var(--opor-font-size-md);
+  line-height: var(--opor-font-line-height);
+}
+
+.head {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--opor-space-3);
+  padding: var(--opor-space-4) var(--opor-space-5);
+  border-bottom: var(--opor-border-width) solid var(--opor-color-card-divider);
+}
+
+:host(.opor-card[data-has-head]) .head {
+  display: flex;
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  gap: var(--opor-space-2);
+  min-width: 0;
+}
+
+.title {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--opor-color-text);
+  font-family: inherit;
+  font-size: var(--opor-font-size-md);
+  font-weight: var(--opor-font-weight-medium);
+  line-height: var(--opor-font-line-height-snug);
+}
+
+.end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--opor-space-2);
+  margin-inline-start: auto;
+}
+
+.meta {
+  color: var(--opor-color-text-muted);
+  font-size: var(--opor-font-size-sm);
+}
+
+.actions {
+  display: contents;
+}
+
+// Without padding the body is invisible to layout: the card's children lay out as if they were direct
+.body {
+  display: contents;
+}
+
+:host(.opor-card[data-padded]) .body {
+  display: block;
+  padding: var(--opor-space-6);
+}
+
+.foot {
+  padding: var(--opor-space-2-5) var(--opor-space-4);
+  border-top: var(--opor-border-width) solid var(--opor-color-card-divider);
+}
+
+.foot:empty {
+  display: none;
+}
+
+.slot {
+  display: inline-flex;
+  flex: none;
+  width: var(--opor-size-icon-md);
+  height: var(--opor-size-icon-md);
+  color: var(--opor-color-text-faint);
+}
+
+.slot:empty {
+  display: none;
+}
+
+.slot ::ng-deep > * {
+  width: 100%;
+  height: 100%;
+}
+
+.slot ::ng-deep > svg {
+  stroke-width: var(--opor-icon-stroke);
+}
+
+// Forced colours drop the shadow edge: a border keeps the card's outline
+@media (forced-colors: active) {
+  :host(.opor-card) {
+    border: var(--opor-border-width) solid CanvasText;
+  }
+}

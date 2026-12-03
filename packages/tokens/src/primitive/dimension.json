@@ -1,0 +1,179 @@
+{
+  "primitive": {
+    "dimension": {
+      "$description": "Primitive sizes: raw values only.",
+      "0-5": {
+        "$value": "2px",
+        "$type": "dimension"
+      },
+      "1": {
+        "$value": "4px",
+        "$type": "dimension"
+      },
+      "1-5": {
+        "$value": "6px",
+        "$type": "dimension"
+      },
+      "2": {
+        "$value": "8px",
+        "$type": "dimension"
+      },
+      "2-5": {
+        "$value": "10px",
+        "$type": "dimension"
+      },
+      "3": {
+        "$value": "12px",
+        "$type": "dimension"
+      },
+      "3-5": {
+        "$value": "14px",
+        "$type": "dimension"
+      },
+      "4": {
+        "$value": "16px",
+        "$type": "dimension"
+      },
+      "5": {
+        "$value": "20px",
+        "$type": "dimension"
+      },
+      "6": {
+        "$value": "24px",
+        "$type": "dimension"
+      },
+      "7": {
+        "$value": "28px",
+        "$type": "dimension"
+      },
+      "8": {
+        "$value": "32px",
+        "$type": "dimension"
+      },
+      "9": {
+        "$value": "36px",
+        "$type": "dimension"
+      },
+      "10": {
+        "$value": "40px",
+        "$type": "dimension"
+      },
+      "12": {
+        "$value": "48px",
+        "$type": "dimension"
+      },
+      "16": {
+        "$value": "64px",
+        "$type": "dimension"
+      },
+      "40": {
+        "$value": "160px",
+        "$type": "dimension"
+      },
+      "50": {
+        "$value": "200px",
+        "$type": "dimension"
+      },
+      "pill": {
+        "$value": "999px",
+        "$type": "dimension"
+      },
+      "0-25": {
+        "$value": "1px",
+        "$type": "dimension"
+      },
+      "0-375": {
+        "$value": "1.5px",
+        "$type": "dimension"
+      },
+      "0-75": {
+        "$value": "3px",
+        "$type": "dimension"
+      },
+      "1-25": {
+        "$value": "5px",
+        "$type": "dimension"
+      },
+      "1-75": {
+        "$value": "7px",
+        "$type": "dimension"
+      },
+      "4-5": {
+        "$value": "18px",
+        "$type": "dimension"
+      },
+      "8-5": {
+        "$value": "34px",
+        "$type": "dimension"
+      },
+      "70": {
+        "$value": "280px",
+        "$type": "dimension"
+      }
+    },
+    "font-size": {
+      "$description": "Primitive sizes: raw values only.",
+      "11": {
+        "$value": "11px",
+        "$type": "dimension"
+      },
+      "12": {
+        "$value": "12px",
+        "$type": "dimension"
+      },
+      "13": {
+        "$value": "13px",
+        "$type": "dimension"
+      },
+      "14": {
+        "$value": "14px",
+        "$type": "dimension"
+      },
+      "15": {
+        "$value": "15px",
+        "$type": "dimension"
+      },
+      "20": {
+        "$value": "20px",
+        "$type": "dimension"
+      },
+      "22": {
+        "$value": "22px",
+        "$type": "dimension"
+      },
+      "24": {
+        "$value": "24px",
+        "$type": "dimension"
+      },
+      "10": {
+        "$value": "10px",
+        "$type": "dimension"
+      }
+    },
+    "line-height": {
+      "$description": "Primitive sizes: raw values only.",
+      "120": {
+        "$value": 1.2,
+        "$type": "number"
+      },
+      "150": {
+        "$value": 1.5,
+        "$type": "number"
+      },
+      "135": {
+        "$value": 1.35,
+        "$type": "number"
+      },
+      "145": {
+        "$value": 1.45,
+        "$type": "number"
+      }
+    },
+    "letter-spacing": {
+      "tight": {
+        "$value": "-0.02em",
+        "$type": "dimension"
+      }
+    }
+  }
+}

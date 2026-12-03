@@ -1,0 +1,20 @@
+{
+  "opacity": {
+    "$description": "Semantic opacity tokens (light, the default theme). Components use only this layer.",
+    "disabled": {
+      "$value": "{primitive.opacity.35}",
+      "$type": "number",
+      "$description": "a disabled filled button (primary, ai, the filled IconButton)"
+    },
+    "disabled-control": {
+      "$value": "{primitive.opacity.45}",
+      "$type": "number",
+      "$description": "a disabled row or form control (input, select, radio, option, nav item) and a disabled destructive fill"
+    },
+    "pulse": {
+      "$value": "{primitive.opacity.30}",
+      "$type": "number",
+      "$description": "the faintest point of a pulsing StatusDot"
+    }
+  }
+}

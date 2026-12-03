@@ -1,0 +1,122 @@
+// Option: a card you pick. Semantic tokens only. The selected card has a full ink ring (the whole edge, never a bar on
+// its start side). Host rules are :host(.opor-option…) so they outrank a global reset on <button>.
+@use '../../internal/scss/a11y';
+@use '../../internal/scss/reset';
+
+:host(.opor-option) {
+  @include reset.native-control;
+
+  --_ring: inset 0 0 0 var(--opor-border-width) var(--opor-color-border);
+  --_ring-hover: inset 0 0 0 var(--opor-border-width) var(--opor-color-border-medium);
+  --_ring-selected: inset 0 0 0 var(--opor-border-width-selected) var(--opor-color-text);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--opor-space-1);
+  width: 100%;
+  padding: var(--opor-space-3-5) var(--opor-space-4);
+  border-radius: var(--opor-radius);
+  background: var(--opor-color-surface);
+  box-shadow: var(--_ring);
+  color: var(--opor-color-text);
+  font-size: var(--opor-font-size-md);
+  font-weight: var(--opor-font-weight-regular);
+  line-height: var(--opor-font-line-height-snug);
+  text-align: start;
+  white-space: normal;
+  cursor: pointer;
+  transition: box-shadow var(--opor-motion-duration-fast) ease;
+}
+
+@media (hover: hover) {
+  :host(.opor-option:hover:not(:disabled)) {
+    box-shadow: var(--_ring-hover);
+  }
+}
+
+:host(.opor-option[data-selected]),
+:host(.opor-option[data-selected]:hover:not(:disabled)) {
+  box-shadow: var(--_ring-selected);
+}
+
+:host(.opor-option:focus-visible) {
+  @include a11y.focus-ring;
+}
+
+// A reset may drop the outline of a mouse focus; keyboard focus keeps it
+:host(.opor-option:focus:not(:focus-visible)) {
+  outline: 0;
+}
+
+:host(.opor-option:disabled) {
+  cursor: default;
+  opacity: var(--opor-opacity-disabled-control);
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: var(--opor-space-2);
+  font-weight: var(--opor-font-weight-medium);
+}
+
+// Room for the corner badge, so a long name does not run under it
+:host([data-has-corner]) .title {
+  padding-inline-end: var(--opor-space-10);
+}
+
+.description {
+  color: var(--opor-color-text-muted);
+  font-size: var(--opor-font-size-sm);
+  line-height: var(--opor-font-line-height-relaxed);
+}
+
+.corner {
+  position: absolute;
+  top: var(--opor-space-3);
+  inset-inline-end: var(--opor-space-3);
+  display: flex;
+}
+
+.description:empty,
+.corner:empty,
+.slot:empty {
+  display: none;
+}
+
+.slot {
+  display: inline-flex;
+  flex: none;
+  width: var(--opor-size-icon-lg);
+  height: var(--opor-size-icon-lg);
+}
+
+.slot ::ng-deep > * {
+  width: 100%;
+  height: 100%;
+}
+
+.slot ::ng-deep > svg {
+  stroke-width: var(--opor-icon-stroke);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host(.opor-option) {
+    transition: none;
+  }
+}
+
+// Forced colours drop box-shadow: reset.native-control gives the card a transparent border that takes the system
+// colour; the selected card adds an outline inside it
+@media (forced-colors: active) {
+  :host(.opor-option[data-selected]) {
+    outline: var(--opor-border-width-selected) solid currentcolor;
+    outline-offset: calc(-2 * var(--opor-border-width-selected));
+  }
+
+  :host(.opor-option[data-selected]:focus-visible) {
+    @include a11y.focus-ring;
+  }
+}

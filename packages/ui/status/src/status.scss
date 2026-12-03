@@ -1,0 +1,38 @@
+// Status: a live state written in text with a dot. The text carries the state; the dot repeats it in colour.
+// Semantic tokens only.
+:host(.opor-status) {
+  --_color: var(--opor-color-neutral-text);
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--opor-space-1);
+  color: var(--_color);
+  font-family: var(--opor-font-family-sans);
+  font-size: var(--opor-font-size-xs);
+  font-weight: var(--opor-font-weight-medium);
+  line-height: var(--opor-font-line-height-snug);
+}
+
+:host(.opor-status[data-tone='green']) {
+  --_color: var(--opor-color-success-text);
+}
+
+:host(.opor-status[data-tone='amber']) {
+  --_color: var(--opor-color-warning-text);
+}
+
+:host(.opor-status[data-tone='red']) {
+  --_color: var(--opor-color-error-text);
+}
+
+:host(.opor-status[data-tone='violet']) {
+  --_color: var(--opor-color-ai-text);
+}
+
+:host(.opor-status[data-tone='blue']) {
+  --_color: var(--opor-color-info-text);
+}
+
+.text {
+  min-width: 0;
+}

@@ -1,0 +1,141 @@
+{
+  "name": "ui",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "packages/ui",
+  "prefix": "opor",
+  "projectType": "library",
+  "release": {
+    "version": {
+      "manifestRootsToUpdate": [
+        "dist/{projectRoot}"
+      ],
+      "currentVersionResolver": "git-tag",
+      "fallbackCurrentVersionResolver": "disk"
+    }
+  },
+  "tags": [
+    "scope:opor",
+    "type:ui"
+  ],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:package",
+      "outputs": [
+        "{workspaceRoot}/dist/{projectRoot}"
+      ],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "packages/ui/ng-package.json",
+        "tsConfig": "packages/ui/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "packages/ui/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      },
+      "dependsOn": [
+        "^build"
+      ]
+    },
+    "nx-release-publish": {
+      "options": {
+        "packageRoot": "dist/{projectRoot}"
+      }
+    },
+    "storybook": {
+      "executor": "@storybook/angular:start-storybook",
+      "continuous": true,
+      "readyWhen": {
+        "port": "{env.SBCONFIG_PORT ?? options.port ?? 9009}",
+        "host": "{env.SBCONFIG_HOSTNAME ?? options.host ?? localhost}"
+      },
+      "options": {
+        "port": 4400,
+        "configDir": "packages/ui/.storybook",
+        "browserTarget": "ui:build-storybook",
+        "compodoc": false,
+        "styles": [
+          "dist/packages/tokens/tokens.css",
+          "packages/ui/.storybook/styles.scss"
+        ]
+      },
+      "configurations": {
+        "ci": {
+          "quiet": true
+        }
+      },
+      "dependsOn": [
+        "^build"
+      ]
+    },
+    "build-storybook": {
+      "executor": "@storybook/angular:build-storybook",
+      "outputs": [
+        "{options.outputDir}"
+      ],
+      "options": {
+        "outputDir": "dist/storybook/ui",
+        "configDir": "packages/ui/.storybook",
+        "browserTarget": "ui:build-storybook",
+        "compodoc": false,
+        "styles": [
+          "dist/packages/tokens/tokens.css",
+          "packages/ui/.storybook/styles.scss"
+        ]
+      },
+      "configurations": {
+        "ci": {
+          "quiet": true
+        }
+      },
+      "dependsOn": [
+        "^build"
+      ]
+    },
+    "stylelint": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "dependsOn": [
+        "tokens:build"
+      ],
+      "inputs": [
+        "{projectRoot}/**/*.{css,scss}",
+        "{workspaceRoot}/dist/packages/tokens/tokens.json",
+        "sharedGlobals"
+      ],
+      "options": {
+        "command": "stylelint \"packages/ui/**/*.{css,scss}\""
+      }
+    },
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": [
+        "default",
+        "^production"
+      ],
+      "options": {
+        "cwd": "packages/ui",
+        "command": "tsc -p tsconfig.lib.json --noEmit && tsc -p tsconfig.spec.json --noEmit"
+      }
+    },
+    "a11y-storybook": {
+      "executor": "nx:run-commands",
+      "dependsOn": [
+        "build-storybook"
+      ],
+      "cache": true,
+      "inputs": [
+        "{workspaceRoot}/dist/storybook/ui/**",
+        "{workspaceRoot}/tools/storybook/**"
+      ],
+      "options": {
+        "command": "node tools/storybook/axe-matrix.mjs dist/storybook/ui"
+      }
+    }
+  },
+  "implicitDependencies": [
+    "tokens"
+  ]
+}

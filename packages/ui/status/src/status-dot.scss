@@ -1,0 +1,71 @@
+// StatusDot: a dot in the colour of a state. Semantic tokens only. Colour never says the state alone: the text next to
+// it does, or its `label` (role="img").
+:host(.opor-status-dot) {
+  --_bg: var(--opor-color-status-idle);
+  --_size: var(--opor-size-dot-md);
+
+  display: inline-block;
+  flex: none;
+  width: var(--_size);
+  height: var(--_size);
+  border-radius: var(--opor-radius-pill);
+  background: var(--_bg);
+  vertical-align: middle;
+}
+
+:host(.opor-status-dot[data-size='sm']) {
+  --_size: var(--opor-size-dot-sm);
+}
+
+:host(.opor-status-dot[data-tone='green']) {
+  --_bg: var(--opor-color-status-ok);
+}
+
+:host(.opor-status-dot[data-tone='amber']) {
+  --_bg: var(--opor-color-status-warn);
+}
+
+:host(.opor-status-dot[data-tone='red']) {
+  --_bg: var(--opor-color-status-error);
+}
+
+:host(.opor-status-dot[data-tone='violet']) {
+  --_bg: var(--opor-color-status-ai);
+}
+
+:host(.opor-status-dot[data-tone='blue']) {
+  --_bg: var(--opor-color-status-info);
+}
+
+:host(.opor-status-dot[data-tone='neutral']) {
+  --_bg: var(--opor-color-neutral-dot);
+}
+
+:host(.opor-status-dot[data-pulsing]) {
+  animation: opor-status-pulse var(--opor-motion-duration-pulse) ease infinite;
+}
+
+@keyframes opor-status-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: var(--opor-opacity-pulse);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host(.opor-status-dot[data-pulsing]) {
+    animation: none;
+  }
+}
+
+// Forced colours drop the fill: the dot keeps the text colour, so it is still there
+@media (forced-colors: active) {
+  :host(.opor-status-dot) {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+}

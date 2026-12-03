@@ -1,0 +1,326 @@
+{
+  "color": {
+    "$description": "Dark theme: the color tokens that change, on [data-opor-theme=\"dark\"].",
+    "text": {
+      "default": {
+        "$value": "{primitive.color.neutral-dark.50}",
+        "$type": "color",
+        "$description": "soft off-white: 9.5:1 on page, 8.3:1 on surface, 6.8:1 on raised"
+      },
+      "secondary": {
+        "$value": "{primitive.color.neutral-dark-alpha.85}",
+        "$type": "color",
+        "$description": "7.3 / 6.5 / 5.5"
+      },
+      "muted": {
+        "$value": "{primitive.color.neutral-dark-alpha.76}",
+        "$type": "color",
+        "$description": "secondary text: 6.2 / 5.6 / 4.7"
+      },
+      "on-accent-tint": {
+        "$value": "{color.text.on-inverse}",
+        "$type": "color",
+        "$description": "6.7:1 on --opor-color-ai"
+      },
+      "on-inverse": {
+        "$value": "{primitive.color.neutral-dark.800}",
+        "$type": "color",
+        "$description": "on an --opor-color-text fill: 9.5:1"
+      }
+    },
+    "border": {
+      "default": {
+        "$value": "{primitive.color.neutral-dark-alpha.12}",
+        "$type": "color"
+      },
+      "subtle": {
+        "$value": "{primitive.color.neutral-dark-alpha.8}",
+        "$type": "color",
+        "$description": "hairlines"
+      },
+      "card": {
+        "$value": "{primitive.color.neutral-dark-alpha.9}",
+        "$type": "color"
+      },
+      "medium": {
+        "$value": "{primitive.color.neutral-dark-alpha.52}",
+        "$type": "color",
+        "$description": "neutral dots and quiet icons: 3.9 / 3.5 / 3.1"
+      },
+      "strong": {
+        "$value": "{primitive.color.neutral-dark-alpha.52}",
+        "$type": "color",
+        "$description": "3.1:1 on raised"
+      },
+      "heavy": {
+        "$value": "{primitive.color.neutral-dark-alpha.52}",
+        "$type": "color",
+        "$description": "3.9 / 3.5 / 3.1"
+      }
+    },
+    "surface": {
+      "hover": {
+        "$value": "{primitive.color.neutral-dark-alpha.5}",
+        "$type": "color"
+      },
+      "subtle": {
+        "$value": "{primitive.color.neutral-dark-alpha.3}",
+        "$type": "color"
+      },
+      "default": {
+        "$value": "{primitive.color.neutral-dark.700}",
+        "$type": "color",
+        "$description": "the surface: cards, panels, inputs, popovers"
+      },
+      "raised": {
+        "$value": "{primitive.color.neutral-dark.600}",
+        "$type": "color"
+      },
+      "selected": {
+        "$value": "{primitive.color.neutral-dark-alpha.8}",
+        "$type": "color"
+      }
+    },
+    "background": {
+      "page": {
+        "$value": "{primitive.color.neutral-dark.800}",
+        "$type": "color"
+      }
+    },
+    "accent": {
+      "default": {
+        "$value": "{primitive.color.indigo.600}",
+        "$type": "color"
+      },
+      "hover": {
+        "$value": "color-mix(in srgb, {color.accent.default} 88%, {primitive.color.white})",
+        "$type": "color",
+        "$description": "white text 5.5:1"
+      },
+      "active": {
+        "$value": "color-mix(in srgb, {color.accent.default} 82%, {primitive.color.black})",
+        "$type": "color"
+      },
+      "tint": {
+        "$value": "color-mix(in srgb, {color.accent.default} 50%, {color.surface.default})",
+        "$type": "color",
+        "$description": "ink 7.4:1 on it"
+      },
+      "on-tint": {
+        "$value": "{primitive.color.indigo.200}",
+        "$type": "color",
+        "$description": "the brand blue melts into a blue bar: a light fill instead, 5.3:1 against it"
+      },
+      "on-tint-hover": {
+        "$value": "color-mix(in srgb, {primitive.color.indigo.200} 85%, {primitive.color.white})",
+        "$type": "color"
+      },
+      "text": {
+        "$value": "{primitive.color.indigo.200}",
+        "$type": "color",
+        "$description": "a light indigo: the brand hue reads on the dark surface"
+      }
+    },
+    "ai": {
+      "default": {
+        "$value": "{primitive.color.indigo.200}",
+        "$type": "color",
+        "$description": "text, icon, focus ring: 6.8 / 5.9 / 4.9; 4.6:1 on its own 8% tint over raised"
+      },
+      "bg-hover": {
+        "$value": "{primitive.color.indigo-light-alpha.16}",
+        "$type": "color"
+      },
+      "bg": {
+        "$value": "{primitive.color.indigo-light-alpha.8}",
+        "$type": "color"
+      }
+    },
+    "info": {
+      "default": {
+        "$value": "{primitive.color.teal.400}",
+        "$type": "color",
+        "$description": "4.7 / 4.1 / 3.4"
+      },
+      "text": {
+        "$value": "{primitive.color.teal.200}",
+        "$type": "color"
+      }
+    },
+    "success": {
+      "default": {
+        "$value": "{primitive.color.green.400}",
+        "$type": "color",
+        "$description": "5.0 / 4.3 / 3.6"
+      },
+      "text": {
+        "$value": "{primitive.color.green.200}",
+        "$type": "color"
+      }
+    },
+    "warning": {
+      "default": {
+        "$value": "{primitive.color.amber.400}",
+        "$type": "color",
+        "$description": "5.2 / 4.5 / 3.8"
+      },
+      "text": {
+        "$value": "{primitive.color.amber.200}",
+        "$type": "color"
+      },
+      "bg": {
+        "$value": "{primitive.color.amber.dark-800}",
+        "$type": "color",
+        "$description": "--opor-color-warning-text on it 6.1:1"
+      },
+      "bg-subtle": {
+        "$value": "{primitive.color.amber.dark-850}",
+        "$type": "color",
+        "$description": "6.8:1"
+      }
+    },
+    "brand": {
+      "oracle": {
+        "$value": "{primitive.color.oracle.300}",
+        "$type": "color",
+        "$description": "icons only: 4.4 / 3.8 / 3.2"
+      },
+      "oracle-text": {
+        "$value": "{primitive.color.oracle.200}",
+        "$type": "color",
+        "$description": "6.1 / 5.3 on page / surface"
+      }
+    },
+    "status": {
+      "ok": {
+        "$value": "{primitive.color.green.400}",
+        "$type": "color"
+      },
+      "warn": {
+        "$value": "{primitive.color.amber.450}",
+        "$type": "color"
+      }
+    },
+    "destructive": {
+      "bg": {
+        "$value": "color-mix(in srgb, {color.error.default} 14%, transparent)",
+        "$type": "color"
+      },
+      "strong": {
+        "$value": "{primitive.color.red.650}",
+        "$type": "color",
+        "$description": "fill of variant=\"danger\", white text 5.8:1"
+      },
+      "on-glass": {
+        "$value": "{primitive.color.red.50}",
+        "$type": "color",
+        "$description": "5.5:1 on glass over the dark accent tint"
+      }
+    },
+    "callout": {
+      "info": {
+        "$value": "{primitive.color.indigo.400}",
+        "$type": "color",
+        "$description": "the brand #3150a8 melts into slate: a lighter blue of the same hue reads as blue"
+      },
+      "info-icon": {
+        "$value": "{primitive.color.indigo.200}",
+        "$type": "color"
+      },
+      "info-floating-bg": {
+        "$value": "color-mix(in srgb, {color.accent.default} 60%, {color.surface.default})",
+        "$type": "color",
+        "$description": "a clear blue on the canvas: --opor-color-text 7.1:1, icon 5.1:1"
+      }
+    },
+    "chart": {
+      "neutral": {
+        "$value": "{primitive.color.slate.700}",
+        "$type": "color",
+        "$description": "context only, as in light"
+      },
+      "neutral-strong": {
+        "$value": "{primitive.color.slate.450}",
+        "$type": "color",
+        "$description": "3.5:1 on page, 3.05:1 on the surface (charts sit on cards)"
+      },
+      "neutral-deep": {
+        "$value": "{primitive.color.slate.50}",
+        "$type": "color",
+        "$description": "9.4:1 on the surface; 3.1:1 against --opor-color-chart-neutral-strong"
+      },
+      "benchmark": {
+        "$value": "{primitive.color.amber.450}",
+        "$type": "color",
+        "$description": "4.8:1 on the surface, 5.5:1 on page, 4.0:1 on raised"
+      },
+      "current": {
+        "$value": "{primitive.color.slate.300}",
+        "$type": "color",
+        "$description": "calmer than --opor-color-text, still clearly the highlight: 5.6:1 on the surface, 3.7:1 against --opor-color-chart-neutral"
+      }
+    },
+    "control": {
+      "knob": {
+        "$value": "{primitive.color.neutral-dark.50}",
+        "$type": "color"
+      }
+    },
+    "tooltip": {
+      "bg": {
+        "$value": "{primitive.color.neutral-dark.900}",
+        "$type": "color",
+        "$description": "darker than the page, quiet; --opor-color-text on it 11.5:1"
+      },
+      "text": {
+        "$value": "{color.text.default}",
+        "$type": "color",
+        "$description": "the dark tooltip is darker than the surface: light text"
+      }
+    },
+    "scrim": {
+      "default": {
+        "$value": "{primitive.color.scrim.dark}",
+        "$type": "color"
+      },
+      "strong": {
+        "$value": "{primitive.color.scrim.dark-strong}",
+        "$type": "color"
+      }
+    },
+    "code": {
+      "line": {
+        "$value": "{primitive.color.code.line-dark}",
+        "$type": "color"
+      }
+    },
+    "focus": {
+      "ring": {
+        "$value": "{primitive.color.indigo.200}",
+        "$type": "color"
+      },
+      "halo": {
+        "$value": "{primitive.color.indigo-light-alpha.16}",
+        "$type": "color"
+      }
+    },
+    "error": {
+      "default": {
+        "$value": "{primitive.color.red.300}",
+        "$type": "color",
+        "$description": "4.2 / 3.7 / 3.0"
+      },
+      "text": {
+        "$value": "{primitive.color.red.200}",
+        "$type": "color"
+      }
+    },
+    "segmented": {
+      "pill-edge": {
+        "$value": "{primitive.color.neutral-dark-alpha.52}",
+        "$type": "color",
+        "$description": "3:1 or more against the track, on the page or a card"
+      }
+    }
+  }
+}

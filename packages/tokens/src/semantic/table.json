@@ -1,0 +1,10 @@
+{
+  "table": {
+    "$description": "Semantic table tokens (light, the default theme). Components use only this layer.",
+    "wrap-min-width": {
+      "$value": "{primitive.dimension.40}",
+      "$type": "dimension",
+      "$description": "a Table column with wrap never gets narrower than this"
+    }
+  }
+}

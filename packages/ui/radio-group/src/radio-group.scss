@@ -1,0 +1,129 @@
+// RadioGroup: a column of native radios, each with its label and hint. Semantic tokens only. The checked option is
+// the filled circle and a medium-weight label, never a bar on its start side.
+@use '../../internal/scss/a11y';
+@use '../../internal/scss/reset';
+
+:host(.opor-radio-group) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--opor-space-1);
+  min-width: 0;
+  font-family: var(--opor-font-family-sans);
+  color: var(--opor-color-text);
+}
+
+.legend {
+  margin-bottom: var(--opor-space-1-5);
+  font-size: var(--opor-font-size-sm);
+  font-weight: var(--opor-font-weight-medium);
+  line-height: var(--opor-font-line-height-snug);
+
+  // The colour of the Field label
+  color: var(--opor-color-text-muted);
+}
+
+// Every option is its own label, so the text and the hint check it too. A reset may give labels a margin
+.opor-radio {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--opor-space-2-5);
+  margin: 0;
+  padding: var(--opor-space-1-5) 0;
+  font-size: var(--opor-font-size-md);
+  line-height: var(--opor-font-line-height-row);
+  cursor: pointer;
+}
+
+.opor-radio > input {
+  @include reset.native-control;
+
+  flex: none;
+  width: var(--opor-size-indicator-box);
+  height: var(--opor-size-indicator-box);
+
+  // Centred on the first line of the label (20px row, 16px circle)
+  margin-top: var(--opor-space-0-5);
+  border-radius: var(--opor-radius-pill);
+  background: var(--opor-color-surface);
+  box-shadow: inset 0 0 0 var(--opor-border-width) var(--opor-color-border-heavy);
+  cursor: pointer;
+  transition: box-shadow var(--opor-motion-duration-fast) var(--opor-motion-easing-enter);
+}
+
+.opor-radio > input:checked {
+  box-shadow: inset 0 0 0 var(--opor-size-indicator-radio-dot) var(--opor-color-text);
+}
+
+.opor-radio > input:focus-visible {
+  @include a11y.focus-ring;
+}
+
+// A reset may drop the outline of a mouse focus; keyboard focus keeps it
+.opor-radio > input:focus:not(:focus-visible) {
+  outline: 0;
+}
+
+@media (hover: hover) {
+  .opor-radio:not([data-disabled]):hover > input:not(:checked) {
+    box-shadow: inset 0 0 0 var(--opor-border-width) var(--opor-color-text-muted);
+  }
+}
+
+// Invalid (isInvalid or the Field's error): the circles take the error colour, a thicker edge when empty
+:host([data-invalid]) .opor-radio:not([data-disabled]) > input:not(:checked) {
+  box-shadow: inset 0 0 0 var(--opor-border-width-selected) var(--opor-color-error);
+}
+
+:host([data-invalid]) .opor-radio:not([data-disabled]) > input:checked {
+  box-shadow: inset 0 0 0 var(--opor-size-indicator-radio-dot) var(--opor-color-error);
+}
+
+.opor-radio[data-checked] .option-label {
+  font-weight: var(--opor-font-weight-medium);
+}
+
+.opor-radio[data-disabled] {
+  color: var(--opor-color-text-faint);
+  cursor: default;
+}
+
+.opor-radio[data-disabled] > input {
+  cursor: default;
+  opacity: var(--opor-opacity-disabled-control);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.option-hint {
+  font-size: var(--opor-font-size-sm);
+  font-weight: var(--opor-font-weight-regular);
+  line-height: var(--opor-font-line-height-relaxed);
+  color: var(--opor-color-text-muted);
+}
+
+.opor-radio[data-disabled] .option-hint {
+  color: var(--opor-color-text-faint);
+}
+
+.opor-visually-hidden {
+  @include a11y.visually-hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .opor-radio > input {
+    transition: none;
+  }
+}
+
+// Forced colours drop box-shadows, which draw the circle and the dot: the browser's own radio comes back there
+@media (forced-colors: active) {
+  .opor-radio > input {
+    appearance: auto;
+    border: 0;
+    box-shadow: none;
+  }
+}

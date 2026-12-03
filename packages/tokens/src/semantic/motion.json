@@ -1,0 +1,64 @@
+{
+  "motion": {
+    "$description": "Semantic motion tokens (light, the default theme). Components use only this layer.",
+    "easing": {
+      "enter": {
+        "$value": "{primitive.easing.out-quint}",
+        "$type": "cubicBezier",
+        "$description": "Motion. Enter with a strong ease-out, leave shorter and also with ease-out (--opor-motion-easing-exit: it starts moving at once, so nothing seems to hang before it goes). fast: hover, press, tooltips, chevrons · base: menus, popovers, folds, indicators · slow: modals, panels, pages exit: anything leaving (about 3/4 of base)."
+      },
+      "exit": {
+        "$value": "{motion.easing.enter}",
+        "$type": "cubicBezier"
+      },
+      "swap": {
+        "$value": "{primitive.easing.swap}",
+        "$type": "cubicBezier",
+        "$description": "an icon that changes state (IconSwap)"
+      }
+    },
+    "press-scale": {
+      "$value": "{primitive.scale.96}",
+      "$type": "number",
+      "$description": "buttons sink this much while pressed"
+    },
+    "swap-scale": {
+      "$value": "{primitive.scale.25}",
+      "$type": "number",
+      "$description": "an icon that leaves an icon swap shrinks to this (and fades and blurs)"
+    },
+    "duration": {
+      "fast": {
+        "$value": "{primitive.duration.fast}",
+        "$type": "duration"
+      },
+      "base": {
+        "$value": "{primitive.duration.base}",
+        "$type": "duration"
+      },
+      "slow": {
+        "$value": "{primitive.duration.slow}",
+        "$type": "duration"
+      },
+      "exit": {
+        "$value": "{primitive.duration.exit}",
+        "$type": "duration"
+      },
+      "spin": {
+        "$value": "{primitive.duration.spin}",
+        "$type": "duration",
+        "$description": "one turn of a spinner"
+      },
+      "spin-reduced": {
+        "$value": "{primitive.duration.spin-reduced}",
+        "$type": "duration",
+        "$description": "one turn with reduced motion"
+      },
+      "pulse": {
+        "$value": "{primitive.duration.pulse}",
+        "$type": "duration",
+        "$description": "one beat of a pulsing StatusDot (a little longer than a spinner turn)"
+      }
+    }
+  }
+}

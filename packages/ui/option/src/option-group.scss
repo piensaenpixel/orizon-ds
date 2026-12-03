@@ -1,0 +1,6 @@
+// OptionGroup: lays its option cards out in a grid of --_columns columns (the `columns` input).
+:host(.opor-option-group) {
+  display: grid;
+  grid-template-columns: repeat(var(--_columns, 1), minmax(0, 1fr));
+  gap: var(--opor-space-2);
+}

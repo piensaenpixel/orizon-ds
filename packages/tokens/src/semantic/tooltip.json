@@ -1,0 +1,18 @@
+{
+  "tooltip": {
+    "$description": "Semantic tooltip tokens (light, the default theme). Components use only this layer.",
+    "padding": {
+      "$value": "{space.1-5} {space.2}",
+      "$type": "dimension",
+      "$description": "every tooltip: Tooltip and the chart tooltip"
+    },
+    "gap": {
+      "$value": "{space.0-5}",
+      "$type": "dimension"
+    },
+    "max-width": {
+      "$value": "{primitive.dimension.70}",
+      "$type": "dimension"
+    }
+  }
+}

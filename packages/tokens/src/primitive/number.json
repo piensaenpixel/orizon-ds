@@ -1,0 +1,61 @@
+{
+  "primitive": {
+    "$description": "Primitive numbers: raw values only.",
+    "opacity": {
+      "30": {
+        "$value": 0.3,
+        "$type": "number"
+      },
+      "35": {
+        "$value": 0.35,
+        "$type": "number"
+      },
+      "45": {
+        "$value": 0.45,
+        "$type": "number"
+      }
+    },
+    "percentage": {
+      "8": {
+        "$value": "8%",
+        "$type": "number"
+      },
+      "12": {
+        "$value": "12%",
+        "$type": "number"
+      },
+      "16": {
+        "$value": "16%",
+        "$type": "number"
+      },
+      "22": {
+        "$value": "22%",
+        "$type": "number"
+      },
+      "24": {
+        "$value": "24%",
+        "$type": "number"
+      },
+      "45": {
+        "$value": "45%",
+        "$type": "number"
+      }
+    },
+    "stroke-width": {
+      "1-75": {
+        "$value": 1.75,
+        "$type": "number"
+      },
+      "2": {
+        "$value": 2,
+        "$type": "number"
+      }
+    },
+    "z-index": {
+      "1100": {
+        "$value": 1100,
+        "$type": "number"
+      }
+    }
+  }
+}

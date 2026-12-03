@@ -1,0 +1,24 @@
+{
+  "focus": {
+    "$description": "Semantic focus tokens (light, the default theme). Components use only this layer.",
+    "ring": {
+      "width": {
+        "$value": "{primitive.dimension.0-5}",
+        "$type": "dimension",
+        "$description": "the focus outline"
+      },
+      "offset": {
+        "$value": "{primitive.dimension.0-5}",
+        "$type": "dimension",
+        "$description": "gap between a control and its focus outline"
+      }
+    },
+    "halo": {
+      "width": {
+        "$value": "{primitive.dimension.0-75}",
+        "$type": "dimension",
+        "$description": "the focus halo of a text field (3px)"
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+# Install scripts pnpm may run. All off: native binaries come from the optional platform packages, so nothing needs a
+# build. nx's postinstall only updates an Nx Cloud client (not used here); @swc/core's only checks its binary.
+allowBuilds:
+  esbuild: false
+  lmdb: false
+  msgpackr-extract: false
+  '@parcel/watcher': false
+  '@bundled-es-modules/glob': false
+  style-dictionary: false
+  '@swc/core': false
+  nx: false

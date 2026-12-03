@@ -1,0 +1,18 @@
+// Breadcrumb: the landmark and its list. The items carry their own look (breadcrumb-item.scss). Semantic tokens only.
+
+:host(.opor-breadcrumb) {
+  display: block;
+  min-width: 0;
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--opor-space-2);
+  min-width: 0;
+  color: var(--opor-color-text-muted);
+  font-family: var(--opor-font-family-sans);
+  font-size: var(--opor-font-size-md);
+  line-height: var(--opor-font-line-height-tight);
+}

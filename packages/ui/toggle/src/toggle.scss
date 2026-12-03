@@ -1,0 +1,117 @@
+// Toggle: a switch on a native <button role="switch">. Semantic tokens only. On is the ink track with the knob at the
+// end (position and colour, never colour alone). Host rules are :host(.opor-toggle…) so they outrank a global reset.
+@use '../../internal/scss/a11y';
+@use '../../internal/scss/reset';
+
+:host(.opor-toggle) {
+  @include reset.native-control;
+
+  // The knob travels towards the end of the reading direction
+  --_travel: var(--opor-size-toggle-travel);
+
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  width: var(--opor-size-toggle-width);
+  height: var(--opor-size-toggle-height);
+  padding: calc((var(--opor-size-toggle-height) - var(--opor-size-toggle-knob)) / 2);
+  border-radius: var(--opor-radius-pill);
+  background: var(--opor-color-toggle-track);
+  box-shadow: inset 0 0 0 var(--opor-border-width) var(--opor-color-toggle-track-edge);
+  color: var(--opor-color-text);
+  line-height: 1;
+  vertical-align: middle;
+  cursor: pointer;
+  transition:
+    background-color var(--opor-motion-duration-fast) ease,
+    box-shadow var(--opor-motion-duration-fast) ease;
+}
+
+:host(.opor-toggle:dir(rtl)) {
+  --_travel: calc(-1 * var(--opor-size-toggle-travel));
+}
+
+// The track is 20px tall: an invisible margin takes the target to 24px
+:host(.opor-toggle)::after {
+  position: absolute;
+  inset: calc((var(--opor-size-toggle-height) - var(--opor-size-indicator-target)) / 2) 0;
+  content: '';
+}
+
+.knob {
+  display: block;
+  width: var(--opor-size-toggle-knob);
+  height: var(--opor-size-toggle-knob);
+  border-radius: var(--opor-radius-pill);
+  background: var(--opor-color-toggle-knob);
+  box-shadow: var(--opor-shadow-xs);
+  transition:
+    transform var(--opor-motion-duration-slow) var(--opor-motion-easing-enter),
+    background-color var(--opor-motion-duration-fast) ease;
+}
+
+:host(.opor-toggle[data-checked]) {
+  background: var(--opor-color-toggle-track-on);
+  box-shadow: none;
+}
+
+:host(.opor-toggle[data-checked]) .knob {
+  background: var(--opor-color-toggle-knob-on);
+  transform: translateX(var(--_travel));
+}
+
+// Invalid (isInvalid or the Field's error): a thicker red edge while off
+:host(.opor-toggle[aria-invalid='true']:not([data-checked])) {
+  box-shadow: inset 0 0 0 var(--opor-border-width-selected) var(--opor-color-error);
+}
+
+:host(.opor-toggle:focus-visible) {
+  @include a11y.focus-ring;
+}
+
+// A reset may drop the outline of a mouse focus; keyboard focus keeps it
+:host(.opor-toggle:focus:not(:focus-visible)) {
+  outline: 0;
+}
+
+:host(.opor-toggle[data-disabled]) {
+  cursor: default;
+  opacity: var(--opor-opacity-disabled-control);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host(.opor-toggle),
+  .knob {
+    transition: none;
+  }
+}
+
+// Forced colours drop box-shadow and backgrounds: the border (reset.native-control) draws the track, the knob takes
+// the button text colour, and on it is the highlight colour
+@media (forced-colors: active) {
+  :host(.opor-toggle) {
+    border-color: CanvasText;
+  }
+
+  .knob {
+    background: ButtonText;
+  }
+
+  // Disabled: the system's grey for the edge and the knob, so it reads as unavailable without the opacity
+  :host(.opor-toggle[data-disabled]) {
+    border-color: GrayText;
+  }
+
+  :host(.opor-toggle[data-disabled]) .knob {
+    background: GrayText;
+  }
+
+  :host(.opor-toggle[data-checked]) {
+    background: Highlight;
+  }
+
+  :host(.opor-toggle[data-checked]) .knob {
+    background: HighlightText;
+  }
+}

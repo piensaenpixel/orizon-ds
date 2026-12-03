@@ -1,0 +1,30 @@
+{
+  "name": "@opor/tokens",
+  "version": "0.0.1",
+  "description": "Opor design tokens: DTCG sources (primitive and semantic layers) built with Style Dictionary into CSS variables (--opor-*), Sass and JSON.",
+  "license": "UNLICENSED",
+  "style": "./tokens.css",
+  "sass": "./_tokens.scss",
+  "exports": {
+    "./tokens": {
+      "sass": "./_tokens.scss",
+      "style": "./tokens.css",
+      "default": "./tokens.css"
+    },
+    "./tokens.css": "./tokens.css",
+    "./_tokens.scss": "./_tokens.scss",
+    "./tokens.json": "./tokens.json",
+    "./dtcg/*": "./dtcg/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "tokens.css",
+    "_tokens.scss",
+    "tokens.json",
+    "dtcg",
+    "README.md"
+  ],
+  "sideEffects": [
+    "*.css"
+  ]
+}

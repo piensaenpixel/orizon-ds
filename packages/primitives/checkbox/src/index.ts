@@ -1,0 +1,1 @@
+export { OporCheckboxPrimitive } from './checkbox';

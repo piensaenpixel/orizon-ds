@@ -1,0 +1,26 @@
+{
+  "size": {
+    "step-list": {
+      "icon": {
+        "$value": "{primitive.dimension.4-5}",
+        "$type": "dimension",
+        "$description": "the box of a step's status icon, 18px"
+      },
+      "glyph": {
+        "$value": "{size.icon.md}",
+        "$type": "dimension",
+        "$description": "the status icon inside it, 14px"
+      },
+      "dot": {
+        "$value": "{primitive.dimension.2}",
+        "$type": "dimension",
+        "$description": "the ring of a pending step, 8px"
+      },
+      "marker": {
+        "$value": "{primitive.dimension.5}",
+        "$type": "dimension",
+        "$description": "the numbered circle of a pending step, 20px"
+      }
+    }
+  }
+}

@@ -1,0 +1,100 @@
+// Segmented: a track with a row of segments and one pill that slides under the selected one (placed with --_pill-x and
+// --_pill-w, set by the component). Semantic tokens only. The selected segment is the raised pill and darker, medium
+// text, never a bar on its side. Sizes go through --_seg-height and --_seg-font, which the segments read.
+:host(.opor-segmented) {
+  --_seg-height: var(--opor-size-segmented-md);
+  --_seg-font: var(--opor-font-size-md);
+  --_seg-pad: var(--opor-space-3);
+
+  position: relative;
+  display: inline-flex;
+  gap: var(--opor-space-0-5);
+  width: fit-content;
+  max-width: 100%;
+  padding: var(--opor-space-0-5);
+  border-radius: var(--opor-radius);
+  background: var(--opor-color-segmented-track);
+  font-family: var(--opor-font-family-sans);
+  vertical-align: middle;
+
+  // Wider than its container: it scrolls sideways inside the track, never the page
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+:host(.opor-segmented)::-webkit-scrollbar {
+  display: none;
+}
+
+:host(.opor-segmented[data-size='xs']) {
+  --_seg-height: var(--opor-size-segmented-xs);
+  --_seg-font: var(--opor-font-size-xs);
+  --_seg-pad: var(--opor-space-2);
+
+  // 20px icon-only options 4px apart: their centres stay 24px apart (WCAG 2.5.8)
+  gap: var(--opor-space-1);
+  border-radius: var(--opor-radius-item);
+}
+
+:host(.opor-segmented[data-size='sm']) {
+  --_seg-height: var(--opor-size-segmented-sm);
+  --_seg-font: var(--opor-font-size-sm);
+  --_seg-pad: var(--opor-space-2-5);
+}
+
+:host(.opor-segmented[data-size='lg']) {
+  --_seg-height: var(--opor-size-segmented-lg);
+  --_seg-font: var(--opor-font-size-base);
+  --_seg-pad: var(--opor-space-3-5);
+}
+
+.pill {
+  position: absolute;
+  top: var(--opor-space-0-5);
+  bottom: var(--opor-space-0-5);
+  left: 0;
+  display: none;
+  width: var(--_pill-w);
+  border-radius: var(--opor-radius-item);
+  background: var(--opor-color-segmented-pill);
+  box-shadow:
+    inset 0 0 0 var(--opor-border-width) var(--opor-color-segmented-pill-edge),
+    var(--opor-shadow-xs);
+  pointer-events: none;
+
+  // Moved, not scaled: a scale would distort its radius and shadow. left and translateX are physical, as offsetLeft
+  transform: translateX(var(--_pill-x));
+}
+
+:host(.opor-segmented[data-has-pill]) .pill {
+  display: block;
+}
+
+.pill.is-ready {
+  transition:
+    transform var(--opor-motion-duration-slow) var(--opor-motion-easing-enter),
+    width var(--opor-motion-duration-slow) var(--opor-motion-easing-enter);
+}
+
+:host(.opor-segmented[data-disabled]) .pill {
+  opacity: var(--opor-opacity-disabled-control);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pill.is-ready {
+    transition: none;
+  }
+}
+
+// Forced colours: no pill, the selected segment takes the highlight colour (segment.scss)
+@media (forced-colors: active) {
+  :host(.opor-segmented) {
+    border: var(--opor-border-width) solid ButtonText;
+  }
+
+  .pill,
+  :host(.opor-segmented[data-has-pill]) .pill {
+    display: none;
+  }
+}

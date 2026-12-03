@@ -1,0 +1,22 @@
+{
+  "callout": {
+    "$description": "Semantic callout tokens (light, the default theme). Components use only this layer.",
+    "mix": {
+      "tint": {
+        "$value": "{primitive.percentage.8}",
+        "$type": "number",
+        "$description": "background: the tone into --opor-color-surface"
+      },
+      "tint-floating": {
+        "$value": "{primitive.percentage.12}",
+        "$type": "number",
+        "$description": "a floating callout over a canvas: a little stronger, so it reads against the grid"
+      },
+      "edge": {
+        "$value": "{primitive.percentage.24}",
+        "$type": "number",
+        "$description": "the ring"
+      }
+    }
+  }
+}

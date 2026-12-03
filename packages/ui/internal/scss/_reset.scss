@@ -1,0 +1,18 @@
+// What a global reset (Bootstrap's Reboot, a CSS framework) may set on native controls, put back to the component's own
+// values. A component that renders on a native element includes it first, so it looks the same with or without one.
+@mixin native-control {
+  box-sizing: border-box;
+  margin: 0;
+  border: 0;
+  font-family: var(--opor-font-family-sans);
+  letter-spacing: normal;
+  text-transform: none;
+  text-decoration: none;
+  appearance: none;
+
+  // The components draw their edges with box-shadow, which forced colours (Windows contrast themes) drop: a transparent
+  // border takes the system colour there, so the control keeps its outline
+  @media (forced-colors: active) {
+    border: var(--opor-border-width) solid transparent;
+  }
+}

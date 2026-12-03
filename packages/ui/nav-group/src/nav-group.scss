@@ -1,0 +1,141 @@
+// NavGroup: a block of NavItems under a small heading, with an optional count. Collapsible: the heading is a button
+// with a chevron, and the rows fold (grid rows 1fr to 0fr, then hidden). Collapsed: the heading hides behind a short
+// line. Semantic tokens only.
+@use '../../internal/scss/a11y';
+@use '../../internal/scss/reset';
+
+:host(.opor-nav-group) {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--opor-space-1-5);
+  min-width: 0;
+  padding: var(--opor-space-4) var(--opor-space-2) var(--opor-space-1-5);
+  color: var(--opor-color-nav-group-label);
+  font-family: var(--opor-font-family-sans);
+  font-size: var(--opor-font-size-xs);
+  font-weight: var(--opor-font-weight-regular);
+  line-height: var(--opor-font-line-height-tight);
+}
+
+:host(.opor-nav-group[data-collapsed]) .header {
+  @include a11y.visually-hidden;
+}
+
+.toggle {
+  @include reset.native-control;
+
+  width: 100%;
+  border-radius: var(--opor-radius-item);
+  background: transparent;
+  text-align: start;
+  cursor: pointer;
+  transition: color var(--opor-motion-duration-fast) ease;
+}
+
+@media (hover: hover) {
+  .toggle:hover {
+    color: var(--opor-color-text);
+  }
+}
+
+.toggle:focus-visible {
+  @include a11y.focus-ring-inset;
+}
+
+.toggle:focus:not(:focus-visible) {
+  outline: 0;
+}
+
+.label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.count {
+  margin-inline-start: auto;
+  font-family: var(--opor-font-family-mono);
+}
+
+.chevron {
+  flex: none;
+  width: var(--opor-size-icon-sm);
+  height: var(--opor-size-icon-sm);
+  stroke-width: var(--opor-icon-stroke);
+  transition: transform var(--opor-motion-duration-base) var(--opor-motion-easing-enter);
+}
+
+// Closed, it points along the reading direction; open, down
+:host(.opor-nav-group:dir(rtl)) .chevron {
+  transform: scaleX(-1);
+}
+
+:host(.opor-nav-group[data-open]) .chevron {
+  transform: rotate(90deg);
+}
+
+.separator {
+  display: block;
+  width: var(--opor-size-nav-group-separator);
+  height: var(--opor-border-width);
+  margin: var(--opor-space-2) auto;
+  background: var(--opor-color-nav-group-separator);
+}
+
+// The fold: the rows' height from 1fr to 0fr; once folded, hidden (visibility switches at the end of the fold)
+.rows {
+  display: grid;
+  grid-template-rows: 1fr;
+  grid-template-columns: minmax(0, 1fr);
+  transition:
+    grid-template-rows var(--opor-motion-duration-base) var(--opor-motion-easing-enter),
+    visibility var(--opor-motion-duration-base) linear;
+}
+
+:host(.opor-nav-group[data-foldable]:not([data-open])) .rows {
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition-duration: var(--opor-motion-duration-exit);
+  transition-timing-function: var(--opor-motion-easing-exit);
+}
+
+.rows-in {
+  display: flex;
+  flex-direction: column;
+  gap: var(--opor-space-0-5);
+  min-height: 0;
+  overflow: hidden;
+}
+
+:host(.opor-nav-group[data-collapsed]) .rows-in {
+  align-items: center;
+}
+
+.rows-in:empty {
+  display: none;
+}
+
+.opor-visually-hidden {
+  @include a11y.visually-hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rows,
+  .chevron,
+  .toggle {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .separator {
+    background: CanvasText;
+  }
+}

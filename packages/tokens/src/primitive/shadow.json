@@ -1,0 +1,362 @@
+{
+  "primitive": {
+    "shadow": {
+      "$description": "Primitive shadows (CSS shorthand strings): raw values only.",
+      "xs": {
+        "$value": {
+          "color": "rgba(0, 0, 0, 0.04)",
+          "offsetX": "0px",
+          "offsetY": "1px",
+          "blur": "2px",
+          "spread": "0px"
+        },
+        "$type": "shadow"
+      },
+      "sm": {
+        "$value": {
+          "color": "rgba(0, 0, 0, 0.06)",
+          "offsetX": "0px",
+          "offsetY": "2px",
+          "blur": "8px",
+          "spread": "0px"
+        },
+        "$type": "shadow"
+      },
+      "md": {
+        "$value": {
+          "color": "rgba(0, 0, 0, 0.08)",
+          "offsetX": "0px",
+          "offsetY": "8px",
+          "blur": "24px",
+          "spread": "0px"
+        },
+        "$type": "shadow"
+      },
+      "lg": {
+        "$value": {
+          "color": "rgba(0, 0, 0, 0.18)",
+          "offsetX": "0px",
+          "offsetY": "24px",
+          "blur": "64px",
+          "spread": "0px"
+        },
+        "$type": "shadow"
+      },
+      "panel-drop": {
+        "$value": {
+          "color": "rgba(0, 0, 0, 0.16)",
+          "offsetX": "0px",
+          "offsetY": "24px",
+          "blur": "64px",
+          "spread": "0px"
+        },
+        "$type": "shadow"
+      },
+      "border": {
+        "$value": [
+          {
+            "color": "rgba(0, 0, 0, 0.07)",
+            "offsetX": "0px",
+            "offsetY": "0px",
+            "blur": "0px",
+            "spread": "1px"
+          },
+          {
+            "color": "rgba(0, 0, 0, 0.06)",
+            "offsetX": "0px",
+            "offsetY": "1px",
+            "blur": "2px",
+            "spread": "-1px"
+          },
+          {
+            "color": "rgba(0, 0, 0, 0.03)",
+            "offsetX": "0px",
+            "offsetY": "2px",
+            "blur": "4px",
+            "spread": "0px"
+          }
+        ],
+        "$type": "shadow"
+      },
+      "border-hover": {
+        "$value": [
+          {
+            "color": "rgba(0, 0, 0, 0.1)",
+            "offsetX": "0px",
+            "offsetY": "0px",
+            "blur": "0px",
+            "spread": "1px"
+          },
+          {
+            "color": "rgba(0, 0, 0, 0.07)",
+            "offsetX": "0px",
+            "offsetY": "2px",
+            "blur": "4px",
+            "spread": "-1px"
+          },
+          {
+            "color": "rgba(0, 0, 0, 0.06)",
+            "offsetX": "0px",
+            "offsetY": "6px",
+            "blur": "14px",
+            "spread": "0px"
+          }
+        ],
+        "$type": "shadow"
+      },
+      "border-interactive": {
+        "$value": [
+          {
+            "color": "rgba(0, 0, 0, 0.12)",
+            "offsetX": "0px",
+            "offsetY": "0px",
+            "blur": "0px",
+            "spread": "1px"
+          },
+          {
+            "color": "rgba(0, 0, 0, 0.06)",
+            "offsetX": "0px",
+            "offsetY": "1px",
+            "blur": "2px",
+            "spread": "-1px"
+          },
+          {
+            "color": "rgba(0, 0, 0, 0.03)",
+            "offsetX": "0px",
+            "offsetY": "2px",
+            "blur": "4px",
+            "spread": "0px"
+          }
+        ],
+        "$type": "shadow"
+      },
+      "border-interactive-hover": {
+        "$value": [
+          {
+            "color": "rgba(0, 0, 0, 0.24)",
+            "offsetX": "0px",
+            "offsetY": "0px",
+            "blur": "0px",
+            "spread": "1px"
+          },
+          {
+            "color": "rgba(0, 0, 0, 0.07)",
+            "offsetX": "0px",
+            "offsetY": "2px",
+            "blur": "4px",
+            "spread": "-1px"
+          },
+          {
+            "color": "rgba(0, 0, 0, 0.06)",
+            "offsetX": "0px",
+            "offsetY": "6px",
+            "blur": "14px",
+            "spread": "0px"
+          }
+        ],
+        "$type": "shadow"
+      },
+      "dark-highlight": {
+        "$value": {
+          "color": "rgba(255, 255, 255, 0.06)",
+          "offsetX": "0px",
+          "offsetY": "1px",
+          "blur": "0px",
+          "spread": "0px",
+          "inset": true
+        },
+        "$type": "shadow"
+      },
+      "dark-xs": {
+        "$value": {
+          "color": "rgba(0, 0, 0, 0.24)",
+          "offsetX": "0px",
+          "offsetY": "1px",
+          "blur": "2px",
+          "spread": "0px"
+        },
+        "$type": "shadow"
+      },
+      "dark-sm": {
+        "$value": {
+          "color": "rgba(0, 0, 0, 0.28)",
+          "offsetX": "0px",
+          "offsetY": "2px",
+          "blur": "10px",
+          "spread": "0px"
+        },
+        "$type": "shadow"
+      },
+      "dark-drop": {
+        "$value": {
+          "color": "rgba(0, 0, 0, 0.38)",
+          "offsetX": "0px",
+          "offsetY": "12px",
+          "blur": "32px",
+          "spread": "0px"
+        },
+        "$type": "shadow"
+      },
+      "dark-lg-drop": {
+        "$value": {
+          "color": "rgba(0, 0, 0, 0.5)",
+          "offsetX": "0px",
+          "offsetY": "28px",
+          "blur": "72px",
+          "spread": "0px"
+        },
+        "$type": "shadow"
+      },
+      "dark-ai-sm": {
+        "$value": {
+          "color": "rgba(0, 0, 0, 0.3)",
+          "offsetX": "0px",
+          "offsetY": "2px",
+          "blur": "10px",
+          "spread": "0px"
+        },
+        "$type": "shadow"
+      },
+      "dark-ai": {
+        "$value": {
+          "color": "rgba(0, 0, 0, 0.3)",
+          "offsetX": "0px",
+          "offsetY": "4px",
+          "blur": "18px",
+          "spread": "0px"
+        },
+        "$type": "shadow"
+      },
+      "dark-border": {
+        "$value": {
+          "color": "rgba(236, 238, 243, 0.1)",
+          "offsetX": "0px",
+          "offsetY": "0px",
+          "blur": "0px",
+          "spread": "1px"
+        },
+        "$type": "shadow"
+      },
+      "dark-border-hover": {
+        "$value": [
+          {
+            "color": "rgba(236, 238, 243, 0.18)",
+            "offsetX": "0px",
+            "offsetY": "0px",
+            "blur": "0px",
+            "spread": "1px"
+          },
+          {
+            "color": "rgba(0, 0, 0, 0.24)",
+            "offsetX": "0px",
+            "offsetY": "6px",
+            "blur": "16px",
+            "spread": "0px"
+          }
+        ],
+        "$type": "shadow"
+      },
+      "dark-border-interactive": {
+        "$value": {
+          "color": "rgba(236, 238, 243, 0.2)",
+          "offsetX": "0px",
+          "offsetY": "0px",
+          "blur": "0px",
+          "spread": "1px"
+        },
+        "$type": "shadow"
+      },
+      "dark-border-interactive-hover": {
+        "$value": [
+          {
+            "color": "rgba(236, 238, 243, 0.36)",
+            "offsetX": "0px",
+            "offsetY": "0px",
+            "blur": "0px",
+            "spread": "1px"
+          },
+          {
+            "color": "rgba(0, 0, 0, 0.24)",
+            "offsetX": "0px",
+            "offsetY": "6px",
+            "blur": "16px",
+            "spread": "0px"
+          }
+        ],
+        "$type": "shadow"
+      },
+      "none": {
+        "$value": {
+          "color": "transparent",
+          "offsetX": "0px",
+          "offsetY": "0px",
+          "blur": "0px",
+          "spread": "0px"
+        },
+        "$type": "shadow",
+        "$description": "no shadow, for a layer that only has one in another theme"
+      },
+      "ring-subtle": {
+        "$value": {
+          "color": "rgba(20, 20, 20, 0.08)",
+          "offsetX": "0px",
+          "offsetY": "0px",
+          "blur": "0px",
+          "spread": "1px"
+        },
+        "$type": "shadow",
+        "$description": "a hairline ring around a floating layer"
+      },
+      "dark-ring-subtle": {
+        "$value": {
+          "color": "rgba(236, 238, 243, 0.08)",
+          "offsetX": "0px",
+          "offsetY": "0px",
+          "blur": "0px",
+          "spread": "1px"
+        },
+        "$type": "shadow"
+      },
+      "ai-sm": {
+        "$value": {
+          "color": "color-mix(in srgb, #3150a8 12%, transparent)",
+          "offsetX": "0px",
+          "offsetY": "2px",
+          "blur": "8px",
+          "spread": "0px"
+        },
+        "$type": "shadow"
+      },
+      "ai": {
+        "$value": {
+          "color": "color-mix(in srgb, #3150a8 10%, transparent)",
+          "offsetX": "0px",
+          "offsetY": "4px",
+          "blur": "16px",
+          "spread": "0px"
+        },
+        "$type": "shadow"
+      },
+      "dark-lg": {
+        "$value": [
+          {
+            "color": "rgba(255, 255, 255, 0.06)",
+            "offsetX": "0px",
+            "offsetY": "1px",
+            "blur": "0px",
+            "spread": "0px",
+            "inset": true
+          },
+          {
+            "color": "rgba(0, 0, 0, 0.5)",
+            "offsetX": "0px",
+            "offsetY": "28px",
+            "blur": "72px",
+            "spread": "0px"
+          }
+        ],
+        "$type": "shadow"
+      }
+    }
+  }
+}

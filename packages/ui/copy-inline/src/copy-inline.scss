@@ -1,0 +1,64 @@
+// CopyInline: a read-only value on one line, in mono, with a copy button at the end. Semantic tokens only. The copy
+// icon cross-fades into a check (.swap.is-on) only after a copy that worked.
+@use '../../internal/scss/motion';
+
+:host(.opor-copy-inline) {
+  // Size md (the default)
+  --_height: var(--opor-size-field-md);
+  --_font: var(--opor-font-size-sm);
+
+  display: flex;
+  align-items: center;
+  gap: var(--opor-space-2);
+  min-width: 0;
+  height: var(--_height);
+  padding-inline: var(--opor-space-2-5) var(--opor-space-1);
+  border-radius: var(--opor-radius);
+
+  // Opaque, as Badge: the subtle wash sits on the surface colour, so it looks the same on the page, a card or a tint.
+  // A quiet edge: it is read only, not a field to type in
+  background: linear-gradient(var(--opor-color-surface-subtle), var(--opor-color-surface-subtle)), var(--opor-color-surface);
+  box-shadow: inset 0 0 0 var(--opor-border-width) var(--opor-color-border-subtle);
+  color: var(--opor-color-text);
+  font-family: var(--opor-font-family-mono);
+  font-size: var(--_font);
+  line-height: var(--opor-font-line-height-tight);
+}
+
+:host(.opor-copy-inline[data-size='xs']) {
+  --_height: var(--opor-size-field-xs);
+  --_font: var(--opor-font-size-xs);
+
+  padding-inline: var(--opor-space-2) var(--opor-space-0-5);
+  border-radius: var(--opor-radius-item);
+}
+
+:host(.opor-copy-inline[data-size='sm']) {
+  --_height: var(--opor-size-field-sm);
+  --_font: var(--opor-font-size-xs);
+
+  padding-inline-start: var(--opor-space-2);
+}
+
+:host(.opor-copy-inline[data-size='lg']) {
+  --_height: var(--opor-size-field-lg);
+  --_font: var(--opor-font-size-md);
+
+  padding-inline-start: var(--opor-space-3);
+}
+
+.value {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// The two icons share one cell: the one not shown fades out, shrinks and blurs
+@include motion.icon-swap;
+
+// The check is the success colour: it says the copy worked (with the announcement, never colour alone)
+.swap.is-on {
+  color: var(--opor-color-success-text);
+}

@@ -1,0 +1,102 @@
+// Input on a native <input> or <textarea>. Semantic tokens only; sizes go through private properties (--_name).
+// Host rules are written as :host(.opor-input…) so they outrank a global reset (Bootstrap's Reboot on input, textarea).
+@use '../../internal/scss/reset';
+
+:host(.opor-input) {
+  @include reset.native-control;
+
+  // Size md (the default)
+  --_height: var(--opor-size-field-md);
+  --_pad: var(--opor-space-2-5);
+  --_font: var(--opor-font-size-md);
+  --_font-mono: var(--opor-font-size-sm);
+  --_edge: inset 0 0 0 var(--opor-border-width) var(--opor-color-border-heavy);
+
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: var(--_height);
+  padding: 0 var(--_pad);
+  border-radius: var(--opor-radius);
+  background: var(--opor-color-surface);
+  box-shadow: var(--_edge);
+  color: var(--opor-color-text);
+  font-size: var(--_font);
+  line-height: var(--opor-font-line-height-tight);
+  transition: box-shadow var(--opor-motion-duration-fast) ease;
+}
+
+:host(.opor-input)::placeholder {
+  color: var(--opor-color-text-faint);
+  opacity: 1;
+}
+
+// Focus: a 2px edge in the focus colour (half inside, half outside) and the soft halo beyond it. A text field shows
+// focus for the mouse too (the caret is there). The transparent outline is for forced colours (Windows contrast
+// themes), which drop box-shadow but paint the outline, so focus stays visible there
+:host(.opor-input:focus) {
+  outline: var(--opor-focus-ring-width) solid transparent;
+  outline-offset: 0;
+  box-shadow:
+    inset 0 0 0 var(--opor-border-width) var(--opor-color-focus-ring),
+    0 0 0 var(--opor-border-width) var(--opor-color-focus-ring),
+    0 0 0 calc(var(--opor-border-width) + var(--opor-focus-halo-width)) var(--opor-color-focus-halo);
+}
+
+// Invalid (aria-invalid, from the Field's error or isInvalid): a thicker red edge, until it has focus
+:host(.opor-input[aria-invalid='true']:not(:focus)) {
+  --_edge: inset 0 0 0 var(--opor-border-width-selected) var(--opor-color-error);
+}
+
+:host(.opor-input:disabled) {
+  cursor: default;
+  opacity: var(--opor-opacity-disabled-control);
+}
+
+:host(.opor-input[readonly]) {
+  background: var(--opor-color-surface-subtle);
+}
+
+:host(.opor-input[data-mono]) {
+  font-family: var(--opor-font-family-mono);
+  font-size: var(--_font-mono);
+}
+
+// Sizes
+:host(.opor-input[data-size='xs']) {
+  --_height: var(--opor-size-field-xs);
+  --_pad: var(--opor-space-2);
+  --_font: var(--opor-font-size-sm);
+  --_font-mono: var(--opor-font-size-xs);
+
+  border-radius: var(--opor-radius-item);
+}
+
+:host(.opor-input[data-size='sm']) {
+  --_height: var(--opor-size-field-sm);
+  --_pad: var(--opor-space-2);
+  --_font: var(--opor-font-size-sm);
+  --_font-mono: var(--opor-font-size-xs);
+}
+
+:host(.opor-input[data-size='lg']) {
+  --_height: var(--opor-size-field-lg);
+  --_pad: var(--opor-space-3);
+  --_font: var(--opor-font-size-base);
+  --_font-mono: var(--opor-font-size-md);
+}
+
+// Several lines: the height follows rows, the padding goes all round
+:host(textarea.opor-input) {
+  height: auto;
+  min-height: var(--_height);
+  padding: var(--opor-space-2-5) var(--_pad);
+  line-height: var(--opor-font-line-height);
+  resize: vertical;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host(.opor-input) {
+    transition: none;
+  }
+}

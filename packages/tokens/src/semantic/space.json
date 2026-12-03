@@ -1,0 +1,65 @@
+{
+  "space": {
+    "$description": "Semantic space tokens (light, the default theme). Components use only this layer.",
+    "0-5": {
+      "$value": "{primitive.dimension.0-5}",
+      "$type": "dimension"
+    },
+    "1": {
+      "$value": "{primitive.dimension.1}",
+      "$type": "dimension"
+    },
+    "1-5": {
+      "$value": "{primitive.dimension.1-5}",
+      "$type": "dimension"
+    },
+    "2": {
+      "$value": "{primitive.dimension.2}",
+      "$type": "dimension"
+    },
+    "2-5": {
+      "$value": "{primitive.dimension.2-5}",
+      "$type": "dimension"
+    },
+    "3": {
+      "$value": "{primitive.dimension.3}",
+      "$type": "dimension"
+    },
+    "3-5": {
+      "$value": "{primitive.dimension.3-5}",
+      "$type": "dimension"
+    },
+    "4": {
+      "$value": "{primitive.dimension.4}",
+      "$type": "dimension"
+    },
+    "5": {
+      "$value": "{primitive.dimension.5}",
+      "$type": "dimension"
+    },
+    "6": {
+      "$value": "{primitive.dimension.6}",
+      "$type": "dimension"
+    },
+    "7": {
+      "$value": "{primitive.dimension.7}",
+      "$type": "dimension"
+    },
+    "8": {
+      "$value": "{primitive.dimension.8}",
+      "$type": "dimension"
+    },
+    "10": {
+      "$value": "{primitive.dimension.10}",
+      "$type": "dimension"
+    },
+    "12": {
+      "$value": "{primitive.dimension.12}",
+      "$type": "dimension"
+    },
+    "16": {
+      "$value": "{primitive.dimension.16}",
+      "$type": "dimension"
+    }
+  }
+}

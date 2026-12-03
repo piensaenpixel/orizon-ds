@@ -1,0 +1,17 @@
+{
+  "border": {
+    "$description": "Semantic border tokens (light, the default theme). Components use only this layer.",
+    "width": {
+      "default": {
+        "$value": "{primitive.dimension.0-25}",
+        "$type": "dimension",
+        "$description": "hairline edges and rings (inset box-shadows)"
+      },
+      "selected": {
+        "$value": "{primitive.dimension.0-375}",
+        "$type": "dimension",
+        "$description": "the edge of a selected card or chip (1.5px)"
+      }
+    }
+  }
+}

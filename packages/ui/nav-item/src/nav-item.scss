@@ -1,0 +1,212 @@
+// NavItem: one destination of the side navigation, or one row of a folder tree. Current: a filled background and
+// medium weight, never a bar or a border on the start side. Collapsed: only the icon, 32px square, the count on the
+// corner. Tree rows: a chevron that turns, an indent per level (--_level). Semantic tokens only.
+@use '../../internal/scss/a11y';
+@use '../../internal/scss/reset';
+
+:host(.opor-nav-item) {
+  @include reset.native-control;
+
+  --_icon: var(--opor-size-icon-lg);
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--opor-space-2);
+  width: 100%;
+  min-width: 0;
+  height: var(--opor-size-control-md);
+  padding: 0 var(--opor-space-2);
+  border-radius: var(--opor-radius-item);
+  background: transparent;
+  color: var(--opor-color-text-secondary);
+  font-size: var(--opor-font-size-md);
+  font-weight: var(--opor-font-weight-regular);
+  line-height: var(--opor-font-line-height-tight);
+  text-align: start;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color var(--opor-motion-duration-fast) ease,
+    color var(--opor-motion-duration-fast) ease;
+}
+
+@media (hover: hover) {
+  :host(.opor-nav-item:hover:not(:disabled):not([aria-disabled='true'])) {
+    background: var(--opor-color-surface-hover);
+    color: var(--opor-color-text);
+  }
+}
+
+:host(.opor-nav-item[data-current]),
+:host(.opor-nav-item[data-current]:hover) {
+  background: var(--opor-color-surface-selected);
+  color: var(--opor-color-text);
+  font-weight: var(--opor-font-weight-medium);
+}
+
+:host(.opor-nav-item:focus-visible) {
+  @include a11y.focus-ring-inset;
+}
+
+:host(.opor-nav-item:focus:not(:focus-visible)) {
+  outline: 0;
+}
+
+:host(.opor-nav-item:disabled),
+:host(.opor-nav-item[data-disabled]) {
+  cursor: default;
+  opacity: var(--opor-opacity-disabled-control);
+}
+
+// Disabled but focusable (isDisabledInteractive, "Coming soon"): opacity would fade the focus ring too,
+// so keyboard focus shows the control at full strength; aria-disabled and the tooltip still say it is unavailable
+:host(.opor-nav-item[data-disabled]:not([data-loading]):focus-visible) {
+  opacity: 1;
+}
+
+// Tree rows: smaller icon, an indent per level
+:host(.opor-nav-item[data-tree]) {
+  --_icon: var(--opor-size-icon-md);
+}
+
+:host(.opor-nav-item[data-level]) {
+  padding-inline-start: calc(var(--opor-space-2) + var(--_level, 0) * var(--opor-size-nav-item-indent));
+}
+
+// Collapsed: only the icon, square
+:host(.opor-nav-item[data-collapsed]) {
+  justify-content: center;
+  width: var(--opor-size-control-md);
+  padding: 0;
+}
+
+.chevron {
+  flex: none;
+  width: var(--opor-size-icon-sm);
+  height: var(--opor-size-icon-sm);
+  color: var(--opor-color-text-muted);
+  transition: transform var(--opor-motion-duration-base) var(--opor-motion-easing-enter);
+}
+
+// Closed, it points along the reading direction; open, down. Same specificity: the open rule comes last and wins
+:host(.opor-nav-item:dir(rtl)) .chevron {
+  transform: scaleX(-1);
+}
+
+:host([data-open]) .chevron {
+  transform: rotate(90deg);
+}
+
+.slot {
+  display: inline-flex;
+  flex: none;
+  width: var(--_icon);
+  height: var(--_icon);
+}
+
+.slot:empty {
+  display: none;
+}
+
+.slot ::ng-deep > * {
+  width: 100%;
+  height: 100%;
+}
+
+.slot ::ng-deep > svg {
+  stroke-width: var(--opor-icon-stroke);
+}
+
+.text {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.extra {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--opor-space-1);
+}
+
+.extra:empty,
+:host([data-collapsed]) .extra {
+  display: none;
+}
+
+.count {
+  margin-inline-start: auto;
+  color: var(--opor-color-text-faint);
+  font-family: var(--opor-font-family-mono);
+  font-size: var(--opor-font-size-xs);
+  font-weight: var(--opor-font-weight-regular);
+}
+
+.kbd {
+  margin-inline-start: auto;
+  padding: 0 var(--opor-space-1);
+  background: transparent;
+  border-radius: var(--opor-radius-sm);
+  box-shadow: inset 0 0 0 var(--opor-border-width) var(--opor-color-border);
+  color: var(--opor-color-text-muted);
+  font-family: var(--opor-font-family-mono);
+  font-size: var(--opor-font-size-xs);
+  font-weight: var(--opor-font-weight-regular);
+  line-height: var(--opor-font-line-height-snug);
+}
+
+.count ~ .kbd {
+  margin-inline-start: var(--opor-space-1-5);
+}
+
+// Collapsed: the count becomes a small number on the corner
+:host([data-collapsed]) .count {
+  position: absolute;
+  top: var(--opor-border-width);
+  inset-inline-end: var(--opor-border-width);
+  min-width: var(--opor-size-nav-item-count);
+  height: var(--opor-size-nav-item-count);
+  margin: 0;
+  padding: 0 var(--opor-space-0-5);
+  border-radius: var(--opor-radius-pill);
+  background: var(--opor-color-surface-selected);
+  color: var(--opor-color-text);
+  font-size: var(--opor-font-size-2xs);
+  line-height: var(--opor-size-nav-item-count);
+  text-align: center;
+}
+
+// On the current item the fill is already surface-selected: the pill takes the surface colour and an edge to stand out
+:host([data-collapsed][data-current]) .count {
+  background: var(--opor-color-surface);
+  box-shadow: inset 0 0 0 var(--opor-border-width) var(--opor-color-border);
+}
+
+.opor-visually-hidden {
+  @include a11y.visually-hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host(.opor-nav-item),
+  .chevron {
+    transition: none;
+  }
+}
+
+// Forced colours drop the fill: the current item takes the system highlight
+@media (forced-colors: active) {
+  :host(.opor-nav-item[data-current]) {
+    background: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+
+  // A Highlight ring would vanish on the Highlight fill
+  :host(.opor-nav-item[data-current]:focus-visible) {
+    outline-color: HighlightText;
+  }
+}

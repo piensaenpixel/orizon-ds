@@ -1,0 +1,118 @@
+// Toaster: a short message at the bottom of the window, on the dark capsule of the color.toast.* tokens. The region
+// (.region, with the hidden live regions) is always there; the toast (.notice: not .toast, which Bootstrap hides) comes
+// and goes inside it. Tones (data-tone) colour the icon. It rises in and leaves faster (data-opor-leaving); reduced
+// motion turns both off.
+// Semantic tokens only.
+@use '../../internal/scss/a11y';
+
+:host(.opor-toaster) {
+  display: contents;
+}
+
+.region {
+  position: fixed;
+  inset-inline: 0;
+  bottom: var(--opor-toast-offset);
+  z-index: var(--opor-z-index-toast);
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.notice {
+  --_icon: var(--opor-color-toast-icon-green);
+
+  display: flex;
+  align-items: center;
+  gap: var(--opor-space-2);
+  max-width: calc(100% - 2 * var(--opor-space-4));
+  padding: var(--opor-space-2-5) var(--opor-space-3-5);
+  border-radius: var(--opor-radius);
+  background: var(--opor-color-toast-bg);
+  box-shadow: var(--opor-shadow-pop);
+  color: var(--opor-color-toast-text);
+  font-family: var(--opor-font-family-sans);
+  font-size: var(--opor-font-size-sm);
+  line-height: var(--opor-font-line-height-snug);
+  pointer-events: auto;
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--opor-motion-duration-slow) var(--opor-motion-easing-enter),
+    transform var(--opor-motion-duration-slow) var(--opor-motion-easing-enter);
+}
+
+@starting-style {
+  .notice {
+    opacity: 0;
+    transform: translateY(var(--opor-space-3)) scale(var(--opor-motion-press-scale));
+  }
+}
+
+// The toast that leaves sits over the next one while it fades
+.notice[data-opor-leaving] {
+  position: absolute;
+  opacity: 0;
+  transform: translateY(var(--opor-space-1-5));
+  transition-duration: var(--opor-motion-duration-exit);
+  transition-timing-function: var(--opor-motion-easing-exit);
+  pointer-events: none;
+}
+
+.notice[data-persistent] {
+  padding-inline-end: var(--opor-space-1-5);
+}
+
+.notice[data-tone='amber'] {
+  --_icon: var(--opor-color-toast-icon-amber);
+}
+
+.notice[data-tone='red'] {
+  --_icon: var(--opor-color-toast-icon-red);
+}
+
+.notice[data-tone='neutral'] {
+  --_icon: var(--opor-color-toast-icon-neutral);
+}
+
+.icon {
+  flex: none;
+  width: var(--opor-size-icon-md);
+  height: var(--opor-size-icon-md);
+  color: var(--_icon);
+  stroke-width: var(--opor-icon-stroke-strong);
+}
+
+.message {
+  min-width: 0;
+}
+
+// The action (Undo) and Dismiss are a Button and an IconButton with surface="inverse": only their place here
+.action {
+  flex: none;
+  margin-inline-start: var(--opor-space-2);
+}
+
+.dismiss {
+  margin-inline-start: var(--opor-space-0-5);
+}
+
+.opor-visually-hidden {
+  @include a11y.visually-hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notice {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .notice {
+    outline: var(--opor-border-width) solid CanvasText;
+  }
+
+  .action {
+    outline: var(--opor-border-width) solid ButtonText;
+  }
+}

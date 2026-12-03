@@ -1,0 +1,15 @@
+{
+  "icon": {
+    "$description": "Semantic icon tokens (light, the default theme). Components use only this layer.",
+    "stroke": {
+      "$value": "{primitive.stroke-width.1-75}",
+      "$type": "number",
+      "$description": "the stroke of a projected icon: each component sets it on its icon slot"
+    },
+    "stroke-strong": {
+      "$value": "{primitive.stroke-width.2}",
+      "$type": "number",
+      "$description": "icons next to medium or bold text (buttons, badges) and glyphs of 12px or less"
+    }
+  }
+}

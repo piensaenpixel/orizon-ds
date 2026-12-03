@@ -1,0 +1,69 @@
+{
+  "primitive": {
+    "duration": {
+      "$description": "Primitive motion: raw values only.",
+      "fast": {
+        "$value": "150ms",
+        "$type": "duration"
+      },
+      "base": {
+        "$value": "200ms",
+        "$type": "duration"
+      },
+      "slow": {
+        "$value": "260ms",
+        "$type": "duration"
+      },
+      "exit": {
+        "$value": "140ms",
+        "$type": "duration"
+      },
+      "spin": {
+        "$value": "900ms",
+        "$type": "duration",
+        "$description": "one turn of a spinner"
+      },
+      "spin-reduced": {
+        "$value": "2000ms",
+        "$type": "duration",
+        "$description": "one turn of a spinner with reduced motion"
+      },
+      "pulse": {
+        "$value": "1400ms",
+        "$type": "duration",
+        "$description": "one beat of a pulsing status dot"
+      }
+    },
+    "easing": {
+      "$description": "Primitive motion: raw values only.",
+      "out-quint": {
+        "$value": [
+          0.23,
+          1,
+          0.32,
+          1
+        ],
+        "$type": "cubicBezier"
+      },
+      "swap": {
+        "$value": [
+          0.2,
+          0,
+          0,
+          1
+        ],
+        "$type": "cubicBezier"
+      }
+    },
+    "scale": {
+      "25": {
+        "$value": 0.25,
+        "$type": "number"
+      },
+      "96": {
+        "$value": 0.96,
+        "$type": "number"
+      }
+    }
+  }
+}

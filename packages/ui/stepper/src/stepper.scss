@@ -1,0 +1,194 @@
+// Stepper: the steps of a wizard. Horizontal (the default): a row of pills above the content. Vertical: rows on the side
+// of a long wizard. The current step is filled, done steps get a green check; never a bar on the side.
+// Semantic tokens only; every value an orientation changes goes through a private property (--_name).
+@use '../../internal/scss/a11y';
+@use '../../internal/scss/reset';
+
+:host(.opor-stepper) {
+  // Horizontal (the default)
+  --_step-height: var(--opor-size-stepper-step);
+  --_step-pad: 0 var(--opor-space-2-5) 0 var(--opor-space-1-5);
+  --_step-radius: var(--opor-radius-pill);
+  --_step-gap: var(--opor-space-1-5);
+  --_marker: var(--opor-size-stepper-marker);
+  --_marker-font: var(--opor-font-size-2xs);
+  --_marker-family: var(--opor-font-family-sans);
+  --_fg-done: var(--opor-color-text-muted);
+  --_bg-hover: transparent;
+  --_bg-current: var(--opor-color-surface-hover);
+  --_ring-current: none;
+
+  display: block;
+  color: var(--opor-color-text);
+  font-family: var(--opor-font-family-sans);
+}
+
+:host(.opor-stepper[data-orientation='vertical']) {
+  --_step-height: var(--opor-size-stepper-step-vertical);
+  --_step-pad: 0 var(--opor-space-2);
+  --_step-radius: var(--opor-radius-item);
+  --_step-gap: var(--opor-space-2-5);
+  --_marker: var(--opor-size-stepper-marker-vertical);
+  --_marker-font: var(--opor-font-size-xs);
+  --_marker-family: var(--opor-font-family-mono);
+  --_fg-done: var(--opor-color-text-secondary);
+  --_bg-hover: var(--opor-color-surface-hover);
+  --_bg-current: var(--opor-color-surface);
+  --_ring-current: var(--opor-shadow-xs), 0 0 0 var(--opor-border-width) var(--opor-color-border-subtle);
+}
+
+.heading {
+  display: none;
+}
+
+:host([data-orientation='vertical']) .heading {
+  display: block;
+  margin: 0 0 var(--opor-space-2-5) var(--opor-space-2);
+  color: var(--opor-color-text-muted);
+  font-size: var(--opor-font-size-sm);
+}
+
+.list {
+  display: flex;
+  flex-flow: row wrap;
+  gap: var(--opor-space-1);
+  margin: 0 0 var(--opor-space-4);
+  padding: 0 0 var(--opor-space-3-5);
+  border-bottom: var(--opor-border-width) solid var(--opor-color-border-subtle);
+  list-style: none;
+}
+
+:host([data-orientation='vertical']) .list {
+  flex-flow: column nowrap;
+  gap: var(--opor-space-0-5);
+  margin: 0;
+  padding: 0;
+  border-bottom: 0;
+}
+
+.item {
+  display: flex;
+  margin: 0;
+}
+
+.step {
+  @include reset.native-control;
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--_step-gap);
+  height: var(--_step-height);
+  padding: var(--_step-pad);
+  border-radius: var(--_step-radius);
+  background: transparent;
+  color: var(--opor-color-text-muted);
+  font-size: var(--opor-font-size-sm);
+  font-weight: var(--opor-font-weight-regular);
+  line-height: var(--opor-font-line-height-tight);
+  text-align: start;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--opor-motion-duration-fast) ease,
+    color var(--opor-motion-duration-fast) ease;
+}
+
+:host([data-orientation='vertical']) .step {
+  width: 100%;
+  font-size: var(--opor-font-size-md);
+}
+
+.step[data-done] {
+  color: var(--_fg-done);
+}
+
+@media (hover: hover) {
+  .step:hover:not(:disabled):not([data-current]) {
+    background: var(--_bg-hover);
+    color: var(--opor-color-text);
+  }
+}
+
+.step[data-current] {
+  background: var(--_bg-current);
+  box-shadow: var(--_ring-current);
+  color: var(--opor-color-text);
+  font-weight: var(--opor-font-weight-medium);
+  cursor: default;
+}
+
+.step:disabled {
+  cursor: default;
+  opacity: var(--opor-opacity-disabled-control);
+}
+
+.step:focus-visible {
+  @include a11y.focus-ring;
+}
+
+// A row of a list: the ring goes inside, so the steps above and below never cover it
+:host([data-orientation='vertical']) .step:focus-visible {
+  @include a11y.focus-ring-inset;
+}
+
+.step:focus:not(:focus-visible) {
+  outline: 0;
+}
+
+.marker {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--_marker);
+  height: var(--_marker);
+  border-radius: var(--opor-radius-pill);
+  box-shadow: inset 0 0 0 var(--opor-border-width) var(--opor-color-border);
+  font-family: var(--_marker-family);
+  font-size: var(--_marker-font);
+  font-weight: var(--opor-font-weight-regular);
+  line-height: 1;
+}
+
+.step[data-current] .marker {
+  background: var(--opor-color-text);
+  box-shadow: none;
+  color: var(--opor-color-text-on-inverse);
+}
+
+.step[data-done] .marker {
+  background: var(--opor-color-success-bg);
+  box-shadow: none;
+  color: var(--opor-color-success-text);
+}
+
+.check {
+  width: var(--opor-size-stepper-icon);
+  height: var(--opor-size-stepper-icon);
+  stroke-width: var(--opor-icon-stroke-strong);
+}
+
+.opor-visually-hidden {
+  @include a11y.visually-hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .step {
+    transition: none;
+  }
+}
+
+// Forced colours drop box-shadow and backgrounds: the current step gets an outline, the markers a border
+@media (forced-colors: active) {
+  .step[data-current] {
+    outline: var(--opor-border-width) solid currentcolor;
+    outline-offset: calc(-1 * var(--opor-border-width));
+  }
+
+  .step[data-current]:focus-visible {
+    @include a11y.focus-ring;
+  }
+
+  .marker {
+    border: var(--opor-border-width) solid currentcolor;
+  }
+}

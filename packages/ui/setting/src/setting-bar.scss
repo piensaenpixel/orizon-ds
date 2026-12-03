@@ -1,0 +1,28 @@
+// SettingBar: a row of controls that wraps. Fields keep their natural width; a SearchInput grows into the room left.
+// Semantic tokens only.
+
+:host(.opor-setting-bar) {
+  display: block;
+  min-width: 0;
+  margin: 0;
+  padding: var(--opor-space-3) var(--opor-space-5);
+}
+
+.items {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--opor-space-2);
+  min-width: 0;
+}
+
+.items ::ng-deep > :is(.opor-input, .opor-select, .opor-preset-select, .opor-multi-select) {
+  flex: none;
+  width: auto;
+  max-width: 100%;
+}
+
+.items ::ng-deep > .opor-search-input {
+  flex: 1 1 var(--opor-size-setting-search-basis);
+  min-width: var(--opor-size-setting-search-min);
+}

@@ -58,17 +58,52 @@
 }
 
 // Focus: a 2px edge in the focus colour (half inside, half outside) and the soft halo beyond it. The transparent
-// outline is for forced colours (Windows contrast themes), which drop box-shadow but paint the outline.
-@mixin focus {
+// outline is for forced colours (Windows contrast themes), which drop box-shadow but paint the outline. `$extra` adds a
+// shadow the box keeps while focused (AiPrompt's AI shadow).
+@mixin focus($extra: null) {
   outline: var(--opor-focus-ring-width) solid transparent;
   outline-offset: 0;
-  box-shadow:
-    inset 0 0 0 var(--opor-border-width) var(--opor-color-focus-ring),
-    0 0 0 var(--opor-border-width) var(--opor-color-focus-ring),
-    0 0 0 calc(var(--opor-border-width) + var(--opor-focus-halo-width)) var(--opor-color-focus-halo);
+
+  @if $extra {
+    box-shadow:
+      inset 0 0 0 var(--opor-border-width) var(--opor-color-focus-ring),
+      0 0 0 var(--opor-border-width) var(--opor-color-focus-ring),
+      0 0 0 calc(var(--opor-border-width) + var(--opor-focus-halo-width)) var(--opor-color-focus-halo),
+      $extra;
+  } @else {
+    box-shadow:
+      inset 0 0 0 var(--opor-border-width) var(--opor-color-focus-ring),
+      0 0 0 var(--opor-border-width) var(--opor-color-focus-ring),
+      0 0 0 calc(var(--opor-border-width) + var(--opor-focus-halo-width)) var(--opor-color-focus-halo);
+  }
 }
 
 // Invalid (aria-invalid, from the Field's error or isInvalid): a thicker red edge. Use it only while not focused.
 @mixin invalid {
   --_edge: inset 0 0 0 var(--opor-border-width-selected) var(--opor-color-error);
+}
+
+// The error line under a field (Field, InlineEdit, AiPrompt): what is wrong in red with an alert icon, not colour
+// alone, in the sans face whatever the field's font. `$message` is the line, `$icon` its icon, centred on the first line
+// however many lines the message takes.
+@mixin error($message: '.error', $icon: '.error-icon') {
+  #{$message} {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--opor-space-1-5);
+    color: var(--opor-color-error-text);
+    font-family: var(--opor-font-family-sans);
+    font-size: var(--opor-font-size-sm);
+    font-weight: var(--opor-font-weight-regular);
+    line-height: var(--opor-font-line-height-snug);
+    letter-spacing: normal;
+  }
+
+  #{$icon} {
+    flex: none;
+    width: var(--opor-size-icon-md);
+    height: var(--opor-size-icon-md);
+    margin-block-start: calc((1lh - var(--opor-size-icon-md)) / 2);
+    stroke-width: var(--opor-icon-stroke-strong);
+  }
 }

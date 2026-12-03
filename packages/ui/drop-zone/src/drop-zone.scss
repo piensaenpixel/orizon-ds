@@ -1,0 +1,93 @@
+// DropZone: a dashed button to pick files or drop them on; the AI tint while files are over it ([data-over]). Semantic
+// tokens only.
+@use '../../internal/scss/a11y';
+@use '../../internal/scss/reset';
+
+:host(.opor-drop-zone) {
+  display: block;
+}
+
+.zone {
+  @include reset.native-control;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--opor-space-1-5);
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: var(--opor-space-6);
+  border: var(--opor-border-width) dashed var(--opor-color-border-strong);
+  border-radius: var(--opor-radius);
+  background: var(--opor-color-surface);
+  color: var(--opor-color-text);
+  font-size: var(--opor-font-size-md);
+  line-height: var(--opor-font-line-height);
+  text-align: center;
+  cursor: pointer;
+  transition:
+    border-color var(--opor-motion-duration-fast) ease,
+    background-color var(--opor-motion-duration-fast) ease;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+// The children never take the drag: moving over them is still over the zone
+.zone > * {
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .zone:hover:not(:disabled) {
+    border-color: var(--opor-color-border-heavy);
+  }
+}
+
+.zone:focus-visible {
+  @include a11y.focus-ring;
+}
+
+:host(.opor-drop-zone[data-over]) .zone {
+  border-color: var(--opor-color-ai);
+  background: var(--opor-color-ai-bg);
+}
+
+.zone:disabled {
+  cursor: default;
+  opacity: var(--opor-opacity-disabled-control);
+}
+
+.icon {
+  display: inline-flex;
+  width: var(--opor-size-icon-lg);
+  height: var(--opor-size-icon-lg);
+  color: var(--opor-color-text-muted);
+}
+
+:host(.opor-drop-zone[data-over]) .icon {
+  color: var(--opor-color-ai);
+}
+
+.icon ::ng-deep > svg {
+  width: 100%;
+  height: 100%;
+  stroke-width: var(--opor-icon-stroke);
+}
+
+.hint {
+  color: var(--opor-color-text-muted);
+  font-size: var(--opor-font-size-sm);
+}
+
+@media (forced-colors: active) {
+  .zone {
+    border-color: ButtonText;
+  }
+
+  :host(.opor-drop-zone[data-over]) .zone {
+    border-style: solid;
+    border-color: Highlight;
+  }
+}

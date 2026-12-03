@@ -1,0 +1,68 @@
+// BarTrend: a count over the last runs. Earlier runs are context (color.chart.series-soft: their values are written
+// above them); the last one, the current run, is the series colour. Semantic tokens only.
+@use '../../internal/scss/a11y';
+
+:host(.opor-bar-trend) {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--opor-space-2-5);
+  padding: 0 var(--opor-space-1);
+  font-family: var(--opor-font-family-sans);
+  line-height: var(--opor-font-line-height-snug);
+}
+
+.column {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--opor-space-1);
+  min-width: 0;
+}
+
+.value {
+  color: var(--opor-color-text);
+  font-family: var(--opor-font-family-mono);
+  font-size: var(--opor-font-size-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.bar {
+  width: 100%;
+  max-width: var(--opor-size-bar-trend-bar);
+  border-radius: var(--opor-radius-sm) var(--opor-radius-sm) 0 0;
+  background: var(--opor-color-chart-series-soft);
+}
+
+.column[data-current] .bar {
+  background: var(--opor-color-chart-series-1);
+}
+
+.column[data-current] .value {
+  font-weight: var(--opor-font-weight-medium);
+}
+
+.tick {
+  overflow: hidden;
+  max-width: 100%;
+  color: var(--opor-color-chart-axis-text);
+  font-size: var(--opor-font-size-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.opor-visually-hidden {
+  @include a11y.visually-hidden;
+}
+
+@media (forced-colors: active) {
+  .bar {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+
+  .column[data-current] .bar {
+    background: Highlight;
+  }
+}

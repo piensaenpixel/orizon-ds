@@ -1,5 +1,6 @@
 // Field: a label row, the control, an error and a hint, stacked. Semantic tokens only.
 @use '../../internal/scss/a11y';
+@use '../../internal/scss/field';
 
 :host(.opor-field) {
   display: flex;
@@ -47,24 +48,7 @@
 }
 
 // The message says what is wrong in red and with an icon, not colour alone
-.error {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--opor-space-1-5);
-  font-size: var(--opor-font-size-sm);
-  line-height: var(--opor-font-line-height-snug);
-  color: var(--opor-color-error-text);
-}
-
-.error-icon {
-  flex: none;
-  width: var(--opor-size-icon-md);
-  height: var(--opor-size-icon-md);
-
-  // Centred on the first line of the message, however many lines it takes
-  margin-block-start: calc((1lh - var(--opor-size-icon-md)) / 2);
-  stroke-width: var(--opor-icon-stroke-strong);
-}
+@include field.error;
 
 .opor-visually-hidden {
   @include a11y.visually-hidden;

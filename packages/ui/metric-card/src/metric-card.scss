@@ -1,0 +1,96 @@
+// MetricCard: a card of its own (surface.card) with a KPI figure (kpi.figure md), its delta (kpi.tone-text), an
+// optional PeerCompare line and the plot. Semantic tokens only.
+@use '../../internal/scss/a11y';
+@use '../../internal/scss/kpi';
+@use '../../internal/scss/surface';
+@use '../../internal/scss/chart';
+
+:host(.opor-metric-card) {
+  @include surface.card;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--opor-space-1);
+  box-sizing: border-box;
+  min-width: 0;
+  padding: var(--opor-space-3-5) var(--opor-space-4) var(--opor-space-2-5);
+  font-family: var(--opor-font-family-sans);
+  font-size: var(--opor-font-size-md);
+  line-height: var(--opor-font-line-height);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--opor-space-2);
+  min-height: var(--opor-size-icon-button-sm);
+}
+
+.title {
+  min-width: 0;
+  color: var(--opor-color-text-muted);
+  font-size: var(--opor-font-size-sm);
+  overflow-wrap: anywhere;
+}
+
+.more:dir(rtl) svg {
+  scale: -1 1;
+}
+
+.figure-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--opor-space-2);
+}
+
+.kpi-value {
+  @include kpi.figure(md);
+
+  color: var(--opor-color-text);
+  line-height: var(--opor-font-line-height-tight);
+}
+
+.delta {
+  color: var(--opor-color-text-muted);
+  font-size: var(--opor-font-size-sm);
+}
+
+@include kpi.tone-text('.delta');
+
+.opor-visually-hidden {
+  @include a11y.visually-hidden;
+}
+
+.peer {
+  margin-top: calc(-1 * var(--opor-space-1));
+}
+
+.plot {
+  position: relative;
+  display: grid;
+  place-items: stretch;
+  margin-top: var(--opor-space-1-5);
+  cursor: default;
+}
+
+.custom,
+.empty {
+  place-self: center;
+}
+
+.empty {
+  padding: var(--opor-space-0-5) var(--opor-space-2-5);
+  border: var(--opor-border-width) solid var(--opor-color-border-subtle);
+  border-radius: var(--opor-radius-pill);
+  background: var(--opor-color-surface);
+  color: var(--opor-color-text-muted);
+  font-size: var(--opor-font-size-sm);
+}
+
+@include chart.plot-svg('.plot-svg');
+@include chart.focus-layer('.chart-focus');
+@include chart.dot('.dot');
+@include chart.tip('.chart-tip');
+@include chart.bench-plot('.plot');

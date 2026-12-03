@@ -1,0 +1,157 @@
+// Histogram. Neutral bars are color.chart.neutral-strong (3:1); with a highlight the others step back to
+// color.chart.neutral (context: every value is in the hidden table) and the highlighted one is color.chart.current.
+// Tones mean something, and the meaning is also in the table or the image's name. Semantic tokens only.
+@use '../../internal/scss/chart';
+
+:host(.opor-histogram) {
+  display: block;
+  min-width: 0;
+  font-family: var(--opor-font-family-sans);
+  font-size: var(--opor-font-size-md);
+  line-height: var(--opor-font-line-height);
+}
+
+:host(.opor-histogram[data-size='sm']) {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+// Bars, axis, tooltip and keyboard all run left to right, in RTL too: the plot is drawn in physical coordinates, as
+// MetricCard and TimelineChart are
+.bars,
+.axis {
+  direction: ltr;
+}
+
+.bars {
+  position: relative;
+  border-bottom: var(--opor-border-width) solid var(--opor-color-chart-axis);
+  cursor: default;
+}
+
+.image,
+.bars.spark {
+  display: flex;
+  align-items: flex-end;
+  gap: min(var(--opor-space-1), 1%);
+  height: 100%;
+}
+
+.bars.spark {
+  display: inline-flex;
+  gap: var(--opor-border-width);
+  border-bottom: 0;
+}
+
+.slot {
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  min-width: var(--opor-border-width);
+  height: 100%;
+  border-radius: var(--opor-radius-sm) var(--opor-radius-sm) 0 0;
+}
+
+.slot[data-point] {
+  background: var(--opor-color-surface-hover);
+}
+
+.bar {
+  flex: 1;
+  min-width: var(--opor-border-width);
+  border-radius: var(--opor-radius-sm) var(--opor-radius-sm) 0 0;
+  background: var(--opor-color-chart-neutral-strong);
+}
+
+.spark .bar {
+  border-radius: var(--opor-border-width);
+}
+
+.bars[data-context] .bar[data-tone='neutral']:not([data-on]) {
+  background: var(--opor-color-chart-neutral);
+}
+
+.bar[data-tone='green'] {
+  background: var(--opor-color-status-ok);
+}
+
+.bar[data-tone='amber'] {
+  background: var(--opor-color-status-warn);
+}
+
+.bar[data-tone='red'] {
+  background: var(--opor-color-status-error);
+}
+
+.bar[data-tone='violet'] {
+  background: var(--opor-color-status-ai);
+}
+
+.bar[data-tone='blue'] {
+  background: var(--opor-color-chart-series-1);
+}
+
+.bar[data-on] {
+  background: var(--opor-color-chart-current);
+}
+
+.threshold {
+  position: absolute;
+  inset-inline: 0;
+  height: 0;
+  border-top: var(--opor-border-width) dashed var(--opor-color-chart-threshold);
+  box-shadow: 0 calc(-1 * var(--opor-border-width)) 0 var(--opor-color-chart-halo), 0 var(--opor-border-width) 0 var(--opor-color-chart-halo);
+  pointer-events: none;
+}
+
+.threshold[data-tone='amber'] {
+  border-top-color: var(--opor-color-chart-threshold-warning);
+}
+
+.threshold[data-tone='red'] {
+  border-top-color: var(--opor-color-chart-threshold-error);
+}
+
+.axis {
+  display: flex;
+  gap: min(var(--opor-space-1), 1%);
+  margin-top: var(--opor-space-1-5);
+  color: var(--opor-color-chart-axis-text);
+  font-size: var(--opor-font-size-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.axis span {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+@include chart.focus-layer('.chart-focus');
+@include chart.tip('.chart-tip');
+@include chart.bench-plot('.bars');
+@include chart.bench-plot('.axis');
+
+@media (forced-colors: active) {
+  .bar {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+
+  .bar[data-on] {
+    background: Highlight;
+  }
+
+  .slot[data-point] {
+    forced-color-adjust: none;
+    background: Canvas;
+    outline: var(--opor-border-width) solid Highlight;
+  }
+
+  .threshold {
+    forced-color-adjust: none;
+    border-top-color: CanvasText;
+  }
+}

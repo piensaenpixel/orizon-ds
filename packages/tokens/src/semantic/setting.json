@@ -1,0 +1,26 @@
+{
+  "size": {
+    "setting": {
+      "field": {
+        "$value": "{primitive.dimension.60}",
+        "$type": "dimension",
+        "$description": "SettingRow in a SettingGroup: one width for the field of every row (Input, Select), so the controls line up down the card (240px, as the prototype)"
+      },
+      "text-min": {
+        "$value": "{primitive.dimension.60}",
+        "$type": "dimension",
+        "$description": "SettingRow: the least width of the title and description; the control drops below when there is no room beside them (240px, as the prototype)"
+      },
+      "search-min": {
+        "$value": "{primitive.dimension.40}",
+        "$type": "dimension",
+        "$description": "SettingBar: the least width of a SearchInput, which grows to fill the room left (160px)"
+      },
+      "search-basis": {
+        "$value": "{primitive.dimension.50}",
+        "$type": "dimension",
+        "$description": "SettingBar: the starting width of a SearchInput before it grows (200px)"
+      }
+    }
+  }
+}

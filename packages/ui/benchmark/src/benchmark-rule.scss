@@ -1,0 +1,47 @@
+// BenchmarkRule: the dashed peers' line over a plot. The halo is a band of the surface a border width either side of
+// the dash, so the line is read against the surface even across bars and series. Semantic tokens only.
+
+:host(.opor-benchmark-rule) {
+  position: absolute;
+  inset-inline: 0;
+  z-index: var(--opor-z-index-raised);
+  display: block;
+  height: 0;
+  pointer-events: none;
+}
+
+.dash {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(-0.5 * var(--opor-size-chart-line) - var(--opor-border-width));
+  height: calc(var(--opor-size-chart-line) + 2 * var(--opor-border-width));
+  background: var(--opor-color-chart-halo);
+}
+
+.dash::after {
+  position: absolute;
+  inset-inline: 0;
+  top: var(--opor-border-width);
+  border-top: var(--opor-size-chart-line) dashed var(--opor-color-chart-benchmark);
+  content: '';
+}
+
+// :host() outranks IconButton's own host rule, whatever order the two stylesheets load in
+:host(.opor-benchmark-rule) .info {
+  position: absolute;
+  top: calc(-0.5 * var(--opor-size-icon-button-sm));
+  inset-inline-end: calc(-1 * var(--opor-size-chart-gutter) + var(--opor-space-0-5));
+  color: var(--opor-color-chart-benchmark-text);
+  pointer-events: auto;
+}
+
+@media (forced-colors: active) {
+  .dash {
+    forced-color-adjust: none;
+    background: Canvas;
+  }
+
+  .dash::after {
+    border-top-color: CanvasText;
+  }
+}

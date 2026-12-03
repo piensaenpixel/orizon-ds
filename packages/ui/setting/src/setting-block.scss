@@ -1,0 +1,7 @@
+// SettingBlock: free content with the padding of a SettingRow in a group. Semantic tokens only.
+
+:host(.opor-setting-block) {
+  display: block;
+  min-width: 0;
+  padding: var(--opor-space-4) var(--opor-space-5);
+}

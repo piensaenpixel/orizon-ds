@@ -1,12 +1,12 @@
 // Card: the base surface. Its edge is a shadow (shadow.card), its radius radius.card. The header and the footer are
 // separated by a hairline (color.card.divider). Semantic tokens only.
+@use '../../internal/scss/surface';
+
 :host(.opor-card) {
+  @include surface.card;
+
   display: block;
   box-sizing: border-box;
-  border-radius: var(--opor-radius-card);
-  background: var(--opor-color-card-bg);
-  box-shadow: var(--opor-shadow-card);
-  color: var(--opor-color-text);
   font-family: var(--opor-font-family-sans);
   font-size: var(--opor-font-size-md);
   line-height: var(--opor-font-line-height);
@@ -99,11 +99,4 @@
 
 .slot ::ng-deep > svg {
   stroke-width: var(--opor-icon-stroke);
-}
-
-// Forced colours drop the shadow edge: a border keeps the card's outline
-@media (forced-colors: active) {
-  :host(.opor-card) {
-    border: var(--opor-border-width) solid CanvasText;
-  }
 }

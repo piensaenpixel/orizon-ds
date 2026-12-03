@@ -13,6 +13,7 @@ export type OporButtonType = 'button' | 'submit' | 'reset';
  * - `loading` is the state to use while an action runs, rather than `disabled`: the control keeps focus and stays in
  *   the tab order, gets `aria-disabled="true"`, ignores activation (click, Enter, implicit form submission) and
  *   announces "Working…" and then "Done" in a polite live region (`OporAnnouncer`, strings from `OporI18n`).
+ *   `isSilent` leaves those two out when the component around the button says the state itself (AiPrompt).
  * - `disabled` is for an action that is not available at all. A `<button>` gets the native `disabled`. An `<a>` cannot
  *   be disabled natively: it gets `aria-disabled="true"`, leaves the tab order and ignores click, middle click and Enter.
  * - `isDisabledInteractive` with `disabled`: disabled but focusable. It keeps `aria-disabled="true"` and its place in
@@ -46,6 +47,8 @@ export class OporButtonPrimitive {
   /** With `disabled`: stays focusable (aria-disabled, in the tab order) and ignores activation. */
   readonly isDisabledInteractive = input(false, { transform: booleanAttribute });
   readonly type = input<OporButtonType>('button');
+  /** Does not announce "Working…" and "Done": the component around it says the state (AiPrompt's send button). */
+  readonly isSilent = input(false, { transform: booleanAttribute });
 
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly announcer = inject(OporAnnouncer);
@@ -73,6 +76,7 @@ export class OporButtonPrimitive {
       if (loading === wasLoading) return;
       wasLoading = loading;
       untracked(() => {
+        if (this.isSilent()) return;
         const messages = this.i18n.messages()[OPOR_BUTTON_MESSAGES];
         this.announcer.announce(loading ? messages.loading : messages.done, this.i18n.langAttribute(), this.host);
       });

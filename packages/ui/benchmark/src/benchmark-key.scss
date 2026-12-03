@@ -1,0 +1,15 @@
+// BenchmarkKey: a dashed swatch and its text. Semantic tokens only.
+@use 'swatch';
+
+:host(.opor-benchmark-key) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--opor-space-1-5);
+  color: var(--opor-color-chart-benchmark-text);
+  font-family: var(--opor-font-family-sans);
+  font-size: var(--opor-font-size-xs);
+  font-weight: var(--opor-font-weight-medium);
+  line-height: var(--opor-font-line-height-snug);
+}
+
+@include swatch.swatch('.swatch');

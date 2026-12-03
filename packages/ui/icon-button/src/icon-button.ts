@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, ElementRef, ViewEncapsulation, afte
 import { OporButtonPrimitive } from '@opor/primitives/button';
 import { oporDevWarn, type OporSide } from '@opor/primitives/core';
 import { OporIconButtonPrimitive } from '@opor/primitives/icon-button';
+import { OporIcon } from '@opor/ui/internal';
 import { OPOR_TOOLTIP_DELAY_MS, oporTooltip } from '@opor/ui/tooltip';
 
 /** Square 18, 24, 28 (default) or 32px, from the --opor-size-icon-button-* tokens; icons 12, 14, 16, 18px. */
@@ -37,6 +38,7 @@ export type OporIconButtonVariant = 'default' | 'boxed';
  */
 @Component({
   selector: 'button[opor-icon-button], a[opor-icon-button]',
+  imports: [OporIcon],
   exportAs: 'oporIconButton',
   hostDirectives: [
     { directive: OporButtonPrimitive, inputs: ['disabled', 'loading', 'type', 'isDisabledInteractive'] },
@@ -44,9 +46,7 @@ export type OporIconButtonVariant = 'default' | 'boxed';
   ],
   template: `
     @if (button.loading()) {
-      <svg class="spinner" data-opor-own viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-        <path d="M21 12a9 9 0 1 1-6.219-8.56" />
-      </svg>
+      <svg opor-icon name="loader" class="spinner" data-opor-own></svg>
     }
     <span class="slot" data-opor-own aria-hidden="true"><ng-content select="[slot=icon]" /></span>
   `,

@@ -1,0 +1,145 @@
+// TimelineChart: the plot with its event flags in two rows at the top, the tooltip under them and the axis labels below.
+// A flag is a tinted label in its tone; the event's dashed line runs from under the flags to the base (a data mark, not
+// a selection). Semantic tokens only.
+@use '../../internal/scss/a11y';
+@use '../../internal/scss/chart';
+
+:host(.opor-timeline-chart) {
+  --_flag-gap: var(--opor-space-1);
+
+  position: relative;
+  display: block;
+  min-width: 0;
+  font-family: var(--opor-font-family-sans);
+  font-size: var(--opor-font-size-md);
+  line-height: var(--opor-font-line-height);
+}
+
+.plot {
+  position: relative;
+  cursor: default;
+}
+
+.event {
+  stroke: var(--opor-color-status-ai);
+  stroke-width: var(--opor-border-width);
+  stroke-dasharray: var(--opor-size-chart-dash);
+}
+
+.event[data-tone='green'] {
+  stroke: var(--opor-color-status-ok);
+}
+
+.event[data-tone='red'] {
+  stroke: var(--opor-color-status-error);
+}
+
+.flag {
+  position: absolute;
+  top: 0;
+  z-index: var(--opor-z-index-raised);
+  box-sizing: border-box;
+  max-width: var(--opor-size-timeline-chart-flag-max);
+  height: var(--opor-size-timeline-chart-flag);
+  margin: 0;
+  padding: 0 var(--opor-space-2);
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--opor-radius-item);
+  background: var(--opor-color-ai-bg);
+  color: var(--opor-color-ai-text);
+  font: inherit;
+  font-size: var(--opor-font-size-xs);
+  font-weight: var(--opor-font-weight-medium);
+  line-height: var(--opor-size-timeline-chart-flag);
+  text-align: start;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  appearance: none;
+}
+
+.flag[data-row='2'] {
+  top: calc(var(--opor-size-timeline-chart-flag) + var(--_flag-gap));
+}
+
+.flag[data-flip] {
+  transform: translateX(-100%);
+}
+
+.flag[data-tone='green'] {
+  background: var(--opor-color-success-bg-tint);
+  color: var(--opor-color-success-text);
+}
+
+.flag[data-tone='red'] {
+  background: var(--opor-color-error-bg-tint);
+  color: var(--opor-color-error-text);
+}
+
+button.flag {
+  cursor: pointer;
+}
+
+button.flag:focus {
+  outline: none;
+}
+
+button.flag:focus-visible {
+  @include a11y.focus-ring;
+}
+
+@media (hover: hover) {
+  button.flag:hover {
+    text-decoration: underline;
+  }
+}
+
+// The tooltip goes under the rows of flags in use, so it never covers one
+.plot[data-flag-rows='1'] .chart-tip {
+  top: calc(var(--opor-size-timeline-chart-flag) + var(--opor-space-0-5));
+}
+
+.plot[data-flag-rows='2'] .chart-tip {
+  top: calc(2 * var(--opor-size-timeline-chart-flag) + var(--_flag-gap) + var(--opor-space-0-5));
+}
+
+.axis {
+  position: relative;
+  height: var(--opor-size-timeline-chart-axis);
+  margin-top: var(--opor-space-1);
+}
+
+.axis span {
+  position: absolute;
+  color: var(--opor-color-chart-axis-text);
+  font-size: var(--opor-font-size-xs);
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.axis span:first-child {
+  transform: none;
+}
+
+.axis span:last-child {
+  transform: translateX(-100%);
+}
+
+@include chart.plot-svg('.plot-svg');
+@include chart.focus-layer('.chart-focus');
+@include chart.dot('.dot');
+@include chart.tip('.chart-tip');
+@include chart.bench-plot('.plot');
+@include chart.bench-plot('.axis');
+
+@media (forced-colors: active) {
+  .event {
+    forced-color-adjust: none;
+    stroke: CanvasText;
+  }
+
+  .flag {
+    border: var(--opor-border-width) solid CanvasText;
+  }
+}

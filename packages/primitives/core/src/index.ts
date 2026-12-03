@@ -1,9 +1,9 @@
 // Behaviour shared by the primitives and the UI components. No styles, no templates.
-export { OporAnnouncer } from './announcer';
+export { OPOR_ANNOUNCE_DELAY_MS, OPOR_ANNOUNCE_HOLD_MS, OporAnnouncer } from './announcer';
 export { OporCheckedControl } from './checked-control';
 export { oporIdList, oporOptionalBoolean, oporOptionalNumber, oporSame, type OporCompareWith } from './coerce';
 export { oporDevWarn } from './dev';
-export { OPOR_TONES, oporWarnUnknownTone, type OporTone } from './tone';
+export { OPOR_TONES, OPOR_VALUE_TONES, oporWarnToneWithoutLabel, oporWarnUnknownTone, type OporTone, type OporValueTone } from './tone';
 export { OPOR_FIELD_CONTROL, type OporFieldControl, type OporFieldLabelling } from './field-control';
 export { oporFocus, oporFocusables, oporNextIndex, oporTabOut } from './focus';
 export { oporBlockWhileInactive } from './inactive';
@@ -38,7 +38,27 @@ export { OporPausableTimer } from './timer';
 export { OPOR_FOCUS_ACTION_SHORTCUT, oporIsShortcut, oporShortcut, type OporShortcutKeys } from './shortcut';
 export { OPOR_TOAST_MS, OPOR_TOAST_RESUME_MS, OporToastStack, type OporToast, type OporToastOptions, type OporToastTone } from './toast';
 export { OPOR_COPIED_MS, OPOR_COPY_MESSAGES, OporClipboard, oporCopied, type OporCopied } from './clipboard';
-export { OPOR_OVERLAY_MESSAGES, OPOR_SEARCH_MESSAGES, OPOR_TOAST_MESSAGES } from './messages';
+export { OPOR_CHART_MESSAGES, OPOR_OVERLAY_MESSAGES, OPOR_SEARCH_MESSAGES, OPOR_TOAST_MESSAGES } from './messages';
+export {
+  oporChartScale,
+  oporLinePath,
+  oporScaleY,
+  oporSeriesSummary,
+  oporSeriesTrend,
+  type OporChartFormat,
+  type OporChartPoint,
+  type OporChartScale,
+  type OporSeriesTrend,
+} from './chart';
+export {
+  OporChartFocusPrimitive,
+  oporChartPoint,
+  type OporChartPointOptions,
+  type OporChartPointState,
+  type OporChartSlider,
+} from './chart-point';
+export { oporFormatDate, oporFormatNumber, oporLocaleFormat, oporValueFormatter, type OporLocaleFormat } from './locale-format';
+export { oporIsCut, oporResize } from './resize';
 export { oporFormat, oporPlural } from './format';
 export { oporDownloadText } from './download';
 export { oporLayer, type OporLayer, type OporLayerConfig } from './layer';

@@ -1,0 +1,52 @@
+// CheckIcon: the result of one check. The shape says it (check, X, spinner, ring); the colour repeats it. Semantic
+// tokens only: the status colours reach 3:1 against the surface.
+@use '../../internal/scss/motion';
+
+:host(.opor-check-icon) {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: var(--opor-size-icon-lg);
+  height: var(--opor-size-icon-lg);
+  color: var(--opor-color-status-idle);
+  vertical-align: middle;
+}
+
+:host(.opor-check-icon[data-state='ok']) {
+  color: var(--opor-color-status-ok);
+}
+
+:host(.opor-check-icon[data-state='fail']) {
+  color: var(--opor-color-status-error);
+}
+
+svg {
+  width: 100%;
+  height: 100%;
+}
+
+.spinner {
+  stroke-width: var(--opor-icon-stroke-strong);
+}
+
+@include motion.spinner;
+
+// Not run yet: an empty ring, so it differs from the running spinner by shape too
+.ring {
+  width: var(--opor-size-dot-md);
+  height: var(--opor-size-dot-md);
+  border-radius: var(--opor-radius-pill);
+  box-shadow: inset 0 0 0 var(--opor-border-width-selected) currentcolor;
+}
+
+@media (forced-colors: active) {
+  :host(.opor-check-icon) {
+    color: CanvasText;
+  }
+
+  .ring {
+    forced-color-adjust: none;
+    box-shadow: none;
+    border: var(--opor-border-width-selected) solid CanvasText;
+  }
+}

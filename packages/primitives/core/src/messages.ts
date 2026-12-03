@@ -39,6 +39,30 @@ declare module '@opor/primitives/i18n' {
       resultsOne: string;
       resultsOther: string;
     };
+    chart: {
+      /** A chart, a table or a summary with no points. */
+      noData: string;
+      /** A series in words (`oporSeriesSummary`): `{last}` value and its `{label}`, `{low}`, `{high}` and the `{trend}` sentence. */
+      summary: string;
+      /** The trend sentence that ends the summary. */
+      trendUp: string;
+      trendDown: string;
+      trendFlat: string;
+      /** The name of the keyboard layer over a chart (`oporChartPoint`): `{name}` is the chart's name. */
+      readPoints: string;
+      /** The caption of a chart's hidden table: `{name}` is the chart's name. */
+      everyPoint: string;
+      /** The one name of the peers' average: the reference line, its key, the hidden text. */
+      peersAvg: string;
+      /** The text of a reference line: `{label}` (peersAvg or the page's own) and its `{value}` ("Peers avg 42 ms"). */
+      benchmark: string;
+      /** Who the peers are, after the line's text (`{group}`). */
+      comparedWith: string;
+      /** The value line of a tooltip over a chart with a benchmark: `{value}` and `{peers}`. */
+      youAndPeers: string;
+      /** The peers' value inside a point's spoken text ("Nov 3: 42 ms, peers 38 ms"). */
+      peersValue: string;
+    };
   }
 }
 
@@ -64,4 +88,39 @@ export const OPOR_OVERLAY_MESSAGES = oporDefineMessages('overlay', {
 export const OPOR_SEARCH_MESSAGES = oporDefineMessages('search', {
   en: { label: 'Search', placeholder: 'Search…', clear: 'Clear search', noResults: 'No results', labelFor: 'Search {name}', noMatches: 'No matches for “{query}”', resultsOne: '1 result', resultsOther: '{count} results' },
   es: { label: 'Buscar', placeholder: 'Buscar…', clear: 'Borrar la búsqueda', noResults: 'Sin resultados', labelFor: 'Buscar {name}', noMatches: 'Sin resultados para «{query}»', resultsOne: '1 resultado', resultsOther: '{count} resultados' },
+});
+
+/**
+ * The chart strings shared by every chart (MetricCard, TimelineChart, Histogram, the benchmark pieces) and by
+ * `oporSeriesSummary` and `oporChartPoint`. A chart's own strings go in its own `messages.ts`.
+ */
+export const OPOR_CHART_MESSAGES = oporDefineMessages('chart', {
+  en: {
+    noData: 'No data',
+    summary: 'Last {last} ({label}). Lowest {low}, highest {high}. {trend}.',
+    trendUp: 'Trending up',
+    trendDown: 'Trending down',
+    trendFlat: 'Flat',
+    readPoints: '{name}: read each point',
+    everyPoint: '{name}, every point',
+    peersAvg: 'Peers avg',
+    benchmark: '{label} {value}',
+    comparedWith: 'Compared with {group}',
+    youAndPeers: 'You {value} · Peers {peers}',
+    peersValue: 'peers {value}',
+  },
+  es: {
+    noData: 'Sin datos',
+    summary: 'Último {last} ({label}). Mínimo {low}, máximo {high}. {trend}.',
+    trendUp: 'Tendencia al alza',
+    trendDown: 'Tendencia a la baja',
+    trendFlat: 'Estable',
+    readPoints: '{name}: recorre cada punto',
+    everyPoint: '{name}, todos los puntos',
+    peersAvg: 'Media del grupo',
+    benchmark: '{label} {value}',
+    comparedWith: 'Comparado con {group}',
+    youAndPeers: 'Tú {value} · Grupo {peers}',
+    peersValue: 'grupo {value}',
+  },
 });

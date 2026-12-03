@@ -1,0 +1,28 @@
+{
+  "size": {
+    "benchmark": {
+      "swatch": {
+        "$value": "{primitive.dimension.4}",
+        "$type": "dimension",
+        "$description": "the dashed swatch of the peers' line in BenchmarkKey and PeerNote (16px)"
+      }
+    },
+    "peer-compare": {
+      "track": {
+        "$value": "{primitive.dimension.55}",
+        "$type": "dimension",
+        "$description": "PeerCompare: the widest its track gets (220px, as the prototype)"
+      },
+      "bar": {
+        "$value": "{primitive.dimension.1-5}",
+        "$type": "dimension",
+        "$description": "PeerCompare: the height of the track (6px)"
+      },
+      "tick": {
+        "$value": "{primitive.dimension.3-5}",
+        "$type": "dimension",
+        "$description": "PeerCompare: the height of the peers' tick across the track (14px)"
+      }
+    }
+  }
+}

@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, ElementRef, ViewEncapsulation, booleanAttribute, inject, input, viewChild } from '@angular/core';
 import { OporStepListItemPrimitive, OporStepListPrimitive } from '@opor/primitives/step-list';
-import { oporTextOf } from '@opor/ui/internal';
+import { OporIcon, oporTextOf } from '@opor/ui/internal';
 
 /** `compact`: a run inside a card. `divided`: padded rows with lines between them, when the list is the whole card. */
 export type OporStepListVariant = 'compact' | 'divided';
@@ -56,6 +56,7 @@ export class OporStepList {
  */
 @Component({
   selector: 'opor-step-list-item',
+  imports: [OporIcon],
   exportAs: 'oporStepListItem',
   hostDirectives: [{ directive: OporStepListItemPrimitive, inputs: ['status', 'statusLabel'] }],
   template: `
@@ -65,7 +66,7 @@ export class OporStepList {
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
         }
         @case ('running') {
-          <svg class="spinner" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-6.219-8.56" /></svg>
+          <svg opor-icon name="loader" class="spinner"></svg>
         }
         @case ('error') {
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">

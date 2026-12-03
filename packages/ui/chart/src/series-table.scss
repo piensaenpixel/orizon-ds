@@ -1,0 +1,6 @@
+// SeriesTable: the host is visually hidden (a table ignores a 1px height, so the table itself cannot be).
+@use '../../internal/scss/a11y';
+
+:host(.opor-series-table) {
+  @include a11y.visually-hidden;
+}

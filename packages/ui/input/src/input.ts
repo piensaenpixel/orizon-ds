@@ -4,8 +4,11 @@ import { OporInputPrimitive } from '@opor/primitives/input';
 /** Height 24, 28, 32 (default) or 36px: the field sizes (--opor-size-field-*), shared with Select and Button. */
 export type OporInputSize = 'xs' | 'sm' | 'md' | 'lg';
 
-/** `default`, a field; `inline`, a short value typed inside a sentence (PresetSelect's free field). */
-export type OporInputVariant = 'default' | 'inline';
+/**
+ * `default`, a field; `inline`, a short value typed inside a sentence (PresetSelect's free field); `bare`, a word edited
+ * where it is read, in the text's own font (InlineEdit's name).
+ */
+export type OporInputVariant = 'default' | 'inline' | 'bare';
 
 /**
  * Input: a text field on a native `<input>` (or `<textarea>` for several lines), so reactive and template forms work
@@ -16,6 +19,8 @@ export type OporInputVariant = 'default' | 'inline';
  * - `isMono` for SQL, identifiers and numbers.
  * - `variant="inline"`: a short value inside a sentence, as tall as an inline Select and on its wash, centred; give
  *   it a width (`[style.width.ch]`).
+ * - `variant="bare"`: the same wash in the font and size of the text around it, as tall as the text and starting where
+ *   it starts; for a name edited in place (InlineEdit uses it).
  * - Wrap it in `opor-field` for a label, a hint and an error. Outside a Field, `isInvalid` sets aria-invalid and give it
  *   an `aria-label`.
  *
@@ -37,7 +42,7 @@ export type OporInputVariant = 'default' | 'inline';
     '[attr.size]': 'null',
     '[attr.data-size]': 'size()',
     '[attr.data-mono]': 'isMono() ? "" : null',
-    '[attr.data-variant]': 'variant() === "inline" ? "inline" : null',
+    '[attr.data-variant]': 'variant() === "default" ? null : variant()',
   },
 })
 export class OporInput {

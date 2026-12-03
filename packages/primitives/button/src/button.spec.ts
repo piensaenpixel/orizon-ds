@@ -177,7 +177,7 @@ describe('OporButtonPrimitive', () => {
       TestBed.inject(OporI18n).locale.set('es');
       host.loading.set(false);
       fixture.detectChanges();
-      jest.advanceTimersByTime(150);
+      jest.advanceTimersByTime(600);
       expect(announcer.text).toBe('Listo');
       const region = document.querySelector('[aria-live="polite"]');
       expect(region?.getAttribute('lang')).toBe('es');

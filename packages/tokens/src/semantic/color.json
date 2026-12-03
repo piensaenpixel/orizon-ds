@@ -361,6 +361,81 @@
         "$value": "{primitive.color.slate.900}",
         "$type": "color",
         "$description": "the second neutral series when two are compared (stacked bars, two lines): 12.4:1 on white, 3.8:1 against --opor-color-chart-neutral-strong. Stacked segments also leave a 2px gap between them"
+      },
+      "series-1": {
+        "$value": "{color.info.default}",
+        "$type": "color",
+        "$description": "the first series (the data line of MetricCard and TimelineChart, a data bar): the informative blue-green, 3.9:1 on white"
+      },
+      "series-2": {
+        "$value": "{color.chart.neutral-deep}",
+        "$type": "color",
+        "$description": "a second series compared with the first (a legend names both, and each line or bar is also told apart by its shape or position)"
+      },
+      "series-3": {
+        "$value": "{color.chart.neutral-strong}",
+        "$type": "color",
+        "$description": "a third series; more than three means a table, not a chart"
+      },
+      "series-soft": {
+        "$value": "color-mix(in srgb, {color.chart.series-1} 55%, transparent)",
+        "$type": "color",
+        "$description": "earlier runs next to the current one (BarTrend): context, whose values are written above each bar"
+      },
+      "grid": {
+        "$value": "{color.border.subtle}",
+        "$type": "color",
+        "$description": "horizontal grid lines: context only, never the only way to read a value"
+      },
+      "axis": {
+        "$value": "{color.border.strong}",
+        "$type": "color",
+        "$description": "the baseline of bars and the axis line: 3:1 on the surface"
+      },
+      "axis-text": {
+        "$value": "{color.text.muted}",
+        "$type": "color",
+        "$description": "axis labels and ticks"
+      },
+      "cursor": {
+        "$value": "{color.border.medium}",
+        "$type": "color",
+        "$description": "the vertical rule under the pointer or the keyboard point"
+      },
+      "point-fill": {
+        "$value": "{color.surface.default}",
+        "$type": "color",
+        "$description": "the inside of the hovered point; its ring is the series colour"
+      },
+      "halo": {
+        "$value": "{color.surface.default}",
+        "$type": "color",
+        "$description": "the 1px band either side of a reference line (benchmark, threshold), so it reads over bars and lines"
+      },
+      "threshold": {
+        "$value": "{color.border.strong}",
+        "$type": "color",
+        "$description": "a dashed threshold line with no meaning of its own"
+      },
+      "threshold-warning": {
+        "$value": "{color.status.warn}",
+        "$type": "color",
+        "$description": "a threshold that needs attention (bars at or over it take the same colour, and the table says \"over\")"
+      },
+      "threshold-error": {
+        "$value": "{color.error.default}",
+        "$type": "color",
+        "$description": "a threshold that means broken"
+      },
+      "track": {
+        "$value": "{color.surface.selected}",
+        "$type": "color",
+        "$description": "the empty track of a small bar (PeerCompare)"
+      },
+      "track-value": {
+        "$value": "{color.text.muted}",
+        "$type": "color",
+        "$description": "your value on that track; the peers' tick is --opor-color-chart-benchmark"
       }
     },
     "code": {

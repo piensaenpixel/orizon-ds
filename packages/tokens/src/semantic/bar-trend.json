@@ -1,0 +1,11 @@
+{
+  "size": {
+    "bar-trend": {
+      "bar": {
+        "$value": "{primitive.dimension.9}",
+        "$type": "dimension",
+        "$description": "BarTrend: the widest a bar gets (36px); narrower when the row is full"
+      }
+    }
+  }
+}

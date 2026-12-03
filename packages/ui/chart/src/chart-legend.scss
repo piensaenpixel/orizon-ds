@@ -1,0 +1,59 @@
+// ChartLegend: a row of keys. A key's colour is the series token picked by its `series` (data-series), through --_key;
+// its shape says which kind of mark it is. Semantic tokens only.
+@use 'series';
+
+:host(.opor-chart-legend) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--opor-space-1) var(--opor-space-3-5);
+  margin-top: var(--opor-space-2);
+  color: var(--opor-color-chart-axis-text);
+  font-family: var(--opor-font-family-sans);
+  font-size: var(--opor-font-size-sm);
+  line-height: var(--opor-font-line-height-snug);
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--opor-space-1-5);
+}
+
+.key {
+  --_key: var(--opor-color-chart-series-1);
+
+  flex: none;
+  box-sizing: border-box;
+  width: var(--opor-size-chart-legend-key);
+  height: var(--opor-size-chart-legend-key);
+  border-radius: var(--opor-radius-sm);
+  background: var(--_key);
+}
+
+@include series.colors('.key', '', '--_key');
+
+.key[data-shape='line'] {
+  width: var(--opor-size-icon-md);
+  height: var(--opor-space-0-5);
+  border-radius: var(--opor-space-0-5);
+}
+
+.key[data-shape='dashed'] {
+  width: var(--opor-size-icon-md);
+  height: 0;
+  border-top: var(--opor-size-chart-line) dashed var(--_key);
+  border-radius: 0;
+  background: none;
+}
+
+@media (forced-colors: active) {
+  .key {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+
+  .key[data-shape='dashed'] {
+    border-top-color: CanvasText;
+    background: none;
+  }
+}

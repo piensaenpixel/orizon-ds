@@ -1,0 +1,71 @@
+// SettingRow: the title and description, and the control on the end side; the control drops below when there is no
+// room. In a SettingGroup it takes a row's padding and its field the shared width; hasCard frames it on its own.
+// Semantic tokens only.
+@use '../../internal/scss/surface';
+
+:host(.opor-setting-row) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--opor-space-4);
+  box-sizing: border-box;
+  min-width: 0;
+  color: var(--opor-color-text);
+  font-family: var(--opor-font-family-sans);
+  font-size: var(--opor-font-size-md);
+  line-height: var(--opor-font-line-height);
+}
+
+:host(.opor-setting-row[data-card]) {
+  @include surface.card;
+
+  padding: var(--opor-space-3-5) var(--opor-space-4);
+}
+
+:host(.opor-setting-row[data-in-group]) {
+  align-items: center;
+  padding: var(--opor-space-4) var(--opor-space-5);
+}
+
+.text {
+  display: flex;
+  flex: 1 1 var(--opor-size-setting-text-min);
+  flex-direction: column;
+  gap: var(--opor-space-0-5);
+  min-width: 0;
+}
+
+.title {
+  margin: 0;
+  color: var(--opor-color-text);
+  font-weight: var(--opor-font-weight-medium);
+}
+
+.description {
+  color: var(--opor-color-text-muted);
+  font-size: var(--opor-font-size-sm);
+  line-height: var(--opor-font-line-height-relaxed);
+}
+
+.toggle,
+.control {
+  flex: none;
+  max-width: 100%;
+}
+
+.control {
+  display: flex;
+  align-items: center;
+  gap: var(--opor-space-2);
+}
+
+.control:empty {
+  display: none;
+}
+
+// One width for the field of every row in a group, so the controls line up down the card
+:host(.opor-setting-row[data-in-group]) .control ::ng-deep > :is(.opor-input, .opor-select, .opor-preset-select, .opor-multi-select) {
+  width: var(--opor-size-setting-field);
+  max-width: 100%;
+}

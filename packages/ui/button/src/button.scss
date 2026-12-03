@@ -265,6 +265,7 @@
   flex: none;
   width: var(--_icon);
   height: var(--_icon);
+  stroke-width: var(--opor-icon-stroke-strong);
 }
 
 @include motion.spinner;

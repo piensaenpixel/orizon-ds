@@ -1,0 +1,71 @@
+// PeerCompare: the comparison line (green better, amber worse, neutral in line, always said in words) and its optional
+// track. Semantic tokens only.
+@use '../../internal/scss/a11y';
+@use '../../internal/scss/kpi';
+
+:host(.opor-peer-compare) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--opor-space-1-5);
+  min-width: 0;
+  font-family: var(--opor-font-family-sans);
+}
+
+.line {
+  align-self: flex-start;
+  border-radius: var(--opor-radius-sm);
+  color: var(--opor-color-text-muted);
+  font-size: var(--opor-font-size-sm);
+  line-height: var(--opor-font-line-height-relaxed);
+}
+
+@include kpi.tone-text('.line');
+
+.line[data-has-group] {
+  cursor: help;
+  text-decoration: underline dotted;
+  text-underline-offset: var(--opor-space-0-5);
+}
+
+.opor-visually-hidden {
+  @include a11y.visually-hidden;
+}
+
+.track {
+  position: relative;
+  display: block;
+  max-width: var(--opor-size-peer-compare-track);
+  height: var(--opor-size-peer-compare-bar);
+  border-radius: var(--opor-radius-pill);
+  background: var(--opor-color-chart-track);
+}
+
+.you {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  border-radius: inherit;
+  background: var(--opor-color-chart-track-value);
+}
+
+.tick {
+  position: absolute;
+  top: calc(0.5 * (var(--opor-size-peer-compare-bar) - var(--opor-size-peer-compare-tick)));
+  width: var(--opor-space-0-5);
+  height: var(--opor-size-peer-compare-tick);
+  margin-inline-start: calc(-0.5 * var(--opor-space-0-5));
+  border-radius: var(--opor-border-width);
+  background: var(--opor-color-chart-benchmark);
+}
+
+@media (forced-colors: active) {
+  .track {
+    border: var(--opor-border-width) solid CanvasText;
+  }
+
+  .you,
+  .tick {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+}

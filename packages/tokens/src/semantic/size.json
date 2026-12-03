@@ -223,6 +223,33 @@
         "$type": "dimension",
         "$description": "the glow around the lit lamp"
       }
+    },
+    "chart": {
+      "point": {
+        "$value": "{primitive.dimension.2}",
+        "$type": "dimension",
+        "$description": "the hovered point of a line (8px), a surface dot with a 2px ring"
+      },
+      "legend-key": {
+        "$value": "{primitive.dimension.2-5}",
+        "$type": "dimension",
+        "$description": "a legend's square key (10px); a line key is this wide and 2px tall"
+      },
+      "gutter": {
+        "$value": "{primitive.dimension.7}",
+        "$type": "dimension",
+        "$description": "the space a plot gives up on its end side for the benchmark's Info button (28px)"
+      },
+      "line": {
+        "$value": "{primitive.dimension.0-375}",
+        "$type": "dimension",
+        "$description": "a series line and a reference line (1.5px), round caps and joins, not scaled with the svg"
+      },
+      "dash": {
+        "$value": "{primitive.dimension.0-75}",
+        "$type": "dimension",
+        "$description": "the dash and gap of a dashed chart line (cursor, event lines): stroke-dasharray, 3px"
+      }
     }
   }
 }

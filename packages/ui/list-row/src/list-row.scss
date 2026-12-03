@@ -1,0 +1,315 @@
+// ListRow: a whole row that opens something (.entry is a button or a link) or only shows something (a div). Selected and
+// current rows (data-on) get a background, a medium title and a check: never a bar on the start side. A control in [slot=end] sits beside the row, never inside it. Semantic tokens only.
+@use '../../internal/scss/a11y';
+@use '../../internal/scss/reset';
+
+:host(.opor-list-row) {
+  display: block;
+  min-width: 0;
+  border-radius: var(--opor-radius-item);
+  color: var(--opor-color-text);
+  font-family: var(--opor-font-family-sans);
+  font-size: var(--opor-font-size-md);
+  line-height: var(--opor-font-line-height-snug);
+}
+
+// A row with a control beside it: the row and the control share a line (the control drops below when there is no room)
+:host(.opor-list-row[data-has-end]:not([data-kind='static'])) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--opor-space-2);
+  padding-inline-end: var(--opor-space-2-5);
+}
+
+:host(.opor-list-row[data-has-end]:not([data-kind='static'])) > .entry {
+  flex: 1 1 var(--opor-size-list-row-row-min);
+  min-width: 0;
+}
+
+.entry {
+  @include reset.native-control;
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--opor-space-2-5);
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--opor-size-list-row-height);
+  padding: var(--opor-space-2) var(--opor-space-2-5);
+  border-radius: var(--opor-radius-item);
+  background: transparent;
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: background-color var(--opor-motion-duration-fast) ease;
+
+  &:focus-visible {
+    @include a11y.focus-ring-inset;
+  }
+
+  &:disabled,
+  &[aria-disabled='true'] {
+    opacity: var(--opor-opacity-disabled-control);
+    cursor: default;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+// A link under a global reset (Bootstrap colours and underlines a:hover): the row keeps its own colour
+a.entry,
+a.entry:hover {
+  color: inherit;
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .entry:hover:not(:disabled):not([aria-disabled='true']) {
+    background: var(--opor-color-surface-hover);
+  }
+
+  .entry:hover:not(:disabled):not([aria-disabled='true']) .chevron {
+    color: var(--opor-color-text-muted);
+  }
+}
+
+:host(.opor-list-row[data-kind='static']) .entry {
+  cursor: default;
+}
+
+:host(.opor-list-row[data-kind='static']) .entry:hover {
+  background: transparent;
+}
+
+:host(.opor-list-row[data-on]) .entry,
+:host(.opor-list-row[data-on]) .entry:hover {
+  background: var(--opor-color-surface-selected);
+  color: var(--opor-color-text);
+}
+
+.start {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  color: var(--opor-color-text-muted);
+}
+
+.start:empty {
+  display: none;
+}
+
+.start ::ng-deep > svg {
+  width: var(--opor-size-icon-md);
+  height: var(--opor-size-icon-md);
+  stroke-width: var(--opor-icon-stroke);
+}
+
+:host(.opor-list-row[data-tone='green']) .start {
+  color: var(--opor-color-success-text);
+}
+
+:host(.opor-list-row[data-tone='amber']) .start {
+  color: var(--opor-color-warning-text);
+}
+
+:host(.opor-list-row[data-tone='red']) .start {
+  color: var(--opor-color-error-text);
+}
+
+:host(.opor-list-row[data-tone='violet']) .start {
+  color: var(--opor-color-ai-text);
+}
+
+:host(.opor-list-row[data-tone='blue']) .start {
+  color: var(--opor-color-info-text);
+}
+
+// The tile: the icon on a tinted square, the wash of its tone
+:host(.opor-list-row[data-tile]) .start {
+  width: var(--opor-size-list-row-tile);
+  height: var(--opor-size-list-row-tile);
+  border-radius: var(--opor-radius);
+  background: var(--opor-color-neutral-bg-tint);
+}
+
+:host(.opor-list-row[data-tile][data-tone='green']) .start {
+  background: var(--opor-color-success-bg-tint);
+}
+
+:host(.opor-list-row[data-tile][data-tone='amber']) .start {
+  background: var(--opor-color-warning-bg-tint);
+}
+
+:host(.opor-list-row[data-tile][data-tone='red']) .start {
+  background: var(--opor-color-error-bg-tint);
+}
+
+:host(.opor-list-row[data-tile][data-tone='violet']) .start {
+  background: var(--opor-color-ai-bg);
+}
+
+:host(.opor-list-row[data-tile][data-tone='blue']) .start {
+  background: var(--opor-color-info-bg-tint);
+}
+
+// The text keeps a least width: when meta, the end or the chevron do not fit beside it, they drop to a line of their own
+.main {
+  display: flex;
+  flex: 1 1 var(--opor-size-list-row-text-min);
+  flex-direction: column;
+  gap: var(--opor-border-width);
+  min-width: 0;
+}
+
+.title {
+  overflow: hidden;
+  font-weight: var(--opor-font-weight-medium);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.description {
+  overflow: hidden;
+  color: var(--opor-color-text-muted);
+  font-size: var(--opor-font-size-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:host(.opor-list-row[data-mono]) .title {
+  font-family: var(--opor-font-family-mono);
+  font-size: var(--opor-font-size-sm);
+}
+
+// Rows that can be picked, and dense rows, keep a regular title until they are picked or current
+:host(.opor-list-row[data-selectable]) .title,
+:host(.opor-list-row[data-size='sm']) .title {
+  font-weight: var(--opor-font-weight-regular);
+}
+
+:host(.opor-list-row[data-on]) .title {
+  font-weight: var(--opor-font-weight-medium);
+}
+
+.meta {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 55%;
+  margin-inline-start: auto;
+  color: var(--opor-color-text-muted);
+  font-size: var(--opor-font-size-sm);
+  line-height: var(--opor-font-line-height-relaxed);
+  text-align: end;
+  overflow-wrap: anywhere;
+}
+
+.meta-slot,
+.end {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--opor-space-1-5);
+}
+
+.meta-slot:empty,
+.end:empty {
+  display: none;
+}
+
+.chevron,
+.check {
+  flex: none;
+  width: var(--opor-size-icon-md);
+  height: var(--opor-size-icon-md);
+}
+
+.chevron {
+  color: var(--opor-color-text-faint);
+}
+
+.check {
+  color: var(--opor-color-text);
+}
+
+:host(.opor-list-row:dir(rtl)) .chevron {
+  transform: scaleX(-1);
+}
+
+// Wrapped (isWrapped, or a phone): title and description break into lines and everything aligns to the top
+:host(.opor-list-row[data-wrapped]) .entry {
+  align-items: flex-start;
+}
+
+:host(.opor-list-row[data-wrapped]) .title,
+:host(.opor-list-row[data-wrapped]) .description {
+  overflow: visible;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+:host(.opor-list-row[data-wrapped]) .title {
+  font-weight: var(--opor-font-weight-regular);
+  line-height: var(--opor-font-line-height-relaxed);
+}
+
+:host(.opor-list-row[data-wrapped][data-on]) .title {
+  font-weight: var(--opor-font-weight-medium);
+}
+
+:host(.opor-list-row[data-wrapped]) .end {
+  align-self: center;
+}
+
+// Dense: a picker list
+:host(.opor-list-row[data-size='sm']) .entry {
+  min-height: var(--opor-size-list-row-height-sm);
+  padding-block: 0;
+  font-size: var(--opor-font-size-sm);
+}
+
+// Divided: a hairline between rows, square corners, a little taller
+:host(.opor-list-row[data-list='divided']) {
+  border-radius: 0;
+}
+
+:host(.opor-list-row[data-list='divided']:not(:first-child)) {
+  border-top: var(--opor-border-width) solid var(--opor-color-border-subtle);
+}
+
+:host(.opor-list-row[data-list='divided']) .entry {
+  min-height: var(--opor-size-list-row-height-divided);
+  border-radius: 0;
+}
+
+// Boxed: each row in a frame of its own (the row with its control share one frame)
+:host(.opor-list-row[data-list='boxed']) {
+  border-radius: var(--opor-radius);
+  box-shadow: inset 0 0 0 var(--opor-border-width) var(--opor-color-border-subtle);
+}
+
+:host(.opor-list-row[data-list='boxed']) .entry {
+  border-radius: var(--opor-radius);
+}
+
+.opor-visually-hidden {
+  @include a11y.visually-hidden;
+}
+
+// Forced colours: the state is the entry's border (transparent there, from reset.native-control), so the outline stays
+// the focus ring's alone
+@media (forced-colors: active) {
+  :host(.opor-list-row[data-on]) .entry {
+    border-color: ButtonText;
+  }
+
+  :host(.opor-list-row[data-list='boxed']) {
+    border: var(--opor-border-width) solid CanvasText;
+  }
+}

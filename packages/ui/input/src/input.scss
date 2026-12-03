@@ -49,7 +49,8 @@
 @include field.sizes('.opor-input');
 
 // Inline: a short value inside a sentence, as tall as an inline Select, on its wash, centred
-:host(.opor-input[data-variant='inline']) {
+:host(.opor-input[data-variant='inline']),
+:host(.opor-input[data-variant='bare']) {
   display: inline-block;
   width: auto;
   height: var(--opor-size-field-xs);
@@ -62,9 +63,23 @@
 }
 
 // A tight ring on the wash, as an inline Select: no halo that would push into the words around it
-:host(.opor-input[data-variant='inline']:focus) {
+:host(.opor-input[data-variant='inline']:focus),
+:host(.opor-input[data-variant='bare']:focus) {
   outline: var(--opor-border-width-selected) solid var(--opor-color-focus-ring);
   box-shadow: var(--_edge);
+}
+
+// Bare: a word edited where it is read (InlineEdit's name). The wash and ring of inline, in the text's own font and
+// size, as tall as the text, with the text where it was (the padding pulled back by the margin)
+:host(.opor-input[data-variant='bare']) {
+  box-sizing: content-box;
+  max-width: 100%;
+  height: auto;
+  min-height: var(--opor-size-field-xs);
+  margin: 0 calc(-1 * var(--opor-space-1));
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: start;
 }
 
 // Several lines: the height follows rows, the padding goes all round

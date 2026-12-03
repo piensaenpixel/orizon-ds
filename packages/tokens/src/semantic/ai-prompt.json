@@ -1,0 +1,41 @@
+{
+  "color": {
+    "ai-prompt": {
+      "edge": {
+        "$value": "color-mix(in srgb, {color.ai.default} 62%, {color.surface.default})",
+        "$type": "color",
+        "$description": "AiPrompt variant ai: the edge of the box at rest, the AI colour that still reads as a field (3:1 on the surface)"
+      },
+      "send": {
+        "$value": "{color.ai.default}",
+        "$type": "color",
+        "$description": "AiPrompt variant ai: the round send button"
+      },
+      "send-text": {
+        "$value": "{color.surface.default}",
+        "$type": "color",
+        "$description": "AiPrompt variant ai: the arrow on the send button"
+      },
+      "send-hover": {
+        "$value": "color-mix(in srgb, {color.ai.default} 85%, {color.surface.default})",
+        "$type": "color",
+        "$description": "AiPrompt variant ai: the send button on hover"
+      },
+      "send-default": {
+        "$value": "{color.text.default}",
+        "$type": "color",
+        "$description": "AiPrompt variant default: the round send button in inverse ink, as the prototype's .ds-prompt-send (the accent equals the AI colour in light, so it would read as AI)"
+      },
+      "send-default-text": {
+        "$value": "{color.text.on-inverse}",
+        "$type": "color",
+        "$description": "AiPrompt variant default: the arrow on the send button"
+      },
+      "send-default-hover": {
+        "$value": "color-mix(in srgb, {color.text.default} 82%, {color.surface.default})",
+        "$type": "color",
+        "$description": "AiPrompt variant default: the send button on hover"
+      }
+    }
+  }
+}

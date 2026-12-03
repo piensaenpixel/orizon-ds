@@ -1,0 +1,17 @@
+// The colour of each chart series (`OporChartSeries`): 1 (the default), 2, 3, the peers' benchmark and the soft context
+// series. `colors($before, $after, $property)` writes `#{$before}[data-series='…']#{$after} { $property: token }`, so
+// LineArea (on its host) and ChartLegend (on each key) pick the same token for the same series.
+$series: (
+  '2': var(--opor-color-chart-series-2),
+  '3': var(--opor-color-chart-series-3),
+  'benchmark': var(--opor-color-chart-benchmark),
+  'soft': var(--opor-color-chart-series-soft),
+);
+
+@mixin colors($before, $after, $property) {
+  @each $name, $token in $series {
+    #{$before}[data-series='#{$name}']#{$after} {
+      #{$property}: $token;
+    }
+  }
+}

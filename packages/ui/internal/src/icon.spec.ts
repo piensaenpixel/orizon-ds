@@ -32,4 +32,16 @@ describe('OporIcon', () => {
     expect(down.querySelector('path')?.getAttribute('d')).toBe('m6 9 6 6 6-6');
     expect(search.querySelector('circle')).not.toBeNull();
   });
+
+  it('draws the spinner arc and the icons batch 4 needs', async () => {
+    @Component({
+      imports: [OporIcon],
+      template: `<svg opor-icon name="loader"></svg><svg opor-icon name="pencil"></svg><svg opor-icon name="upload"></svg><svg opor-icon name="arrow-up"></svg><svg opor-icon name="sparkles"></svg>`,
+    })
+    class Batch4 {}
+    const fixture = TestBed.createComponent(Batch4);
+    await fixture.whenStable();
+    const counts = Array.from((fixture.nativeElement as HTMLElement).querySelectorAll('svg')).map((svg) => svg.querySelectorAll('path').length);
+    expect(counts).toEqual([1, 2, 3, 2, 5]);
+  });
 });

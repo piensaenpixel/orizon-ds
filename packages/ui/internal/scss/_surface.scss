@@ -1,0 +1,14 @@
+// Surfaces shared by the @opor/ui components. Semantic tokens only.
+
+// The card surface: Card, and a component that is a card of its own (MetricCard, the Stat card). The edge is a shadow
+// (shadow.card), so under forced colours, which drop box-shadow, it takes a border in the system colour instead.
+@mixin card {
+  border-radius: var(--opor-radius-card);
+  background: var(--opor-color-card-bg);
+  box-shadow: var(--opor-shadow-card);
+  color: var(--opor-color-text);
+
+  @media (forced-colors: active) {
+    border: var(--opor-border-width) solid CanvasText;
+  }
+}

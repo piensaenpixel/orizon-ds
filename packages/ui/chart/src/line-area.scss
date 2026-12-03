@@ -1,0 +1,40 @@
+// LineArea: a series line over its gradient, on an svg <g>. The colour is the series token picked by `series`
+// (data-series), through --_color. Semantic tokens only.
+@use 'series';
+
+:host(.opor-line-area) {
+  --_color: var(--opor-color-chart-series-1);
+}
+
+@include series.colors(':host(.opor-line-area', ')', '--_color');
+
+.line {
+  fill: none;
+  stroke: var(--_color);
+  stroke-width: var(--opor-size-chart-line);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.stop {
+  stop-color: var(--_color);
+}
+
+.top {
+  stop-opacity: var(--opor-opacity-chart-area);
+}
+
+.bottom {
+  stop-opacity: 0;
+}
+
+@media (forced-colors: active) {
+  .line {
+    forced-color-adjust: none;
+    stroke: CanvasText;
+  }
+
+  .area {
+    display: none;
+  }
+}

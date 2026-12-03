@@ -1,0 +1,128 @@
+// ChatMessage: one turn of the conversation. The assistant speaks at the start on the AI tint, the person at the end on
+// grey; the corner nearest the speaker is sharper. Semantic tokens only.
+@use '../../internal/scss/a11y';
+
+:host(.opor-chat-message) {
+  --_tail: var(--opor-radius-chat-tail);
+  --_round: var(--opor-radius-md);
+
+  display: block;
+  align-self: flex-start;
+  max-width: 92%;
+  padding: var(--opor-space-2) var(--opor-space-2-5);
+  border-radius: var(--_round) var(--_round) var(--_round) var(--_tail);
+  background: var(--opor-color-chat-assistant-bg);
+  color: var(--opor-color-text);
+  font-size: var(--opor-font-size-md);
+  line-height: var(--opor-font-line-height);
+  overflow-wrap: anywhere;
+  animation: opor-chat-in var(--opor-motion-duration-base) var(--opor-motion-easing-enter);
+}
+
+:host(.opor-chat-message[data-from='user']) {
+  align-self: flex-end;
+  max-width: 85%;
+  border-radius: var(--_round) var(--_round) var(--_tail) var(--_round);
+  background: var(--opor-color-chat-user-bg);
+}
+
+// Right to left: the sharp corner follows the speaker's side
+:host(.opor-chat-message:dir(rtl)) {
+  border-radius: var(--_round) var(--_round) var(--_tail) var(--_round);
+}
+
+:host(.opor-chat-message[data-from='user']:dir(rtl)) {
+  border-radius: var(--_round) var(--_round) var(--_round) var(--_tail);
+}
+
+.opor-visually-hidden {
+  @include a11y.visually-hidden;
+}
+
+.tag {
+  margin-bottom: var(--opor-space-1);
+}
+
+.tag:empty {
+  display: none;
+}
+
+// Paragraphs in the text: no outer margins, one gap between them
+.text ::ng-deep > p {
+  margin: 0;
+}
+
+.text ::ng-deep > p + p {
+  margin-top: var(--opor-space-2);
+}
+
+.code {
+  margin-top: var(--opor-space-2);
+}
+
+.dots {
+  display: flex;
+  gap: var(--opor-space-1);
+  padding: var(--opor-space-1) 0;
+}
+
+.dot {
+  width: var(--opor-size-chat-dot);
+  height: var(--opor-size-chat-dot);
+  border-radius: var(--opor-radius-pill);
+  background: var(--opor-color-chat-dot);
+  animation: opor-chat-dot var(--opor-motion-duration-pulse) ease infinite;
+}
+
+.dot:nth-child(2) {
+  animation-delay: calc(var(--opor-motion-duration-pulse) * 0.15);
+}
+
+.dot:nth-child(3) {
+  animation-delay: calc(var(--opor-motion-duration-pulse) * 0.3);
+}
+
+@keyframes opor-chat-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--opor-space-1-5));
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes opor-chat-dot {
+  0%,
+  80%,
+  100% {
+    opacity: var(--opor-opacity-pulse);
+  }
+
+  40% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host(.opor-chat-message) {
+    animation: none;
+  }
+
+  .dot {
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  :host(.opor-chat-message) {
+    border: var(--opor-border-width) solid CanvasText;
+  }
+
+  .dot {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+}

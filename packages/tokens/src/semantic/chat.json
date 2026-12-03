@@ -1,0 +1,37 @@
+{
+  "color": {
+    "chat": {
+      "assistant-bg": {
+        "$value": "{color.ai.bg}",
+        "$type": "color",
+        "$description": "ChatMessage from the assistant: the AI tint behind its text"
+      },
+      "user-bg": {
+        "$value": "{color.neutral.bg-tint}",
+        "$type": "color",
+        "$description": "ChatMessage from the person: a grey wash behind its text"
+      },
+      "dot": {
+        "$value": "{color.ai.default}",
+        "$type": "color",
+        "$description": "ChatMessage isThinking: the assistant's three dots"
+      }
+    }
+  },
+  "size": {
+    "chat": {
+      "dot": {
+        "$value": "{primitive.dimension.1-25}",
+        "$type": "dimension",
+        "$description": "ChatMessage isThinking: each of the three dots, 5px"
+      }
+    }
+  },
+  "radius": {
+    "chat-tail": {
+      "$value": "{primitive.dimension.0-5}",
+      "$type": "dimension",
+      "$description": "ChatMessage: the radius of the corner that points at who said it, 2px"
+    }
+  }
+}

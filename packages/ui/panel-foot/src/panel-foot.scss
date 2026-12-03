@@ -1,0 +1,36 @@
+// PanelFoot: the start and the actions of a footer row, spread to both ends; it wraps on a narrow surface. Semantic
+// tokens only.
+@use '../../internal/scss/a11y';
+
+:host(.opor-panel-foot) {
+  display: flex;
+  flex: 1 1 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--opor-space-2);
+  min-width: 0;
+  min-height: var(--opor-size-control-sm);
+  border-radius: var(--opor-radius-sm);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--opor-space-2);
+  margin-inline-start: auto;
+}
+
+.actions:empty {
+  display: none;
+}
+
+// Swapping: it takes focus only when its content replaced the focused control
+:host(.opor-panel-foot:focus) {
+  outline: none;
+}
+
+:host(.opor-panel-foot:focus-visible) {
+  @include a11y.focus-ring;
+}

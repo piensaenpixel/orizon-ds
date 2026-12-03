@@ -1,0 +1,75 @@
+// SettingGroup: a heading over one card (surface.card) whose children are split by hairlines (color.card.divider).
+// Semantic tokens only.
+@use '../../internal/scss/surface';
+
+:host(.opor-setting-group) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--opor-space-3);
+  min-width: 0;
+  color: var(--opor-color-text);
+  font-family: var(--opor-font-family-sans);
+  font-size: var(--opor-font-size-md);
+  line-height: var(--opor-font-line-height);
+}
+
+.head {
+  display: none;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--opor-space-4);
+}
+
+.head[data-shown] {
+  display: flex;
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--opor-space-1);
+  min-width: 0;
+}
+
+.title {
+  margin: 0;
+  color: var(--opor-color-text);
+  font-family: inherit;
+  font-size: var(--opor-font-size-lg);
+  font-weight: var(--opor-font-weight-semibold);
+  line-height: var(--opor-font-line-height-snug);
+  overflow-wrap: anywhere;
+}
+
+.description {
+  margin: 0;
+  color: var(--opor-color-text-muted);
+  font-size: var(--opor-font-size-sm);
+  line-height: var(--opor-font-line-height-relaxed);
+}
+
+.actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--opor-space-2);
+}
+
+.actions:empty {
+  display: none;
+}
+
+.surface {
+  @include surface.card;
+
+  overflow: hidden;
+}
+
+// A hairline between the children of the card
+.surface ::ng-deep > * + * {
+  border-top: var(--opor-border-width) solid var(--opor-color-card-divider);
+
+  @media (forced-colors: active) {
+    border-top-color: CanvasText;
+  }
+}

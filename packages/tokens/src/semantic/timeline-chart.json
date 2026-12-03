@@ -1,0 +1,21 @@
+{
+  "size": {
+    "timeline-chart": {
+      "flag": {
+        "$value": "{primitive.dimension.6}",
+        "$type": "dimension",
+        "$description": "TimelineChart: the height of an event flag (24px); flags sit in two rows above the plot"
+      },
+      "flag-max": {
+        "$value": "{primitive.dimension.55}",
+        "$type": "dimension",
+        "$description": "TimelineChart: the widest a flag gets (220px, as the prototype); a longer label is cut and shows whole in a tooltip"
+      },
+      "axis": {
+        "$value": "{primitive.dimension.4-5}",
+        "$type": "dimension",
+        "$description": "TimelineChart: the height of the axis labels under the plot (18px)"
+      }
+    }
+  }
+}

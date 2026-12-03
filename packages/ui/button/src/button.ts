@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, ElementRef, ViewEncapsulation, booleanAttribute, computed, inject, input } from '@angular/core';
 import { OporButtonPrimitive } from '@opor/primitives/button';
-import { oporHasContent } from '@opor/ui/internal';
+import { OporIcon, oporHasContent } from '@opor/ui/internal';
 
 /** primary (one per surface), secondary (the default), ghost (dense areas), ai and ai-cta (actions of the agent), danger (the one destructive confirmation). */
 export type OporButtonVariant = 'primary' | 'secondary' | 'ghost' | 'ai' | 'ai-cta' | 'danger';
@@ -18,7 +18,8 @@ export type OporButtonSurface = 'default' | 'tint' | 'inverse';
  * - `isDanger` on ghost or secondary writes it in the destructive colour, for an action that deletes or cuts off a
  *   service without a confirmation ("Stop sending"). Never for Cancel or Close. Ignored on other variants.
  * - `loading` while an action runs (prefer it to `disabled`): a spinner instead of the start icon, the button keeps focus,
- *   ignores clicks and announces "Working…" and then "Done" (OporButtonPrimitive, strings from OporI18n).
+ *   ignores clicks and announces "Working…" and then "Done" (OporButtonPrimitive, strings from OporI18n). `isSilent`
+ *   leaves the announcements to the component around it.
  * - `disabled` for an action that is not available: native on a `<button>`; on an `<a>`, aria-disabled and out of the
  *   tab order.
  * - `type` is "button" unless you pass "submit". `isStatic` drops the press scale.
@@ -32,13 +33,12 @@ export type OporButtonSurface = 'default' | 'tint' | 'inverse';
  */
 @Component({
   selector: 'button[opor-button], a[opor-button]',
+  imports: [OporIcon],
   exportAs: 'oporButton',
-  hostDirectives: [{ directive: OporButtonPrimitive, inputs: ['disabled', 'loading', 'type', 'isDisabledInteractive'] }],
+  hostDirectives: [{ directive: OporButtonPrimitive, inputs: ['disabled', 'loading', 'type', 'isDisabledInteractive', 'isSilent'] }],
   template: `
     @if (primitive.loading()) {
-      <svg class="spinner" data-opor-own viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-        <path d="M21 12a9 9 0 1 1-6.219-8.56" />
-      </svg>
+      <svg opor-icon name="loader" class="spinner" data-opor-own></svg>
     }
     <span class="slot slot-start" data-opor-own aria-hidden="true"><ng-content select="[slot=icon-start]" /></span>
     <ng-content />

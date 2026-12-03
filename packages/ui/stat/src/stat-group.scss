@@ -1,0 +1,8 @@
+// StatGroup: Stats side by side in --_cols columns (the component sets two on a phone). Semantic tokens only.
+
+:host(.opor-stat-group) {
+  display: grid;
+  grid-template-columns: repeat(var(--_cols, 4), minmax(0, 1fr));
+  gap: var(--opor-space-2);
+  min-width: 0;
+}

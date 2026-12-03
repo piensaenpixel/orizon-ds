@@ -1,0 +1,255 @@
+// AiPrompt: a text field and its send button in one box. The box is the field box (field.edge, field.focus,
+// field.invalid); variant ai changes only its edge and adds the AI shadow. Semantic tokens only.
+@use '../../internal/scss/a11y';
+@use '../../internal/scss/field';
+@use '../../internal/scss/motion';
+@use '../../internal/scss/reset';
+
+:host(.opor-ai-prompt) {
+  // Size md (the default)
+  --_line: var(--opor-size-control-md);
+  --_font: var(--opor-font-size-base);
+  --_font-mono: var(--opor-font-size-md);
+  --_send: var(--opor-size-control-sm);
+  --_send-icon: var(--opor-size-icon-md);
+  --_box-radius: var(--opor-radius-lg);
+  --_pad-block: var(--opor-space-2);
+  --_pad-start: var(--opor-space-3-5);
+  --_pad-end: var(--opor-space-2);
+  --_gap: var(--opor-space-2-5);
+
+  display: block;
+  min-width: 0;
+  color: var(--opor-color-text);
+  font-family: var(--opor-font-family-sans);
+  font-size: var(--opor-font-size-md);
+  line-height: var(--opor-font-line-height);
+  text-align: start;
+}
+
+:host(.opor-ai-prompt[data-size='sm']) {
+  --_line: var(--opor-size-control-sm);
+  --_font: var(--opor-font-size-md);
+  --_font-mono: var(--opor-font-size-sm);
+  --_send: var(--opor-size-icon-button-sm);
+  --_send-icon: var(--opor-size-icon-sm);
+  --_box-radius: var(--opor-radius);
+  --_pad-block: var(--opor-space-1);
+  --_pad-start: var(--opor-space-2-5);
+  --_pad-end: var(--opor-space-1-5);
+  --_gap: var(--opor-space-2);
+}
+
+.box {
+  @include field.edge;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--opor-space-2);
+  padding-block: var(--_pad-block);
+  padding-inline: var(--_pad-start) var(--_pad-end);
+  border-radius: var(--_box-radius);
+}
+
+// Variant ai: the AI edge (3:1 on the surface, so it still reads as a field) and its soft shadow
+:host(.opor-ai-prompt[data-variant='ai']) .box {
+  --_edge: inset 0 0 0 var(--opor-border-width) var(--opor-color-ai-prompt-edge);
+
+  box-shadow: var(--_edge), var(--opor-shadow-ai);
+}
+
+// Focus anywhere in the box (the field, the button, a slot): the field focus ring; variant ai keeps its soft shadow
+.box:focus-within {
+  @include field.focus;
+}
+
+:host(.opor-ai-prompt[data-variant='ai']) .box:focus-within {
+  @include field.focus(var(--opor-shadow-ai));
+}
+
+// Invalid (aria-invalid on the field, from `error`, `isInvalid` or the Field's error): the red edge until it has focus
+:host(.opor-ai-prompt) .box:has(.field[aria-invalid='true']):not(:focus-within) {
+  @include field.invalid;
+
+  box-shadow: var(--_edge);
+}
+
+.header:empty,
+.start:empty,
+.icon:empty {
+  display: none;
+}
+
+.line {
+  display: flex;
+  align-items: center;
+  gap: var(--_gap);
+  min-height: var(--_line);
+}
+
+.start {
+  display: flex;
+  flex: none;
+  align-items: center;
+}
+
+.icon {
+  display: inline-flex;
+  flex: none;
+  width: var(--_send-icon);
+  height: var(--_send-icon);
+  color: var(--opor-color-text-muted);
+}
+
+:host(.opor-ai-prompt[data-variant='ai']) .icon {
+  color: var(--opor-color-ai);
+}
+
+// The icon goes on one line only; on several lines the field has the box to itself
+:host(.opor-ai-prompt[data-multiline]) .icon {
+  display: none;
+}
+
+.icon ::ng-deep > svg {
+  width: 100%;
+  height: 100%;
+  stroke-width: var(--opor-icon-stroke);
+}
+
+.field {
+  @include reset.native-control;
+
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  outline: 0;
+  background: none;
+  color: var(--opor-color-text);
+  font-size: var(--_font);
+  line-height: var(--opor-font-line-height-tight);
+
+  // The box shows the focus; forced colours keep a system edge on the box instead
+  @media (forced-colors: active) {
+    border: 0;
+  }
+}
+
+.field::placeholder {
+  color: var(--opor-color-text-faint);
+  opacity: 1;
+}
+
+.field:disabled {
+  cursor: default;
+}
+
+:host(.opor-ai-prompt[data-mono]) .field {
+  font-family: var(--opor-font-family-mono);
+  font-size: var(--_font-mono);
+}
+
+textarea.field {
+  padding-top: var(--opor-space-1);
+  line-height: var(--opor-font-line-height);
+  resize: none;
+}
+
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--opor-space-2);
+}
+
+.hint {
+  color: var(--opor-color-text-muted);
+  font-size: var(--opor-font-size-sm);
+}
+
+// The round send button: inverse ink (variant default, as the prototype), or the AI colour on variant ai
+.send {
+  @include reset.native-control;
+
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: var(--_send);
+  height: var(--_send);
+  padding: 0;
+  border-radius: var(--opor-radius-pill);
+  background: var(--opor-color-ai-prompt-send-default);
+  color: var(--opor-color-ai-prompt-send-default-text);
+  cursor: pointer;
+  transition:
+    background-color var(--opor-motion-duration-fast) ease,
+    opacity var(--opor-motion-duration-fast) ease;
+}
+
+:host(.opor-ai-prompt[data-variant='ai']) .send {
+  background: var(--opor-color-ai-prompt-send);
+  color: var(--opor-color-ai-prompt-send-text);
+}
+
+@media (hover: hover) {
+  .send:hover:not(:disabled):not([aria-disabled='true']) {
+    background: var(--opor-color-ai-prompt-send-default-hover);
+  }
+
+  :host(.opor-ai-prompt[data-variant='ai']) .send:hover:not(:disabled):not([aria-disabled='true']) {
+    background: var(--opor-color-ai-prompt-send-hover);
+  }
+}
+
+.send:focus-visible {
+  @include a11y.focus-ring;
+}
+
+.send:disabled {
+  cursor: default;
+}
+
+// A disabled prompt fades as a whole: the button does not fade a second time
+:host(.opor-ai-prompt:not([data-disabled])) .send:disabled {
+  opacity: var(--opor-opacity-disabled);
+}
+
+.send[data-loading] {
+  cursor: progress;
+}
+
+.send svg {
+  width: var(--_send-icon);
+  height: var(--_send-icon);
+  stroke-width: var(--opor-icon-stroke-strong);
+}
+
+@include motion.spinner;
+
+.opor-visually-hidden {
+  @include a11y.visually-hidden;
+}
+
+@include field.error('.message', '.message svg');
+
+.message {
+  margin-top: var(--opor-space-1-5);
+}
+
+:host(.opor-ai-prompt[data-disabled]) .box {
+  opacity: var(--opor-opacity-disabled-control);
+}
+
+@media (forced-colors: active) {
+  .box {
+    border: var(--opor-border-width) solid CanvasText;
+  }
+
+  .box:focus-within {
+    outline: var(--opor-focus-ring-width) solid Highlight;
+  }
+
+  .send {
+    border-color: ButtonText;
+  }
+}

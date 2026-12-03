@@ -16,14 +16,20 @@ export type OporIconName =
   | 'external-link'
   | 'chevron-down'
   | 'chevron-right'
-  | 'search';
+  | 'search'
+  | 'loader'
+  | 'pencil'
+  | 'upload'
+  | 'arrow-up'
+  | 'sparkles';
 
 /**
  * One icon drawn by a component (a check, an X, a warning triangle…), so each path lives in one place. Put it on an
  * `<svg>`: `<svg opor-icon name="check" class="check"></svg>`. The svg gets the viewBox, the stroke and `aria-hidden`; its
  * size, stroke width and colour come from the component's styles (or a `stroke-width` attribute on the svg).
  * Internal: icons a person adds come from their own set (lucide) through a slot. A chevron that points at the end side
- * (`chevron-right`) mirrors in right-to-left with `:dir(rtl) { scale: -1 1; }` in the component.
+ * (`chevron-right`) mirrors in right-to-left with `:dir(rtl) { scale: -1 1; }` in the component. `loader` is the
+ * spinner's arc: give the svg the `motion.spinner` mixin's class.
  */
 @Component({
   selector: 'svg[opor-icon]',
@@ -87,6 +93,31 @@ export type OporIconName =
         <svg:path d="M15 3h6v6" />
         <svg:path d="M10 14 21 3" />
         <svg:path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+      }
+      @case ('loader') {
+        <svg:path d="M21 12a9 9 0 1 1-6.219-8.56" />
+      }
+      @case ('pencil') {
+        <svg:path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" />
+        <svg:path d="m15 5 4 4" />
+      }
+      @case ('upload') {
+        <svg:path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+        <svg:path d="m17 8-5-5-5 5" />
+        <svg:path d="M12 3v12" />
+      }
+      @case ('arrow-up') {
+        <svg:path d="m5 12 7-7 7 7" />
+        <svg:path d="M12 19V5" />
+      }
+      @case ('sparkles') {
+        <svg:path
+          d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"
+        />
+        <svg:path d="M20 3v4" />
+        <svg:path d="M22 5h-4" />
+        <svg:path d="M4 17v2" />
+        <svg:path d="M5 18H3" />
       }
       @case ('download') {
         <svg:path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />

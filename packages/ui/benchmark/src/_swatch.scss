@@ -1,0 +1,15 @@
+// The dashed swatch of the peers' line, shared by BenchmarkKey and PeerNote. Semantic tokens only.
+@mixin swatch($selector) {
+  #{$selector} {
+    flex: none;
+    width: var(--opor-size-benchmark-swatch);
+    height: 0;
+    border-top: var(--opor-size-chart-line) dashed var(--opor-color-chart-benchmark);
+  }
+
+  @media (forced-colors: active) {
+    #{$selector} {
+      border-top-color: CanvasText;
+    }
+  }
+}

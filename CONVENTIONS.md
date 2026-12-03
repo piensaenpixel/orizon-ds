@@ -82,8 +82,9 @@ Nx enforces the direction with `@nx/enforce-module-boundaries` on the project ta
 - Tones come in two families. Labels and states name a **colour**: `OporTone` in `@opor/primitives/core`
   (`green | amber | red | violet | blue | neutral`), and each component takes the subset it draws (Badge and Status
   all six, `OporToastTone` green, amber, red and neutral). Badge and Status default to `neutral`. Messages name an
-  **intent**: Callout's `info | warning | success | danger`. A tone outside the set warns in development
-  (`oporWarnUnknownTone`), never falls back silently.
+  **intent**: Callout's `info | warning | success | danger`. A **value** (a number, a delta, a comparison) takes
+  `OporValueTone` (`green | amber | red | neutral`) with `toneLabel`, the meaning in words. A tone outside the set
+  warns in development (`oporWarnUnknownTone`), never falls back silently.
 - Local size types are fine where a component only has two (`md | sm` on Callout, StatusDot, HealthLight); there is no
   shared size type.
 
@@ -187,11 +188,15 @@ Versions: `primitives` and `ui` are a fixed release group (they always share a v
 
 | Home | What goes there | Today |
 |---|---|---|
-| `@opor/primitives/core` | Behaviour shared by primitives and UI: ids, focus, keyboard, overlays, layers, motion timing, forms, announcements, dev warnings | `OporIdGenerator`, `oporId`, `oporFocusables`, `oporFocus`, `oporTabOut`, `oporNextIndex`, `oporDevWarn`, `OporAnnouncer`, `OporOverlay`, `oporConnectedPositions`, `oporAnchored`, `oporTrigger`, `oporLayer`, `oporExit`, `oporPresence`, `oporReducedMotion`, `OporCheckedControl` (on/off controls: Toggle, Checkbox), `OporSingleChoice` (one value out of several: Select, RadioGroup), `OporRovingChoice` (a radio group of buttons with a roving Tab stop: OptionGroup, Segmented), `OporPausableTimer`, `oporShortcut` and `OPOR_FOCUS_ACTION_SHORTCUT` (Alt+Shift+T), `OporToastStack` (the toast queue: one at a time, timeouts, pause, Undo), `OporClipboard` and `oporCopied` (copy and the "Copied" state, strings in the `copy` i18n group), `oporDownloadText`, `oporLandmark`, `oporOwnInModal`, `oporOptionItems`, `OPOR_FIELD_CONTROL`, `oporIdList`, `oporOptionalBoolean`, `oporOptionalNumber`, `oporSame`, `OporTone` and `OPOR_TONES` (the tone family of Badge, Status and Toast), `oporWarnUnknownTone` (dev warning for a tone outside a component's set), `oporBlockWhileInactive` (stops clicks on a disabled-but-focusable control), `oporInDocumentOrder` and `oporHasCount` (ordering and counting projected children), and for batch 3 (see "Batch 3"): `oporDialog`, `oporIsSheet` and `oporSheetDrag`, `oporReplaceFocus`, `oporScrollStop`, `OPOR_SECTION_LEVEL` / `oporSectionLevel` / `[oporSectionLevel]`, `OporTypeahead`, `oporRovingFocus`, `oporTwoWay`, `OporOpenState`, `oporFormat` and `oporPlural`, the `overlay` and `search` i18n groups |
+| `@opor/primitives/core` | Behaviour shared by primitives and UI: ids, focus, keyboard, overlays, layers, motion timing, forms, announcements, dev warnings | `OporIdGenerator`, `oporId`, `oporFocusables`, `oporFocus`, `oporTabOut`, `oporNextIndex`, `oporDevWarn`, `OporAnnouncer`, `OporOverlay`, `oporConnectedPositions`, `oporAnchored`, `oporTrigger`, `oporLayer`, `oporExit`, `oporPresence`, `oporReducedMotion`, `OporCheckedControl` (on/off controls: Toggle, Checkbox), `OporSingleChoice` (one value out of several: Select, RadioGroup), `OporRovingChoice` (a radio group of buttons with a roving Tab stop: OptionGroup, Segmented), `OporPausableTimer`, `oporShortcut` and `OPOR_FOCUS_ACTION_SHORTCUT` (Alt+Shift+T), `OporToastStack` (the toast queue: one at a time, timeouts, pause, Undo), `OporClipboard` and `oporCopied` (copy and the "Copied" state, strings in the `copy` i18n group), `oporDownloadText`, `oporLandmark`, `oporOwnInModal`, `oporOptionItems`, `OPOR_FIELD_CONTROL`, `oporIdList`, `oporOptionalBoolean`, `oporOptionalNumber`, `oporSame`, `OporTone` and `OPOR_TONES` (the tone family of Badge, Status and Toast), `oporWarnUnknownTone` (dev warning for a tone outside a component's set), `oporBlockWhileInactive` (stops clicks on a disabled-but-focusable control), `oporInDocumentOrder` and `oporHasCount` (ordering and counting projected children), and for batch 3 (see "Batch 3"): `oporDialog`, `oporIsSheet` and `oporSheetDrag`, `oporReplaceFocus`, `oporScrollStop`, `OPOR_SECTION_LEVEL` / `oporSectionLevel` / `[oporSectionLevel]`, `OporTypeahead`, `oporRovingFocus`, `oporTwoWay`, `OporOpenState`, `oporFormat` and `oporPlural`, the `overlay` and `search` i18n groups, and for batch 4 (see "Batch 4"):
+`oporLinePath`, `oporSeriesTrend`, `oporSeriesSummary`, `oporChartPoint` and `[oporChartFocus]`, `oporFormatNumber`,
+`oporFormatDate`, `oporLocaleFormat`, `oporResize`, `oporIsCut`, `OporValueTone`, the `chart` i18n group, and after
+its merge `oporChartScale` and `oporScaleY`, `oporValueFormatter`, `oporWarnToneWithoutLabel`, `OPOR_ANNOUNCE_DELAY_MS`
+and `OPOR_ANNOUNCE_HOLD_MS` |
 | `@opor/primitives/field` | The link between a Field and the control inside it: label, hint and error ids, invalid and required | `OporFieldPrimitive` (a control reads it with `inject(OporFieldPrimitive, { optional: true })`) |
 | `@opor/primitives/i18n` | The library's own strings, declared per component | `OporI18n`, `provideOporI18n`, `oporDefineMessages` |
-| `@opor/ui/internal` | TypeScript helpers only the UI needs (how a component looks or reads). Private: the components use it, apps must not (it changes in any release) | `oporHasContent`, `oporTextOf`, `oporCssLength`, `oporDescribeFilters` (harness errors), `oporHighlight`, `oporHighlightSql`, `oporHighlightShell`, `oporEscapeHtml`, `OporCodeLanguage`, `OPOR_FIELD_BUTTON_SIZE` (the button size that fits each field size), `OporIcon` (`svg[opor-icon]`: `check`, `dash`, `x`, `warning`, `info`, `alert-circle`, `circle-check`, `circle-x`, `octagon-alert`, `copy`, `download`, `chevron-down`, `chevron-right`, `search`) |
-| `packages/ui/internal/scss` | Sass mixins shared by UI components, semantic tokens only. Compiled into each component, not shipped | `a11y.focus-ring`, `a11y.focus-ring-inset`, `a11y.visually-hidden`, `reset.native-control`, `motion.spinner`, `motion.icon-swap`, `overlay.layer`, `overlay.row`, `overlay.scrim`, `overlay.dialog-pane`, `overlay.dialog-surface`, `overlay.sheet` |
+| `@opor/ui/internal` | TypeScript helpers only the UI needs (how a component looks or reads). Private: the components use it, apps must not (it changes in any release) | `oporHasContent`, `oporTextOf`, `oporCssLength`, `oporDescribeFilters` (harness errors), `oporHighlight`, `oporHighlightSql`, `oporHighlightShell`, `oporEscapeHtml`, `OporCodeLanguage`, `OPOR_FIELD_BUTTON_SIZE` (the button size that fits each field size), `OporIcon` (`svg[opor-icon]`: `check`, `dash`, `x`, `warning`, `info`, `alert-circle`, `circle-check`, `circle-x`, `octagon-alert`, `copy`, `download`, `chevron-down`, `chevron-right`, `search`, `external-link`, `loader`, `pencil`, `upload`, `arrow-up`, `sparkles`) |
+| `packages/ui/internal/scss` | Sass mixins shared by UI components, semantic tokens only. Compiled into each component, not shipped | `a11y.focus-ring`, `a11y.focus-ring-inset`, `a11y.visually-hidden`, `reset.native-control`, `motion.spinner`, `motion.icon-swap`, `overlay.layer`, `overlay.row`, `overlay.scrim`, `overlay.dialog-pane`, `overlay.dialog-surface`, `overlay.sheet`, `field.*` (with `field.error` and `field.focus($extra)`), `checkbox.*`, `surface.card`, `kpi.figure`, `kpi.tone-text`, `chart.*` (`_chart.scss`: the tooltip, the keyboard layer and the plot parts of MetricCard, TimelineChart and Histogram) |
 
 The helpers of the first batch of components (Tooltip, IconButton, NavItem, Breadcrumb, Field, Input, Select,
 RadioGroup, Option, Stepper) and those batch 2 needs are in their homes. Batch 2 builds on them:
@@ -212,8 +217,8 @@ component branch (see "Adding a component"):
 | Helper | Goes to |
 |---|---|
 | `dialog`, `scroll-stop`, `replace-focus`, `section-level`, `sheet` | Done: `@opor/primitives/core` (the sheet's look is `overlay.sheet`) |
-| `chart` focus and point state | `@opor/primitives/core` |
-| `chart` path maths (`ozLinePath`, series summary) | `@opor/ui/internal` |
+| `chart` focus and point state, path maths and series summary | Done: `@opor/primitives/core` (`oporChartPoint`, `[oporChartFocus]`, `oporLinePath`, `oporSeriesSummary`); the summary's strings are the `chart` i18n group |
+| `benchmark` (`ozPeerDelta`, `OZ_PEERS_LABEL`, `ozBenchLabel`) | Group A's `@opor/primitives/benchmark` (its verdicts are its own strings; "Peers avg" is `chart.peersAvg`) |
 | `coerce` `flag` / `num` | Angular's `booleanAttribute` / `numberAttribute` directly |
 | `types` `OzIcon` | Not ported: icons are projected (`[slot=icon-start]`), so no component takes an icon input |
 
@@ -436,7 +441,6 @@ All in `@opor/primitives/core` unless said. "Injection context": call it in a co
   first match; throws with `oporDescribeFilters` when none matches) for menus and lists, `search(text)` for anything
   with a filter, and `pressEscape()` only where Escape does something other than close.
 
-
 ### Pending and notes
 
 - Meter has not been checked with NVDA yet (how it reads the value and the low/high bands); nor has a toast shown over
@@ -448,6 +452,180 @@ All in `@opor/primitives/core` unless said. "Injection context": call it in a co
   `side-panel`, `command-palette`, `multi-select`, `search-trigger`, `tabs`, `chip`, `table`, `empty-state`,
   `section-title`, `text-link`, `avatar`, `progress`), named by kind as in "Tokens". i18n groups are named in
   kebab-case after the component (`command-palette`, `preset-select`, `multi-select`).
+
+## Batch 4
+
+The last batch. Three groups convert in parallel, each in its own worktree and folders:
+
+| Group | Components | Legacy |
+|---|---|---|
+| A, charts | LineArea, SeriesTable, ChartLegend, BarTrend, the benchmark family (BenchmarkRule, BenchmarkKey, PeerNote, PeerCompare, the peer delta), MetricCard, TimelineChart, Histogram | `lib/chart/*`, `primitives/src/_chart.scss` (`lib/core/chart.ts` is already in core) |
+| B, data and settings | Stat and StatGroup; ListRow, ListRows and TemplateCard; SettingGroup, SettingRow, SettingBlock and SettingBar; InlineEdit | `lib/stat`, `lib/rows`, `lib/setting`, `lib/inline-edit` and their `_*.scss` |
+| C, conversation and forms | ChatLog and ChatMessage, AiPrompt, DropZone, ResultSwap, PanelFoot and FootForm, CheckIcon | `lib/chat`, `lib/ai-prompt`, `lib/drop-zone`, `lib/panel-foot`, `lib/check-icon` and their `_*.scss` |
+
+CheckIcon moved from B to C: its only user in the batch is DropZone (C), so the move takes away the one import that
+crossed groups.
+
+### APIs that cross groups
+
+- **The tone of a value**: `tone` (`OporValueTone`: `green | amber | red | neutral`, `neutral` by default) and
+  `toneLabel`, the meaning in words, read after the value in a hidden span ("needs attention"). Stat takes `tone`;
+  MetricCard's delta takes `deltaTone` and `deltaToneLabel`; PeerCompare's verdict picks its own (green better, amber
+  worse, neutral in line) and always says it in words. The colour goes on `data-tone` through `kpi.tone-text`.
+- **A KPI number** is drawn with `kpi.figure` (`md` in a card: MetricCard, the Stat card; `sm` in a tile: the Stat
+  tile). A component that is a card of its own (MetricCard, the Stat card) draws `surface.card`; it does not wrap an
+  `opor-card`.
+- **Numbers**: a value that arrives as a number is written with `format` (`OporChartFormat`, `(value) => string`),
+  default `oporLocaleFormat().number`, so "1,234.5" follows the locale. Stat's `value` is `string | number`: a string
+  is shown as it is, a number goes through `format`. Dates in a component's own text use `oporLocaleFormat().date`.
+- **Slots** for what one group projects into another: Stat's `[slot=sub]` (legacy `ozStatSub`) takes a PeerCompare
+  or a Status; SettingGroup's `[slot=actions]` (legacy `ozSettingAction`) a Badge or a Button; ListRow's
+  `[slot=start]` and `[slot=end]` (legacy `ozRowStart`, `ozRowAction`) a status dot or a control. No group imports
+  another's component.
+- **Text boxes**: InlineEdit (B) and AiPrompt (C) share the field box instead of the legacy `_field.scss`.
+  InlineEdit's editor is `input[opor-input] variant="bare"` (named by its `label`; it renames a heading, so it is not
+  a form control). AiPrompt is a form control: it calls `oporFieldControl` and implements `ControlValueAccessor`, so a
+  Field names and describes it, and its box draws `field.edge`, `field.focus` and `field.invalid`.
+- **SettingRow names its control the way a Field does**: it provides `OporFieldPrimitive` (`@opor/primitives/field`)
+  with its title as the label and its description as the hint, so any control that works in a Field (Input, Select,
+  Toggle, Segmented) is named and described in a row with no DOM sniffing. `[(isChecked)]` on the row brings its own
+  Toggle, as in legacy `[(checked)]`. Anything else (a Button, an InlineEdit, which is not a form control, or several
+  controls) is not named by the title: the row is a `group` named by the title and described by the description, once;
+  each control keeps its own name, and `titleId` is there to name one by the title. Legacy's `descriptionId` is gone: a
+  control pointed at it read the description twice.
+- **SettingRow's public names are `title` and `description`**, as SettingGroup's and the prototype's. They reach
+  `OporFieldPrimitive`'s `label` and `hint` through `hostDirectives` aliases (`label: title`, `hint: description`): the
+  one alias that is not a selector name (as Popover's and Menu's triggers), kept so a row and its group read the same. SettingGroup is a `region` only
+  with `isRegion` (a heading already structures a settings Modal; six landmarks in one dialog are noise).
+- **Live text**: a change said without moving focus goes through `OporAnnouncer` (DropZone's "Drop to add",
+  ResultSwap's `announce`, AiPrompt's late error), never a live region of the component's own. ChatLog's `role="log"` is the
+  exception: the log is the content. ResultSwap and PanelFoot move focus with `oporReplaceFocus`.
+- **Running**: a spinner is `<svg opor-icon name="loader" class="spinner">` with `motion.spinner` (CheckIcon's
+  `run`, AiPrompt's `loading`). AiPrompt takes `loading`, not legacy `busy`, as Button does.
+- **Cut text**: a row or a label that may end in an ellipsis measures itself with `oporResize` and `oporIsCut` and
+  shows its whole text in a Tooltip only while cut (ListRow's title and description, TimelineChart's flags).
+- **Headings**: SettingGroup's title is a string, so it renders a real `h2`–`h6` from `oporSectionLevel` (h3 in a
+  Modal or a SidePanel), as Card does. ChatMessage has no heading.
+- **Rows**: ListRow's `selected` makes it a toggle (`aria-pressed`) and `current` marks where you are
+  (`aria-current`); both draw a background, medium weight and a check at the end (before the chevron, whatever
+  `hasChevron` says), as Menu marks its current item. Never a bar on the
+  start side. Its sizes are `sm | md`.
+- **Booleans** follow "Inputs": legacy `static`, `wrap`, `mono`, `big`, `area`, `smooth`, `details`, `card`,
+  `decorative` become `isStatic`, `isWrapped`, `isMono`, `size="lg"` (MetricCard), `hasArea`, `isSmooth`,
+  `hasDetails`, `hasCard`, `isDecorative`.
+
+### Accessible charts
+
+Every chart, sparklines included, follows these rules. Group A checks each one in a spec.
+
+1. **A name.** The chart takes `label` (required; MetricCard uses its `title`), and the plot is an image named by it
+   and its summary (`role="img"` and `aria-label`).
+2. **A summary in words**: `oporSeriesSummary` (last value, lowest, highest, trend), plus the benchmark ("Peers avg 42
+   ms") when there is one. A sparkline (`size="sm"`) has only its name: write the reading in `summary`.
+3. **A table alternative**: every point (label, value and its note) in a visually hidden table whose caption is
+   `chart.everyPoint`, so nothing depends on the tooltip. The host of the table is what is hidden (a table ignores a
+   1px height).
+4. **Keyboard**: a full chart has one Tab stop, `[oporChartFocus]` (a slider over the points: ← → Home End). The
+   tooltip shows the same text as the slider's value text; Escape hides it (`oporChartPoint`).
+5. **Never colour alone.** A colour that means something is also said in words: a threshold's bars read "over
+   <label>" in the table, a highlighted bar "now", a peer verdict "better" or "worse", an event flag its label. Series
+   are told apart by a legend and by shape (line or square key, dashed benchmark), not only by hue.
+6. **Contrast**: lines, bars and reference lines reach 3:1 against the surface (`color.chart.*` says each ratio);
+   context bars (`color.chart.neutral`) may not, because their values are in text. Reference lines run on a halo
+   (`color.chart.halo`) so they stay 3:1 over bars.
+7. **Forced colours**: bars, keys and the track take `CanvasText` (`forced-color-adjust: none`), the highlighted bar
+   `Highlight`, and dashed lines `CanvasText`.
+8. **Motion**: no animation of the data with `prefers-reduced-motion`.
+9. **Legend**: decorative by default (`isDecorative`, hidden: the summary and the table name every series); a list
+   when nothing else names the series.
+
+### Which components get a primitive
+
+| Primitive (`packages/primitives/<name>`) | UI only |
+|---|---|
+| A: `metric-card` ("View details: {title}"), `timeline-chart`, `histogram` (each holds its `oporChartPoint` and summary), `benchmark` (the peer delta and its verdicts, PeerCompare's spoken text) | A: LineArea, SeriesTable, ChartLegend, BarTrend (in `@opor/ui/chart`); BenchmarkRule, BenchmarkKey and PeerNote read the `chart` strings and live in `@opor/ui/benchmark` |
+| B: `list-row` (row, rows and template card: link, button or toggle, dev warnings), `setting` (group heading level, row naming through `OporFieldPrimitive`), `inline-edit` (editing, Enter saves and Escape cancels, focus back on the Rename button, "Rename {label}" and the empty-name error) | B: Stat and StatGroup, SettingBlock, SettingBar |
+| C: `chat` (the log and its scroll stop, "You" and "Assistant"), `ai-prompt` (field control, Enter to send, its strings), `drop-zone` (picker, drag and drop, "Drop to add"), `panel-foot` (ResultSwap and FootForm: focus and announcements) | C: CheckIcon, PanelFoot's layout |
+
+### What each component uses
+
+| Component | Helpers | Tokens and mixins |
+|---|---|---|
+| LineArea | `oporLinePath`, `oporId` (the gradient) | `series` → `color.chart.series-*` (`_series.scss`), `opacity.chart-area`, `size.chart.line` |
+| SeriesTable | the `chart` strings (`everyPoint`) | `a11y.visually-hidden` on the host |
+| ChartLegend, BarTrend | `oporValueFormatter` (BarTrend's values) | `size.chart.legend-key`, `color.chart.series-1`, `color.chart.series-soft`, `color.chart.axis-text` |
+| MetricCard, TimelineChart, Histogram | `oporChartPoint` and `[oporChartFocus]`, `oporSeriesSummary`, `oporValueFormatter`, `oporBenchState`, `oporChartScale`, `oporResize` and `oporIsCut` (TimelineChart's flags), the `chart` strings | `surface.card` and `kpi.figure` (MetricCard), `kpi.tone-text` (its delta), `color.chart.*`, `size.chart.point`, `size.chart.gutter`, the tooltip's `color.tooltip.*`, `motion.duration.*` |
+| Benchmark family | its own `benchmark` messages, the `chart` strings (`peersAvg`, `benchmark`, `comparedWith`, `youAndPeers`), IconButton with a tooltip for the Info button | `color.chart.benchmark`, `color.chart.benchmark-text`, `color.chart.halo`, `color.chart.track`, `color.chart.track-value`, `kpi.tone-text` |
+| Stat, StatGroup | `oporValueFormatter` for a number value, `OporValueTone`, `oporWarnToneWithoutLabel` | `kpi.figure` (`md` card, `sm` tile), `kpi.tone-text`, `surface.card` (card) |
+| ListRow, ListRows, TemplateCard | `oporResize` and `oporIsCut`, Tooltip, `oporDevWarn` | `chevron-right` and `check` icons, `color.surface.hover`, `color.surface.selected` |
+| SettingGroup, SettingRow, SettingBlock, SettingBar | `oporSectionLevel` and `oporClampLevel`, `OporFieldPrimitive`, Toggle | `surface.card`, `color.card.divider` |
+| InlineEdit | `oporSectionLevel` (its heading `level`), `oporId` (the error) | Input `variant="bare"`, IconButton with the `pencil` icon |
+| ChatLog, ChatMessage | `oporScrollStop`, CodeBlock and CopyInline as content | own `chat.json`, `color.ai.*` for the agent's messages |
+| AiPrompt | `oporFieldControl`, `OporAnnouncer` (an error that appears later) | `field.edge`, `field.focus`, `field.invalid`, `motion.spinner`, `loader`, `arrow-up` and `sparkles` icons, `color.ai.*` |
+| DropZone | `oporId` (hint), `OporAnnouncer` | `upload` icon, `color.border.strong` (the dashed edge), `color.ai.*` while a file is over it |
+| ResultSwap, PanelFoot, FootForm | `oporReplaceFocus`, `OporAnnouncer` | own `panel-foot.json` if any |
+| CheckIcon | none (decorative unless `label`) | `check`, `x` and `loader` icons, `motion.spinner`, `color.status.*` |
+
+### The shared helpers' API
+
+| Helper | API |
+|---|---|
+| `oporLinePath(pts, smooth = true)` | The `d` of a line through `[x, y]` points: a monotone cubic that never overshoots, straight with fewer than three points or `smooth` false. Pure |
+| `oporSeriesTrend(values)`, `oporSeriesSummary(points, messages, format = String)` | `'up' \| 'down' \| 'flat'` (flat within a tenth of the range); the series in words with `i18n.messages()[OPOR_CHART_MESSAGES]`, or `noData`. Pure |
+| `oporChartPoint({ count, valueText, label })` | Injection context. `{ point, slider, show(i), enter(), leave(), keydown(e), focus(), blur() }`: `point()` is the index the tooltip shows; `slider()` the keyboard layer's attributes, null with no points |
+| `[oporChartFocus]="cp"` (`OporChartFocusPrimitive`) | The keyboard layer: `role="slider"`, Tab stop, named "<label>: read each point", value text from `valueText`. Render it only while `cp.slider()`; the UI positions it over the plot and draws its focus ring |
+| `oporFormatNumber(value, locale, options?)`, `oporFormatDate(value, locale, options?)` | `Intl` formatters, cached; an unknown locale falls back to English. Pure |
+| `oporLocaleFormat()` | Injection context. `{ number(value, options?), date(value, options?) }` in `OporI18n.locale` (from `provideOporI18n`, the document's `lang` or `LOCALE_ID`); reads the signal on each call |
+| `oporResize(targets, measure)`, `oporIsCut(el)` | Injection context. `measure` runs after render, on each resize of the elements `targets` returns and when a signal read in `targets` changes; nothing on the server. `oporIsCut`: scrollWidth beyond clientWidth by more than 1px |
+| `OporValueTone`, `OPOR_VALUE_TONES` | `green \| amber \| red \| neutral` |
+| `OPOR_CHART_MESSAGES` | `noData`, `summary`, `trendUp`, `trendDown`, `trendFlat`, `readPoints`, `everyPoint`, `peersAvg`, `benchmark`, `comparedWith`, `youAndPeers`, `peersValue` |
+| `surface.card`, `kpi.figure($size)`, `kpi.tone-text($selector)` (`packages/ui/internal/scss`) | Card's surface with its forced-colours border; a KPI number in `md` or `sm`; the colour of `[data-tone]` |
+| `oporChartScale(values, { fromZero? })`, `oporScaleY(value, scale, top, bottom)` | The y range of a chart (`OporChartScale`: `{ min, max }`). A line is padded by 8% of its range (or of its value, or 1) on both sides, with no forced zero, so 950–1000 is not flattened and negative values fit; bars (`fromZero`) include 0 with no padding; no data gives 0..1. `oporScaleY` maps a value to a y between `top` and `bottom`. Pure |
+| `oporValueFormatter(format)` | Injection context. A signal: `format()` when given, else the locale's number (`oporLocaleFormat().number`). Every number a chart, Stat, SeriesTable, BarTrend or PeerCompare writes goes through it |
+| `oporWarnToneWithoutLabel(name, tone, label, labelName = 'toneLabel')` | Injection context. Dev warning when a non-neutral tone has no words: Stat's `tone`, MetricCard's `deltaTone`, PeerCompare's note `tone` (Histogram warns on a threshold `tone` without `label` itself) |
+| `oporBenchState(benchmark, format)` (`@opor/primitives/benchmark`) | Injection context. `{ bench, benchText, tip(), pointText(label, value, notes), summary(label, points) }`: the benchmark part of MetricCard, TimelineChart and Histogram, written once |
+| `oporPeerDelta(value, peers, messages, { better, tolerance, unit, isAbsolute, isEmpty, number, lang })`, `oporPointText(label, value, bench, notes, messages, format)` | The comparison with peers (`{ verdict, pct, gap, tone: OporPeerTone, text }`, `OporPeerTone` = green, amber or neutral), and a point's spoken text ("Nov 3: 42 ms, peers 38 ms, Index added"). Pure |
+| `OporAnnouncer` | A queue: each message waits `OPOR_ANNOUNCE_DELAY_MS` (100) and holds `OPOR_ANNOUNCE_HOLD_MS` (400) before the next. A message equal to one waiting, or to the one being written, is dropped; one already said is said again (a second failed send) |
+| Button `isSilent`, AiPrompt `hasLiveLog` | `isSilent` stops a loading Button saying Working and Done (AiPrompt's send buttons: the prompt says its own status, and an error wins over Done). `hasLiveLog` stops AiPrompt saying Done when a ChatLog next to it already says the answer |
+| `oporAcceptsFile(file, accept)` (`@opor/primitives/drop-zone`) | Whether a file matches an `accept` list (extension, MIME type, `type/*`). DropZone keeps only accepted files on a drop, only the first without `isMultiple`, and announces what it left out. Pure |
+| `OPOR_CHAT_FOLLOW_PX` (`@opor/primitives/chat`) | 48: ChatLog follows new messages only while it is scrolled within this distance of the end |
+| `data-opor-label`, `getLabel()` | A chart's host (MetricCard, TimelineChart, Histogram) and InlineEdit bind their exact `label` as `data-opor-label`; harnesses read it with `getLabel()` (`string \| null` in every harness) and filter `label` on it, so a label with commas matches |
+
+There is no "Show as table" toggle: the table alternative is always in the page, hidden, and the keyboard layer reads
+the same values. A page that wants a visible table renders a Table next to the chart.
+
+
+### After the merge
+
+What the coordination pass settled once the three groups were on `opor`:
+
+- **Tokens by kind.** `semantic/chart.json` is gone; every token of the batch follows the naming rule:
+
+  | Token | Use |
+  |---|---|
+  | `color.chart.*` | Series (`series-1`…`3`, `series-soft`), context bars (`neutral*`), `current`, `benchmark` and `benchmark-text`, `grid`, `axis`, `axis-text`, `cursor`, `point-fill`, `halo`, thresholds, PeerCompare's `track` and `track-value` |
+  | `size.chart.point`, `.legend-key`, `.gutter`, `.line`, `.dash` | A point, a legend key, the gutter of a benchmark label, a series line (1.5px), the dash of a dashed line (3px) |
+  | `opacity.chart-area` | The top of the gradient under a line (was `chart.area-opacity`) |
+  | `color.chat.*`, `size.chat.dot`, `radius.chat-tail` | ChatMessage's bubbles and typing dots; the corner by the speaker (was `size.chat.tail`) |
+  | `color.ai-prompt.*` | AiPrompt's edge and send buttons: `send*` for the `ai` variant, `send-default*` (inverse ink) for the default one |
+  | `kpi.font-size-text` | A value in words in a Stat card (18px) |
+  | `size.timeline-chart.*`, `size.peer-compare.*`, `size.setting.*`, `size.list-row.*` | Each component's own sizes. The flag max and the PeerCompare track are 220px and a settings field 240px, as the prototype (new primitives `dimension.55` and `dimension.60`) |
+
+- **Series**: LineArea and ChartLegend take `series` (`OporChartSeries`: `1 | 2 | 3 | 'benchmark' | 'soft'`), never a
+  CSS colour, so a line and its key always match.
+- **APIs added after review**: TimelineChart flags with `isAction` are buttons that emit `eventClick`; SeriesTable's
+  `summary` is read after its caption; BarTrend's `currentLabel` is said after the last value; Histogram's `tone` is
+  `OporTone` with `neutral` the default; PeerCompare's `tone` and `toneLabel` colour and name its note; ListRow and TemplateCard take a
+  Badge in `[slot=meta]`; InlineEdit's `level="auto"` takes the surface's level; `oporIsSheet()` is the one 640px
+  query of SidePanel and the settings Modal.
+- **InlineEdit** edits in Input `variant="bare"` (the wash in the text's own font). Its Rename button is "Rename:
+  {label}", the label as written: the library never changes the case of a consumer's text (PeerCompare's group and
+  Histogram's highlight label too). A blur that refuses a name says so and the name kept.
+- **OporPlotHarness** lives in `@opor/ui/chart/testing`, beside the chart parts' harnesses: it reads the UI's own DOM
+  (the plot, the keyboard layer, `data-opor-label`), and primitives have no `testing` entry. MetricCard's,
+  TimelineChart's and Histogram's harnesses extend it.
+- **PeerCompare** is not a Tab stop: its group is already in the hidden sentence. A sighted keyboard user does not get
+  the group's tooltip; a page that needs it shows the group in a PeerNote.
 
 ## Adding a component
 
@@ -478,7 +656,9 @@ work in parallel without touching the same files.
      `z-index.toast`), `color.code.*`, `color.toggle.*` and `size.toggle.*`, `color.checkbox.*` and `size.checkbox.*`,
      `color.segmented.*` and `size.segmented.*`;
    - batch 3: `color.overlay.{layer,dialog,row-hover,divider}`, `size.overlay.row`, `overlay.shadow.{layer,dialog,panel}`,
-     `overlay.radius.{layer,dialog,row}`, `z-index.overlay`, and the scrims `color.scrim` and `color.scrim.strong`.
+     `overlay.radius.{layer,dialog,row}`, `z-index.overlay`, and the scrims `color.scrim` and `color.scrim.strong`;
+   - batch 4: `color.chart.*` (see "Batch 4"), `size.chart.{point,legend-key,gutter}`, `chart.area-opacity`,
+     `chart.line-width`, and the KPI figure `kpi.*`.
 7. Add the component to the README and CONVENTIONS tables if it introduces a new pattern.
 8. Check: `pnpm nx run-many -t lint stylelint typecheck test build -p tokens primitives ui`,
    `pnpm nx a11y-storybook ui` (builds Storybook and runs axe in light and dark, with Bootstrap on and off), and open the

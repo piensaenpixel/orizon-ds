@@ -1,0 +1,15 @@
+// ResultSwap: a block around what is swapped. It takes focus only when its content replaced the focused control.
+@use '../../internal/scss/a11y';
+
+:host(.opor-result-swap) {
+  display: block;
+  border-radius: var(--opor-radius-sm);
+}
+
+:host(.opor-result-swap:focus) {
+  outline: none;
+}
+
+:host(.opor-result-swap:focus-visible) {
+  @include a11y.focus-ring;
+}

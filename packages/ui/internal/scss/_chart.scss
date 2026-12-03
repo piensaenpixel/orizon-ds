@@ -1,0 +1,121 @@
+// The pieces every plotted chart shares (MetricCard, TimelineChart, Histogram): the tooltip at a point, the hovered
+// point, the keyboard layer over the plot, the svg and its grid and cursor lines, and the gutter a plot gives up for the
+// benchmark's Info button. Each chart includes them on its own elements. Semantic tokens only.
+@use 'a11y';
+
+// The chart tooltip: the look of Tooltip, in the plot at the point (`left` in %), after the point or before it
+// (data-flip) near the end. Hidden from screen readers: the keyboard layer's value text says the same.
+@mixin tip($selector) {
+  #{$selector} {
+    position: absolute;
+    inset-block-start: 0;
+    z-index: var(--opor-z-index-raised);
+    display: flex;
+    flex-direction: column;
+    gap: var(--opor-tooltip-gap);
+    box-sizing: border-box;
+    width: max-content;
+    max-width: var(--opor-tooltip-max-width);
+    padding: var(--opor-tooltip-padding);
+    border-radius: var(--opor-radius-item);
+    background: var(--opor-color-tooltip-bg);
+    box-shadow: var(--opor-shadow-tooltip);
+    color: var(--opor-color-tooltip-text);
+    font-size: var(--opor-font-size-sm);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--opor-font-line-height-snug);
+    white-space: nowrap;
+    transform: translateX(var(--opor-space-2-5));
+    pointer-events: none;
+
+    @media (forced-colors: active) {
+      border: var(--opor-border-width) solid CanvasText;
+    }
+  }
+
+  #{$selector}[data-flip] {
+    transform: translateX(calc(-100% - var(--opor-space-2-5)));
+  }
+
+  #{$selector} .tip-value {
+    font-size: var(--opor-font-size-md);
+    font-weight: var(--opor-font-weight-medium);
+  }
+
+  #{$selector} .tip-label,
+  #{$selector} .tip-note {
+    color: var(--opor-color-tooltip-text-muted);
+    font-size: var(--opor-font-size-xs);
+  }
+}
+
+// The hovered point of a line: a surface dot with a ring in the series colour
+@mixin dot($selector) {
+  #{$selector} {
+    position: absolute;
+    box-sizing: border-box;
+    width: var(--opor-size-chart-point);
+    height: var(--opor-size-chart-point);
+    margin: calc(-0.5 * var(--opor-size-chart-point)) 0 0 calc(-0.5 * var(--opor-size-chart-point));
+    border-radius: var(--opor-radius-pill);
+    background: var(--opor-color-chart-point-fill);
+    box-shadow: 0 0 0 var(--opor-space-0-5) var(--opor-color-chart-series-1);
+    pointer-events: none;
+
+    @media (forced-colors: active) {
+      border: var(--opor-space-0-5) solid CanvasText;
+    }
+  }
+}
+
+// The keyboard layer ([oporChartFocus]): it covers the plot, takes no pointer events and draws the focus ring
+@mixin focus-layer($selector) {
+  #{$selector} {
+    position: absolute;
+    inset: 0;
+    z-index: var(--opor-z-index-raised);
+    border-radius: var(--opor-radius-item);
+    pointer-events: none;
+  }
+
+  #{$selector}:focus {
+    outline: none;
+  }
+
+  #{$selector}:focus-visible {
+    @include a11y.focus-ring;
+  }
+}
+
+// The svg of a plot, its grid lines and the cursor under the pointer or the keyboard point
+@mixin plot-svg($selector) {
+  #{$selector} {
+    display: block;
+    overflow: visible;
+  }
+
+  #{$selector} .grid {
+    stroke: var(--opor-color-chart-grid);
+    stroke-width: var(--opor-border-width);
+  }
+
+  #{$selector} .cursor {
+    stroke: var(--opor-color-chart-cursor);
+    stroke-width: var(--opor-border-width);
+    stroke-dasharray: var(--opor-size-chart-dash);
+  }
+
+  @media (forced-colors: active) {
+    #{$selector} .grid,
+    #{$selector} .cursor {
+      stroke: GrayText;
+    }
+  }
+}
+
+// A plot with a BenchmarkRule gives up a gutter on its end side for the rule's Info button
+@mixin bench-plot($selector) {
+  #{$selector}[data-bench] {
+    margin-inline-end: var(--opor-size-chart-gutter);
+  }
+}

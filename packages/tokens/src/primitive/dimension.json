@@ -114,6 +114,14 @@
         "$value": "44px",
         "$type": "dimension"
       },
+      "55": {
+        "$value": "220px",
+        "$type": "dimension"
+      },
+      "60": {
+        "$value": "240px",
+        "$type": "dimension"
+      },
       "62": {
         "$value": "248px",
         "$type": "dimension"
@@ -191,6 +199,10 @@
       },
       "15": {
         "$value": "15px",
+        "$type": "dimension"
+      },
+      "18": {
+        "$value": "18px",
         "$type": "dimension"
       },
       "20": {

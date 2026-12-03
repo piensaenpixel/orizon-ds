@@ -1,0 +1,142 @@
+// TemplateCard: one button that is a card (the interactive card shadow), with a title row, a decorative preview and a
+// description. Selected: a ring all round in the text colour and a check, never a bar on the start side. Semantic
+// tokens only.
+@use '../../internal/scss/a11y';
+@use '../../internal/scss/reset';
+
+:host(.opor-template-card) {
+  @include reset.native-control;
+
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--opor-space-2-5);
+  min-width: 0;
+  padding: var(--opor-space-3-5);
+  border-radius: var(--opor-radius-card);
+  background: var(--opor-color-card-bg);
+  box-shadow: var(--opor-shadow-card-interactive);
+  color: var(--opor-color-text);
+  font-size: var(--opor-font-size-md);
+  line-height: var(--opor-font-line-height-snug);
+  text-align: start;
+  cursor: pointer;
+  transition: box-shadow var(--opor-motion-duration-fast) ease;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+
+  @media (forced-colors: active) {
+    border-color: ButtonText;
+  }
+}
+
+:host(.opor-template-card:focus-visible) {
+  @include a11y.focus-ring-inset;
+}
+
+@media (hover: hover) {
+  :host(.opor-template-card:hover) {
+    box-shadow: var(--opor-shadow-card-interactive-hover);
+  }
+}
+
+:host(.opor-template-card[data-selected]),
+:host(.opor-template-card[data-selected]:hover) {
+  box-shadow: inset 0 0 0 var(--opor-border-width-selected) var(--opor-color-text);
+
+  // Forced colours drop the ring: the border shows the state, so the outline stays the focus ring's alone
+  @media (forced-colors: active) {
+    border-width: var(--opor-border-width-selected);
+    border-color: Highlight;
+  }
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--opor-space-2);
+  min-width: 0;
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  gap: var(--opor-space-2);
+  min-width: 0;
+}
+
+.title {
+  min-width: 0;
+  font-weight: var(--opor-font-weight-medium);
+  overflow-wrap: anywhere;
+}
+
+:host(.opor-template-card[data-mono]) .title {
+  font-family: var(--opor-font-family-mono);
+  font-size: var(--opor-font-size-sm);
+}
+
+.slot {
+  display: inline-flex;
+  flex: none;
+  width: var(--opor-size-icon-md);
+  height: var(--opor-size-icon-md);
+  color: var(--opor-color-text-muted);
+}
+
+.slot:empty {
+  display: none;
+}
+
+.slot ::ng-deep > * {
+  width: 100%;
+  height: 100%;
+}
+
+.slot ::ng-deep > svg {
+  stroke-width: var(--opor-icon-stroke);
+}
+
+.meta {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--opor-space-1);
+  color: var(--opor-color-text-muted);
+  font-size: var(--opor-font-size-sm);
+}
+
+.meta:empty {
+  display: none;
+}
+
+.check {
+  width: var(--opor-size-icon-md);
+  height: var(--opor-size-icon-md);
+  color: var(--opor-color-text);
+}
+
+.preview {
+  display: block;
+  width: 100%;
+}
+
+.preview:empty {
+  display: none;
+}
+
+.description {
+  color: var(--opor-color-text-muted);
+  font-size: var(--opor-font-size-sm);
+  line-height: var(--opor-font-line-height-relaxed);
+  text-wrap: pretty;
+}
+
+:host(.opor-template-card[data-size='sm']) {
+  gap: var(--opor-space-1);
+  padding: var(--opor-space-3);
+  border-radius: var(--opor-radius-md);
+}

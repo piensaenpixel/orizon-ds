@@ -12,8 +12,7 @@ How components are built, named and tested: [CONVENTIONS.md](CONVENTIONS.md).
 
 Stack: Angular 22.2, TypeScript 6.0, Nx 24, pnpm, Jest 30, Storybook 10, SCSS.
 
-> **Status.** Batches 1, 2 and 3 of the components are in place. The remaining components (charts, stats, rows,
-> settings, chat, AI prompt, drop zone, panel foot, inline edit) arrive in a later release.
+> **Status.** All four batches of components are in place: tokens, primitives and the full UI library.
 
 ## Requirements
 

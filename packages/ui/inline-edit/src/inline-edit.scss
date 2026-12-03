@@ -1,0 +1,49 @@
+// InlineEdit: a name renamed in place. Reading, the name (.name: a heading or a span, in the host's font) and a
+// Rename IconButton; editing, the inline Input in the same font, and the error under it. A long name wraps, never cut.
+// Semantic tokens only.
+@use '../../internal/scss/a11y';
+@use '../../internal/scss/field';
+
+:host(.opor-inline-edit) {
+  display: flex;
+  align-items: center;
+  gap: var(--opor-space-1);
+  min-width: 0;
+}
+
+:host(.opor-inline-edit[data-mono]) {
+  font-family: var(--opor-font-family-mono);
+}
+
+:host(.opor-inline-edit[data-editing]) {
+  flex-wrap: wrap;
+}
+
+.name {
+  min-width: 0;
+  margin: 0;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+.text {
+  display: block;
+  overflow-wrap: anywhere;
+  cursor: text;
+}
+
+.rename {
+  flex: none;
+}
+
+@include field.error;
+
+.error {
+  flex-basis: 100%;
+  margin-top: var(--opor-space-1);
+}
+
+.opor-visually-hidden {
+  @include a11y.visually-hidden;
+}

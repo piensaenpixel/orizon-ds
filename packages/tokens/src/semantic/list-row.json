@@ -1,0 +1,36 @@
+{
+  "size": {
+    "list-row": {
+      "height": {
+        "$value": "{primitive.dimension.10}",
+        "$type": "dimension",
+        "$description": "ListRow: the least height of a row (40px)"
+      },
+      "height-sm": {
+        "$value": "{primitive.dimension.8-5}",
+        "$type": "dimension",
+        "$description": "ListRow: a dense row, size sm, for a picker list (34px)"
+      },
+      "height-divided": {
+        "$value": "{primitive.dimension.11}",
+        "$type": "dimension",
+        "$description": "ListRow: a row of a divided ListRows, split by hairlines (44px)"
+      },
+      "tile": {
+        "$value": "{primitive.dimension.7}",
+        "$type": "dimension",
+        "$description": "ListRow: the tinted tile around the start icon, isTile (28px)"
+      },
+      "text-min": {
+        "$value": "{primitive.dimension.40}",
+        "$type": "dimension",
+        "$description": "ListRow: the least width of the title and description; meta and the end drop to a line of their own before it (160px)"
+      },
+      "row-min": {
+        "$value": "{primitive.dimension.50}",
+        "$type": "dimension",
+        "$description": "ListRow: the least width of the row beside a control in [slot=end]; the control drops below it (200px)"
+      }
+    }
+  }
+}

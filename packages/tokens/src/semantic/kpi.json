@@ -16,6 +16,11 @@
       "$type": "dimension",
       "$description": "the Stat tile inside panels"
     },
+    "font-size-text": {
+      "$value": "{primitive.font-size.18}",
+      "$type": "dimension",
+      "$description": "a value in words in a Stat card (\"Healthy\"): the sans face, 18px as in the prototype"
+    },
     "font-weight": {
       "$value": "{primitive.font-weight.600}",
       "$type": "fontWeight"

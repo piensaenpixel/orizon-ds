@@ -15,6 +15,11 @@
       "$value": "{primitive.opacity.30}",
       "$type": "number",
       "$description": "the faintest point of a pulsing StatusDot"
+    },
+    "chart-area": {
+      "$value": "{primitive.opacity.32}",
+      "$type": "number",
+      "$description": "the top of the gradient under a line (MetricCard, TimelineChart); it fades to transparent at the base"
     }
   }
 }

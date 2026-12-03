@@ -1,0 +1,111 @@
+// Stat: one number with its label. The tile is a grey block with the value on top (the small KPI figure); the card is
+// a card of its own (surface.card) with the label on top and the KPI figure. The tone colours only the value
+// (kpi.tone-text); a value in words (data-text) takes the sans face. Semantic tokens only.
+@use '../../internal/scss/a11y';
+@use '../../internal/scss/kpi';
+@use '../../internal/scss/surface';
+
+:host(.opor-stat) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--opor-space-0-5);
+  box-sizing: border-box;
+  min-width: 0;
+  padding: var(--opor-space-2-5) var(--opor-space-3);
+  border-radius: var(--opor-radius);
+  background: var(--opor-color-surface-subtle);
+  color: var(--opor-color-text);
+  font-family: var(--opor-font-family-sans);
+  font-size: var(--opor-font-size-md);
+  line-height: var(--opor-font-line-height);
+
+  // The tile's edge is its background: forced colours drop it, so it takes a border in the system colour
+  @media (forced-colors: active) {
+    border: var(--opor-border-width) solid CanvasText;
+  }
+}
+
+.value {
+  @include kpi.figure(sm);
+
+  min-width: 0;
+  line-height: var(--opor-font-line-height-tight);
+}
+
+@include kpi.tone-text('.value');
+
+.label {
+  color: var(--opor-color-text-muted);
+  font-size: var(--opor-font-size-xs);
+  line-height: var(--opor-font-line-height-snug);
+}
+
+.sub {
+  color: var(--opor-color-text-faint);
+  font-size: var(--opor-font-size-xs);
+  line-height: var(--opor-font-line-height-snug);
+  overflow-wrap: anywhere;
+}
+
+.sub-slot:empty {
+  display: none;
+}
+
+// " / 40": smaller and lighter, after the figure
+.total {
+  color: var(--opor-color-text-faint);
+  font-size: var(--opor-font-size-sm);
+  font-weight: var(--opor-font-weight-regular);
+  white-space: pre;
+}
+
+:host(.opor-stat[data-text]) .value {
+  font-family: var(--opor-font-family-sans);
+  font-size: var(--opor-font-size-lg);
+  font-weight: var(--opor-font-weight-medium);
+  letter-spacing: normal;
+}
+
+// The card: a card of its own, the label on top, the KPI figure, the sub line under it
+:host(.opor-stat[data-variant='card']) {
+  @include surface.card;
+
+  container-type: inline-size;
+  gap: 0;
+  padding: var(--opor-space-5) clamp(var(--opor-space-3), 8%, var(--opor-space-5));
+}
+
+:host(.opor-stat[data-variant='card']) .label {
+  font-size: var(--opor-font-size-sm);
+}
+
+:host(.opor-stat[data-variant='card']) .value {
+  @include kpi.figure(md);
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  margin-top: var(--opor-space-2-5);
+
+  // A narrow card (four in a row on a small screen): the figure steps down towards the tile's size and may wrap
+  font-size: clamp(var(--opor-kpi-font-size-sm), 18cqi, var(--opor-kpi-font-size));
+}
+
+:host(.opor-stat[data-variant='card'][data-text]) .value {
+  align-items: center;
+  gap: var(--opor-space-2);
+  font-family: var(--opor-font-family-sans);
+  font-size: var(--opor-kpi-font-size-text);
+  font-weight: var(--opor-font-weight-medium);
+  letter-spacing: normal;
+}
+
+:host(.opor-stat[data-variant='card']) .sub {
+  margin-top: var(--opor-space-1-5);
+  color: var(--opor-color-text-muted);
+  font-size: var(--opor-font-size-sm);
+}
+
+.opor-visually-hidden {
+  @include a11y.visually-hidden;
+}

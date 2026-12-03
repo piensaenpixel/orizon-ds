@@ -1,0 +1,33 @@
+// The figure of a KPI: one number that matters (MetricCard, the Stat card and tile). Mono figures of one width, so the
+// number does not shift as it changes. Semantic tokens only.
+
+// $size: md (a card's number) or sm (a tile inside a panel). The value's tone (green, amber, red) sets only its colour.
+@mixin figure($size: md) {
+  font-family: var(--opor-kpi-font-family);
+  font-weight: var(--opor-kpi-font-weight);
+  letter-spacing: var(--opor-kpi-letter-spacing);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+
+  @if $size == sm {
+    font-size: var(--opor-kpi-font-size-sm);
+  } @else {
+    font-size: var(--opor-kpi-font-size);
+  }
+}
+
+// The colour of a value by its tone, on [data-tone] of $selector: green and amber and red use the text shade of their
+// tone (4.5:1); neutral and no tone keep the inherited colour. Say the meaning in words too (toneLabel).
+@mixin tone-text($selector) {
+  #{$selector}[data-tone='green'] {
+    color: var(--opor-color-success-text);
+  }
+
+  #{$selector}[data-tone='amber'] {
+    color: var(--opor-color-warning-text);
+  }
+
+  #{$selector}[data-tone='red'] {
+    color: var(--opor-color-error-text);
+  }
+}
